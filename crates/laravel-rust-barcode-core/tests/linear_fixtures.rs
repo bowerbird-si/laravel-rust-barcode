@@ -21,6 +21,15 @@ fn svg_and_html_match_industrial_fixtures() {
     );
 }
 
+#[test]
+fn svg_matches_code93_and_codabar_fixtures() {
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_industrial_retail.json"),
+        &["CODABAR", "C93"],
+        3,
+    );
+}
+
 fn check_fixtures(source: &str, kinds: &[&str], minimum: usize) {
     let fixtures: Vec<Value> = serde_json::from_str(source).unwrap();
     let mut matched = 0;
@@ -43,11 +52,9 @@ fn check_fixtures(source: &str, kinds: &[&str], minimum: usize) {
                 .map(|index| u8::from_str_radix(&hex[index..index + 2], 16).unwrap())
                 .collect()
         };
-        let extended = symbology.starts_with("C39E");
-        if extended
-            && fixture["notes"]
-                .as_str()
-                .is_some_and(|notes| notes.contains("ADR 0001"))
+        if fixture["notes"]
+            .as_str()
+            .is_some_and(|notes| notes.contains("ADR 0001"))
         {
             continue; // ADR 0001.
         }

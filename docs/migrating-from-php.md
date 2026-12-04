@@ -11,3 +11,6 @@ Map milon/barcode's linear SVG and HTML calls to the Rust encoder and renderer.
 
 Code 39 Full ASCII (`C39E`, `C39E+`) preserves lowercase letters and encodes the vertical tab byte
 `0x0B`. Plain Code 39 continues to uppercase ASCII letters.
+
+Code 93 preserves lowercase and the vertical tab as well. Codabar preserves a caller-supplied
+start or stop letter and supplies `A` at a missing end. Interior delimiter letters are rejected.

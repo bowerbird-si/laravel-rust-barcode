@@ -67,7 +67,8 @@ tests = ["crates/laravel-rust-barcode-core/src/code39.rs::extended_code39_preser
 [[ability]]
 id = "1d.c93"
 upstream = "DNS1D type C93 (Code 93)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_matches_code93_and_codabar_fixtures"]
 
 [[ability]]
 id = "1d.s25"
@@ -191,7 +192,8 @@ status = "planned"
 [[ability]]
 id = "1d.codabar"
 upstream = "DNS1D type CODABAR"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_matches_code93_and_codabar_fixtures"]
 
 [[ability]]
 id = "1d.code11"
@@ -380,6 +382,7 @@ upstream = "DNS1D type CODABAR always adds A at both ends, so A1234B becomes AA1
 status = "diverged"
 reason = "A letter A-D at the first or last position is that end's start or stop character; A is added only where it is missing, and A-D elsewhere is an error. PHP adds A even when an end already has a letter and accepts letters inside the code (design/decisions/0001)."
 tests = [
+  "crates/laravel-rust-barcode-core/src/codabar.rs::caller_delimiters_are_only_used_at_the_boundaries",
   "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-start-stop-b",
   "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-start-only",
   "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-stop-only",
@@ -394,6 +397,7 @@ upstream = "DNS1D types C39E and C39E+ uppercase the code before the Code 39 Ful
 status = "diverged"
 reason = "No uppercasing before the expansion: lowercase uses the ISO/IEC 16388 Annex A plus-shift, so the scanner reads back the caller's text (design/decisions/0001)."
 tests = [
+  "crates/laravel-rust-barcode-core/src/code39.rs::extended_code39_preserves_lowercase_and_vertical_tab",
   "conformance/fixtures/cases/1d_core.json#c39e-svg-lowercase-vs-upper",
   "conformance/fixtures/cases/1d_core.json#c39e-svg-hello",
   "conformance/fixtures/cases/1d_core.json#c39e-svg-shift-and-symbol",
@@ -407,6 +411,7 @@ upstream = "DNS1D type C93 uppercases the code before expansion, so a encodes as
 status = "diverged"
 reason = "No uppercasing: lowercase uses the dedicated plus shift in Code 93, so the scanner reads back the caller's text (design/decisions/0001)."
 tests = [
+  "crates/laravel-rust-barcode-core/src/code93.rs::full_ascii_keeps_lowercase_and_vertical_tab",
   "conformance/fixtures/cases/1d_industrial_retail.json#c93-svg-lowercase-vs-upper",
   "conformance/fixtures/cases/1d_industrial_retail.json#c93-svg-hello",
 ]
@@ -417,6 +422,8 @@ upstream = "DNS1D types C39E, C39E+ and C93 reject byte 0x0B (InvalidBarcodeExce
 status = "diverged"
 reason = "Byte 0x0B is encoded as ISO/IEC 16388 Annex A and Code 93 define it, with the dollar shift followed by K, instead of being rejected because of a defect in PHP's expansion table (design/decisions/0001)."
 tests = [
+  "crates/laravel-rust-barcode-core/src/code39.rs::extended_code39_preserves_lowercase_and_vertical_tab",
+  "crates/laravel-rust-barcode-core/src/code93.rs::full_ascii_keeps_lowercase_and_vertical_tab",
   "conformance/fixtures/cases/files_and_errors.json#err-c39e-vt-byte",
   "conformance/fixtures/cases/files_and_errors.json#err-c39e-plus-vt-byte",
   "conformance/fixtures/cases/files_and_errors.json#err-c93-vt-byte",

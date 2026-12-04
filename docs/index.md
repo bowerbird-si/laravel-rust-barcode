@@ -14,3 +14,5 @@ The framework-free core encodes linear barcodes and renders them as SVG or HTML.
 | `S25`, `S25+` | `Linear::Industrial25`, `Linear::Industrial25Check` | Industrial 2 of 5, optionally with a check digit |
 | `I25`, `I25+` | `Linear::Interleaved25`, `Linear::Interleaved25Check` | Interleaved 2 of 5, optionally with a check digit |
 | `MSI`, `MSI+` | `Linear::Msi`, `Linear::MsiCheck` | MSI Plessey, optionally with a check digit |
+| `C93` | `Linear::Code93` | Code 93 Full ASCII |
+| `CODABAR` | `Linear::Codabar` | Codabar |

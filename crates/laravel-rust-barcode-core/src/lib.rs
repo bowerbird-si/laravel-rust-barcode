@@ -1,5 +1,7 @@
 //! Framework-free barcode encoders and renderers.
+mod codabar;
 mod code39;
+mod code93;
 mod industrial;
 mod markup;
 
@@ -97,6 +99,12 @@ pub enum Linear {
     /// PHP `MSI+`, MSI Plessey with a check digit.
     #[doc(alias = "MSI+")]
     MsiCheck,
+    /// PHP `C93`, Code 93 Full ASCII.
+    #[doc(alias = "C93")]
+    Code93,
+    /// PHP `CODABAR`, Codabar with caller-controlled start and stop letters.
+    #[doc(alias = "CODABAR")]
+    Codabar,
 }
 
 impl Linear {
@@ -124,6 +132,8 @@ impl Linear {
             Self::Interleaved25Check => industrial::two_of_five(data, true, true),
             Self::Msi => industrial::msi(data, false),
             Self::MsiCheck => industrial::msi(data, true),
+            Self::Code93 => code93::encode(data),
+            Self::Codabar => codabar::encode(data),
         }
     }
 
@@ -144,6 +154,8 @@ impl Linear {
             Self::Interleaved25Check => "I25+",
             Self::Msi => "MSI",
             Self::MsiCheck => "MSI+",
+            Self::Code93 => "C93",
+            Self::Codabar => "CODABAR",
         }
     }
 }
@@ -163,6 +175,8 @@ impl std::str::FromStr for Linear {
             Self::Interleaved25Check,
             Self::Msi,
             Self::MsiCheck,
+            Self::Code93,
+            Self::Codabar,
         ]
         .into_iter()
         .find(|kind| name.eq_ignore_ascii_case(kind.as_str()))
