@@ -393,6 +393,7 @@ function runCase(array $case, string $storeDir, string $publicRoot, string $logo
     $surface = $case['surface'];
     $method = $case['method'];
     $input = $case['input'];
+    $record = array_intersect_key($case, array_flip(['id', 'ability', 'surface', 'method', 'input']));
     $expectError = (bool) ($case['expect_error'] ?? false);
     $code = decodePayload($input);
     $type = decodeType($input);
@@ -544,17 +545,11 @@ function runCase(array $case, string $storeDir, string $publicRoot, string $logo
                 $e
             );
         }
-        return [
-            'id' => $case['id'],
-            'ability' => $case['ability'],
-            'surface' => $surface,
-            'method' => $method,
-            'input' => $input,
-            'expected' => [
-                'error_class' => get_class($e),
-                'error_message' => $e->getMessage(),
-            ],
+        $expected = [
+            'error_class' => get_class($e),
+            'error_message' => $e->getMessage(),
         ];
+        return fixtureRecord($record, $expected, $case['notes'] ?? null);
     }
 
     restore_error_handler();
@@ -594,18 +589,16 @@ function runCase(array $case, string $storeDir, string $publicRoot, string $logo
         $expected['grid'] = gridFromSvg($case, $code, $type);
     }
 
-    $out = [
-        'id' => $case['id'],
-        'ability' => $case['ability'],
-        'surface' => $surface,
-        'method' => $method,
-        'input' => $input,
-        'expected' => $expected,
-    ];
-    if (isset($case['notes'])) {
-        $out['notes'] = $case['notes'];
+    return fixtureRecord($record, $expected, $case['notes'] ?? null);
+}
+
+function fixtureRecord(array $record, array $expected, ?string $notes): array
+{
+    $record['expected'] = $expected;
+    if ($notes !== null) {
+        $record['notes'] = $notes;
     }
-    return $out;
+    return $record;
 }
 
 $casesDir = dirname(__DIR__) . '/cases';

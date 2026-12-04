@@ -504,5 +504,19 @@
       "color": "black"
     },
     "notes": "type_hex is PDF417,2,2,2,0,01<0xff>02,file<0xff>1.txt (0xFF unescapes to literal comma in PHP)"
+  },
+  {
+    "id": "datamatrix-png-one-pixel-module",
+    "ability": "2d.output.png",
+    "surface": "2d",
+    "method": "getBarcodePNG",
+    "input": {
+      "code": "DOT",
+      "type": "DATAMATRIX",
+      "w": 1,
+      "h": 1,
+      "padding": 2
+    },
+    "notes": "An in-memory PNG at one pixel per module draws one pixel for every dark cell and keeps the two-pixel quiet zone."
   }
 ]

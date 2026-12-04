@@ -27,7 +27,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 181
+count = 190
 source = "self"
 
 [parity]
@@ -366,13 +366,14 @@ status = "planned"
 # PHP's output for each case is in the fixtures; the port is tested to differ from it in the stated way.
 [[ability]]
 id = "1d.codabar.caller_start_stop"
-upstream = "DNS1D type CODABAR always adds A at both ends, so A1234B becomes AA1234BB"
+upstream = "DNS1D type CODABAR always adds A at both ends, so A1234B becomes AA1234BA"
 status = "diverged"
-reason = "A letter A-D at the first or last position is that end's start or stop character; A is added only where it is missing, and A-D elsewhere is an error. PHP doubles letters the caller supplied and accepts letters inside the code (design/decisions/0001)."
+reason = "A letter A-D at the first or last position is that end's start or stop character; A is added only where it is missing, and A-D elsewhere is an error. PHP adds A even when an end already has a letter and accepts letters inside the code (design/decisions/0001)."
 tests = [
   "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-start-stop-b",
   "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-start-only",
   "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-stop-only",
+  "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-one-start-letter",
   "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-interior-letters",
   "conformance/fixtures/cases/1d_industrial_retail.json#err-codabar-invalid-letter-e",
 ]
@@ -394,7 +395,7 @@ tests = [
 id = "1d.c93.lowercase"
 upstream = "DNS1D type C93 uppercases the code before expansion, so a encodes as A"
 status = "diverged"
-reason = "No uppercasing: lowercase is native in Code 93, so the scanner reads back the caller's text (design/decisions/0001)."
+reason = "No uppercasing: lowercase uses the dedicated plus shift in Code 93, so the scanner reads back the caller's text (design/decisions/0001)."
 tests = [
   "conformance/fixtures/cases/1d_industrial_retail.json#c93-svg-lowercase-vs-upper",
   "conformance/fixtures/cases/1d_industrial_retail.json#c93-svg-hello",
@@ -404,9 +405,10 @@ tests = [
 id = "1d.vertical_tab"
 upstream = "DNS1D types C39E, C39E+ and C93 reject byte 0x0B (InvalidBarcodeException)"
 status = "diverged"
-reason = "Byte 0x0B is encoded as ISO/IEC 16388 Annex A and Code 93 define it, with the dollar-K shift pair, instead of being rejected because of a defect in PHP's expansion table (design/decisions/0001)."
+reason = "Byte 0x0B is encoded as ISO/IEC 16388 Annex A and Code 93 define it, with the dollar shift followed by K, instead of being rejected because of a defect in PHP's expansion table (design/decisions/0001)."
 tests = [
   "conformance/fixtures/cases/files_and_errors.json#err-c39e-vt-byte",
+  "conformance/fixtures/cases/files_and_errors.json#err-c39e-plus-vt-byte",
   "conformance/fixtures/cases/files_and_errors.json#err-c93-vt-byte",
 ]
 

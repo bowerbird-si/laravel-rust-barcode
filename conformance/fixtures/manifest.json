@@ -8,9 +8,9 @@
     },
     "extensions": {
         "bcmath": "8.5.12",
-        "gd": "2.3.3"
+        "gd": "bundled (2.1.0 compatible)"
     },
-    "case_count": 181,
+    "case_count": 190,
     "files": [
         "cases/1d_core.json",
         "cases/1d_industrial_retail.json",

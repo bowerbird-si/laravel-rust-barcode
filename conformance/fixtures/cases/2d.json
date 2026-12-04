@@ -2600,5 +2600,76 @@
             }
         },
         "notes": "type_hex is PDF417,2,2,2,0,01<0xff>02,file<0xff>1.txt (0xFF unescapes to literal comma in PHP)"
+    },
+    {
+        "id": "datamatrix-png-one-pixel-module",
+        "ability": "2d.output.png",
+        "surface": "2d",
+        "method": "getBarcodePNG",
+        "input": {
+            "code": "DOT",
+            "type": "DATAMATRIX",
+            "w": 1,
+            "h": 1,
+            "padding": 2
+        },
+        "expected": {
+            "mime": "image/png",
+            "width": 14,
+            "height": 14,
+            "transparent": true,
+            "clear_pixel_count": 140,
+            "background_rgba": [
+                255,
+                255,
+                255,
+                0
+            ],
+            "bar_rgba": [
+                0,
+                0,
+                0,
+                255
+            ],
+            "bar_pixel_count": 56,
+            "bar_bbox": [
+                2,
+                2,
+                11,
+                11
+            ],
+            "module_rows": 10,
+            "module_cols": 10,
+            "module_grid": [
+                "#.#.#.#.#.",
+                "#.##.###.#",
+                "#.#.##..#.",
+                "#.......##",
+                "#.#.#.#...",
+                "###.#..#.#",
+                "#.######..",
+                "#.#.#...##",
+                "#...#.#.#.",
+                "##########"
+            ],
+            "grid": {
+                "cols": 10,
+                "rows": 10,
+                "rows_hex": [
+                    "aa80",
+                    "b740",
+                    "ac80",
+                    "80c0",
+                    "aa00",
+                    "e940",
+                    "bf00",
+                    "a8c0",
+                    "8a80",
+                    "ffc0"
+                ],
+                "dark_modules": 56
+            }
+        },
+        "notes": "An in-memory PNG at one pixel per module draws one pixel for every dark cell and keeps the two-pixel quiet zone."
     }
 ]

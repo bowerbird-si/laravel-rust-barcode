@@ -15,6 +15,20 @@
     }
   },
   {
+    "id": "c93-svg-shifted-punctuation",
+    "ability": "1d.c93",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "$%+/",
+      "type": "C93",
+      "w": 1,
+      "showCode": false,
+      "inline": true
+    },
+    "notes": "PHP Full ASCII uses shift pairs for the four punctuation characters even though Code 93 also has base symbols for them."
+  },
+  {
     "id": "c93-html",
     "ability": "1d.c93",
     "surface": "1d",
@@ -26,7 +40,8 @@
       "h": 30,
       "color": "black",
       "showCode": 0
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c93-png",
@@ -64,7 +79,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c93-svg-hello",
@@ -79,7 +95,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "s25-svg-all-digits",
@@ -385,7 +402,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP adds A at both ends. Both ports keep the supplied letters and supply A at a missing end."
   },
   {
     "id": "codabar-svg-caller-start-stop-b",
@@ -400,7 +418,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP adds A at both ends. Both ports keep the supplied letters and supply A at a missing end."
   },
   {
     "id": "codabar-svg-caller-start-only",
@@ -415,7 +434,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP adds A at both ends. Both ports keep the supplied letters and supply A at a missing end."
   },
   {
     "id": "codabar-svg-caller-stop-only",
@@ -430,7 +450,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP adds A at both ends. Both ports keep the supplied letters and supply A at a missing end."
   },
   {
     "id": "codabar-svg-interior-letters",
@@ -445,7 +466,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP encodes interior start and stop letters. Both ports reject them."
   },
   {
     "id": "err-codabar-invalid-letter-e",
@@ -570,5 +592,80 @@
         255
       ]
     }
+  },
+  {
+    "id": "msi-plus-svg-zero-remainder",
+    "ability": "1d.msi_plus",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "0",
+      "type": "MSI+",
+      "w": 1,
+      "h": 30,
+      "showCode": false,
+      "inline": true
+    },
+    "notes": "A zero weighted remainder appends a single 0."
+  },
+  {
+    "id": "ean2-svg-overlong-parity",
+    "ability": "1d.ean2",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "123",
+      "type": "EAN2",
+      "w": 1,
+      "h": 30,
+      "showCode": false,
+      "inline": true
+    },
+    "notes": "PHP draws the first two digits and calculates the parity from the full input 123."
+  },
+  {
+    "id": "codabar-svg-one-start-letter",
+    "ability": "1d.codabar",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "B",
+      "type": "CODABAR",
+      "w": 1,
+      "h": 30,
+      "showCode": false,
+      "inline": true
+    },
+    "notes": "ADR 0001. PHP draws A, B, A. Both ports use B as the start and supply A as the stop."
+  },
+  {
+    "id": "pharma-svg-narrow-pair",
+    "ability": "1d.pharma",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "3",
+      "type": "PHARMA",
+      "w": 1,
+      "h": 30,
+      "showCode": false,
+      "inline": true
+    },
+    "notes": "A value of 3 uses two narrow bars of weights 2 and 1, separated by two modules."
+  },
+  {
+    "id": "pharma2t-svg-lower-upper",
+    "ability": "1d.pharma2t",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "5",
+      "type": "PHARMA2T",
+      "w": 1,
+      "h": 30,
+      "showCode": false,
+      "inline": true
+    },
+    "notes": "A value of 5 uses a lower bar followed by an upper bar."
   }
 ]

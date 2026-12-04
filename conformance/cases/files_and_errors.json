@@ -185,7 +185,7 @@
       ],
       "padding": 4
     },
-    "notes": "Same input as datamatrix-png-white-bg. PHP's file writer draws each module one pixel right and down and one pixel larger, so the bars run into the quiet zone and the last module row and column are clipped: compare bar_bbox and bar_pixel_count."
+    "notes": "Same input as datamatrix-png-white-bg. PHP's file writer overdraws each module by one pixel on the right and bottom. Both ports use the same module bounds in memory and on disk."
   },
   {
     "id": "err-1d-unsupported-type",
@@ -251,7 +251,20 @@
       "code_hex": "410b42",
       "type": "C39E"
     },
-    "expect_error": true
+    "expect_error": true,
+    "notes": "ADR 0001. PHP rejects the vertical tab. Both ports encode it in Full ASCII."
+  },
+  {
+    "id": "err-c39e-plus-vt-byte",
+    "ability": "1d.c39e_plus",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code_hex": "410b42",
+      "type": "C39E+"
+    },
+    "expect_error": true,
+    "notes": "ADR 0001. PHP rejects the vertical tab. Both ports encode it in Full ASCII."
   },
   {
     "id": "err-c93-vt-byte",
@@ -262,7 +275,8 @@
       "code_hex": "410b42",
       "type": "C93"
     },
-    "expect_error": true
+    "expect_error": true,
+    "notes": "ADR 0001. PHP rejects the vertical tab. Both ports encode it in Full ASCII."
   },
   {
     "id": "err-s25-non-digit",

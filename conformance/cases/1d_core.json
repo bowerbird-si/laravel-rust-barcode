@@ -240,7 +240,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c39e-svg-control-byte",
@@ -270,7 +271,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c39e-svg-lowercase-vs-upper",
@@ -285,7 +287,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c39e-plus-svg-lowercase",
@@ -300,7 +303,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c39e-svg-hello",
@@ -315,7 +319,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c39e-svg-shift-and-symbol",
@@ -330,7 +335,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c39e-plus-svg-hello",
@@ -345,7 +351,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001. PHP uppercases these letters. Both ports encode the original case."
   },
   {
     "id": "c128-auto-svg-mixed-and-digits",
@@ -954,5 +961,19 @@
       "showCode": false,
       "inline": true
     }
+  },
+  {
+    "id": "c39-svg-negative-padding",
+    "ability": "1d.padding",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "MARGIN",
+      "type": "C39",
+      "padding": -3,
+      "showCode": false,
+      "inline": true
+    },
+    "notes": "PHP clamps negative padding to zero."
   }
 ]

@@ -1,65 +1,41 @@
-# 0001: keep the data the caller can read
+# 0001 Keep the data the caller can read
 
-- **Status:** accepted
-- **Date:** 2026-12-04
-- **Decision by:** the OSS Orchestrator, on behalf of the maintainers
-- **Shared with:** the Go port (`laravel-go-barcode`), which made the same decision first and wrote the
-  first version of this record. Both ports use the same rule and the same PHP fixtures, so they do not
-  diverge from each other.
+Accepted by the OSS Orchestrator on behalf of the maintainers on 4 December 2026.
+This decision applies to both the Rust and Go ports.
 
 ## Context
 
-Four encoders in the PHP package change or refuse data that a caller passes in good faith:
+PHP adds an `A` at each end of a Codabar symbol. For `A1234B`, it draws `AA1234BA`. It also accepts
+letters `A` through `D` inside the data, where a scanner can interpret them as delimiters.
 
-1. **Codabar** always adds an `A` at both ends of the code. A caller who supplies the start and stop
-   letters that Codabar requires gets them doubled: `A1234B` is encoded as `AA1234BB`. Letters inside the
-   code are accepted as ordinary characters, although Codabar defines `A` to `D` as start and stop only.
-2. **Code 39 Full ASCII** (`C39E`, `C39E+`) uppercases the code before expanding it. Lowercase letters
-   therefore encode as uppercase: `a` and `A` give the same bars, and a scanner reads `A`.
-3. **Code 93** (`C93`) does the same, although Code 93 has lowercase letters of its own.
-4. All three **reject byte `0x0B`** (vertical tab), which both standards define, because one entry of
-   PHP's expansion table is broken.
-
-In each case the barcode PHP draws does not carry what the caller wrote. Plain Code 39 (`C39`, `C39+`)
-also uppercases, but Code 39 has no lowercase, so there PHP is right and this decision leaves it alone.
+PHP uppercases the input to Code 39 Full ASCII (`C39E` and `C39E+`) and Code 93 (`C93`), so `a` and
+`A` produce the same bars. PHP also rejects the vertical tab (`0x0B`) in all three modes.
 
 ## Decision
 
-1. **Codabar:** a letter `A` to `D` in the first position is the start character, and in the last
-   position the stop character. `A` is added at an end only when the code does not supply one there. A
-   letter `A` to `D` anywhere else is an error.
-2. **Code 39 Full ASCII:** the code is not uppercased. Lowercase letters use the `+` shift pair of
-   ISO/IEC 16388 Annex A.
-3. **Code 93:** the code is not uppercased. Lowercase letters are native Code 93 characters.
-4. **Byte `0x0B`:** encoded as the standards define it, with the `$K` shift pair.
-5. **Plain Code 39:** unchanged. PHP's uppercasing is kept, because Code 39 has no lowercase letters.
+- Codabar uses a letter `A` through `D` at the first or last position as that end's delimiter. It adds
+  `A` at an end without a delimiter and rejects a delimiter inside the data. A lone delimiter is
+  the start character and gets an `A` stop.
+- Code 39 Full ASCII keeps lowercase using the plus shift in ISO/IEC 16388 Annex A. `C39E+` computes
+  its check character over the expanded sequence.
+- Code 93 keeps lowercase using its dedicated plus shift followed by the corresponding uppercase
+  letter. Both check characters use the expanded symbol sequence.
+- For a vertical tab, both symbologies encode the dollar shift followed by `K`. Code 93 uses its
+  dedicated dollar shift. Plain Code 39 (`C39` and `C39+`) retains its uppercase-only handling.
 
-| Input | PHP draws | This port draws |
+## Verification
+
+The oracle fixtures record PHP's output. Cases that differ identify this decision in their notes.
+Port tests verify the caller's data decodes as specified here. Use byte equality with PHP for inputs
+where the contracts agree.
+
+| Input | PHP | Ports |
 | --- | --- | --- |
-| `1234` | `A1234A` | `A1234A` (same bars) |
-| `A1234B` | `AA1234BB` | `A1234B` |
-| `B1234` | `AB1234A` | `B1234A` |
-| `1234D` | `A1234DA` | `A1234D` |
-| `A12B34C` | encoded | error |
-| `E1234` | error | error |
-| `C39E` with `a` | `A` | `a` |
-| `C93` with `a` | `A` | `a` |
-| `C39E` or `C93` with byte `0x0B` | error | encoded |
-
-## Consequences
-
-- These are deliberate differences from PHP. Each is a `diverged` ability in `parity.toml`, and the
-  README's "Differences from PHP" section lists them.
-- The PHP fixtures still record PHP's output for every input above. The port's tests compare against them
-  and assert the difference, so a change in either direction is caught.
-- A symbol that PHP produced with doubled Codabar letters still scans the same as this port's, because a
-  Codabar scanner ignores everything outside the first start and the last stop.
-- Nothing is reported to the PHP package for now.
-
-## Evidence
-
-The fixtures named by the four `diverged` abilities in `parity.toml`:
-`codabar-svg-caller-start-stop-b`, `codabar-svg-caller-start-only`, `codabar-svg-caller-stop-only`,
-`codabar-svg-interior-letters`, `err-codabar-invalid-letter-e`, `c39e-svg-lowercase-vs-upper`,
-`c39e-svg-hello`, `c39e-svg-shift-and-symbol`, `c39e-plus-svg-lowercase`, `c39e-plus-svg-hello`,
-`c93-svg-lowercase-vs-upper`, `c93-svg-hello`, `err-c39e-vt-byte`, `err-c93-vt-byte`.
+| Codabar `1234` | `A1234A` | `A1234A` |
+| Codabar `A1234B` | `AA1234BA` | `A1234B` |
+| Codabar `B1234` | `AB1234A` | `B1234A` |
+| Codabar `1234D` | `A1234DA` | `A1234D` |
+| Codabar `B` | `ABA` | `BA` |
+| Codabar `A12B34C` | Encoded | Error |
+| Code 39 Full ASCII or Code 93 with `a` | Encodes `A` | Encodes `a` |
+| Code 39 Full ASCII or Code 93 with `0x0B` | Error | Encodes the vertical tab |
