@@ -42,23 +42,27 @@ verified = 2026-12-04
 [[ability]]
 id = "1d.c39"
 upstream = "DNS1D type C39 (Code 39)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures"]
 core = true
 
 [[ability]]
 id = "1d.c39_plus"
 upstream = "DNS1D type C39+ (Code 39 with mod-43 checksum)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures"]
 
 [[ability]]
 id = "1d.c39e"
 upstream = "DNS1D type C39E (Code 39 Extended)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures"]
 
 [[ability]]
 id = "1d.c39e_plus"
 upstream = "DNS1D type C39E+ (Code 39 Extended with checksum)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/src/code39.rs::extended_code39_preserves_lowercase_and_vertical_tab"]
 
 [[ability]]
 id = "1d.c93"
@@ -68,22 +72,26 @@ status = "planned"
 [[ability]]
 id = "1d.s25"
 upstream = "DNS1D type S25 (Standard 2 of 5)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_industrial_fixtures"]
 
 [[ability]]
 id = "1d.s25_plus"
 upstream = "DNS1D type S25+ (Standard 2 of 5 with checksum)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_industrial_fixtures"]
 
 [[ability]]
 id = "1d.i25"
 upstream = "DNS1D type I25 (Interleaved 2 of 5)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_industrial_fixtures"]
 
 [[ability]]
 id = "1d.i25_plus"
 upstream = "DNS1D type I25+ (Interleaved 2 of 5 with checksum)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_industrial_fixtures"]
 
 [[ability]]
 id = "1d.c128"
@@ -146,12 +154,14 @@ status = "planned"
 [[ability]]
 id = "1d.msi"
 upstream = "DNS1D type MSI"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_industrial_fixtures"]
 
 [[ability]]
 id = "1d.msi_plus"
 upstream = "DNS1D type MSI+ (modulo-11 checksum)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_industrial_fixtures"]
 
 [[ability]]
 id = "1d.postnet"

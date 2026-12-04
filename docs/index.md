@@ -1,9 +1,16 @@
 # laravel-rust-barcode
 
-Rust port of [`milon/barcode`](https://github.com/milon/barcode): 1D and 2D barcode generator (SVG, HTML, PNG, JPEG) for Laravel for Rust. Community package, not affiliated with Laravel.
+The framework-free core encodes linear barcodes and renders them as SVG or HTML. Community package, not affiliated with Laravel.
 
-| If you want to… | Read |
-| --- | --- |
-| Install the package and use it for the first time | [Getting started](getting-started.md) |
-| Find the Rust equivalent of a PHP call | [Migrating from PHP](migrating-from-php.md) |
-Community package, not affiliated with Laravel.
+- [Getting started](getting-started.md)
+- [Migrating from PHP](migrating-from-php.md)
+
+## Linear symbologies
+
+| PHP type | Rust variant | Symbology |
+| --- | --- | --- |
+| `C39`, `C39+` | `Linear::Code39`, `Linear::Code39Check` | Code 39, optionally with a modulo 43 check character |
+| `C39E`, `C39E+` | `Linear::Code39Full`, `Linear::Code39FullCheck` | Code 39 Full ASCII, optionally with a check character |
+| `S25`, `S25+` | `Linear::Industrial25`, `Linear::Industrial25Check` | Industrial 2 of 5, optionally with a check digit |
+| `I25`, `I25+` | `Linear::Interleaved25`, `Linear::Interleaved25Check` | Interleaved 2 of 5, optionally with a check digit |
+| `MSI`, `MSI+` | `Linear::Msi`, `Linear::MsiCheck` | MSI Plessey, optionally with a check digit |

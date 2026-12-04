@@ -1,13 +1,13 @@
 # Migrating from PHP
 
-This page lists each milon/barcode call and its Rust equivalent, for code moving from PHP.
+Map milon/barcode's linear SVG and HTML calls to the Rust encoder and renderer.
 
 | PHP | Rust |
 | --- | --- |
+| Type string | `type_name.parse::<Linear>()?` accepts the same names without regard to ASCII case |
+| `getBarcodeSVG` | `kind.encode(code)?.svg(label, inline, options)?` |
+| `getBarcodeHTML` | `kind.encode(code)?.html(label, options)?` |
+| `setPadding` | `LinearRenderOptions::new().padding(pixels)` |
 
-## Data encoding differences
-
-- Codabar keeps start and stop letters you supply. It uses `A` for a missing letter at either end
-  and rejects letters `A` through `D` inside the data.
-- Code 39 Full ASCII (`C39E`, `C39E+`) and Code 93 (`C93`) preserve lowercase letters and encode
-  the vertical tab (`0x0B`).
+Code 39 Full ASCII (`C39E`, `C39E+`) preserves lowercase letters and encodes the vertical tab byte
+`0x0B`. Plain Code 39 continues to uppercase ASCII letters.
