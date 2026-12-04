@@ -20,3 +20,7 @@ The framework-free core encodes linear barcodes and renders them as SVG or HTML.
 ## QR Code
 
 The core also generates QR Code Model 2 at levels L, M, Q and H. See [getting started](getting-started.md#qr-code).
+
+## Data Matrix
+
+The core generates square Data Matrix ECC 200 symbols. See [getting started](getting-started.md#data-matrix).

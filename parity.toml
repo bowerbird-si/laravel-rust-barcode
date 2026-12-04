@@ -221,7 +221,8 @@ core = true
 [[ability]]
 id = "2d.datamatrix"
 upstream = "DNS2D type DATAMATRIX"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::data_matrix_decodes_the_fixture_payloads"]
 core = true
 
 [[ability]]

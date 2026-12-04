@@ -129,3 +129,56 @@ fn decode_qr(grid: &Grid) -> quircs::Data {
         .decode()
         .unwrap()
 }
+
+#[test]
+fn data_matrix_decodes_the_fixture_payloads() {
+    use laravel_rust_barcode_core::encode_data_matrix;
+    use rxing::datamatrix::decoder::Decoder;
+
+    let source = include_str!("../../../conformance/fixtures/cases/2d.json");
+    let fixtures: Vec<Value> = serde_json::from_str(source).unwrap();
+    let mut matched = 0;
+    for fixture in fixtures {
+        let input = &fixture["input"];
+        if input["type"] != "DATAMATRIX" {
+            continue;
+        }
+        let Some(text) = input["code"].as_str() else {
+            continue;
+        };
+        let encoded = encode_data_matrix(text);
+        if fixture["expected"]["error_message"].is_string() {
+            assert!(encoded.is_err(), "{}", fixture["id"]);
+            continue;
+        }
+        let encoded = encoded.unwrap();
+        let bits = square_bits(&encoded);
+        let decoded = Decoder::new().decode_bools(&bits).unwrap();
+        assert_eq!(decoded.getText().as_bytes(), text.as_bytes(), "{}", fixture["id"]);
+        matched += 1;
+    }
+    assert_eq!(matched, 7);
+
+    let data = [0x80, 0x81, 0xff, 0x00, 0xfe, 0xfd, 0xfc, 0xfb, 0xfa];
+    let bits = square_bits(&encode_data_matrix(data).unwrap());
+    let decoded = Decoder::new().decode_bools(&bits).unwrap();
+    assert_eq!(
+        decoded
+            .getByteSegments()
+            .iter()
+            .flatten()
+            .copied()
+            .collect::<Vec<_>>(),
+        data,
+    );
+    assert!(encode_data_matrix(b"").is_err());
+    assert!(encode_data_matrix(vec![0xff; 3117]).is_err());
+}
+
+fn square_bits(encoded: &Grid) -> Vec<Vec<bool>> {
+    let (cols, rows) = encoded.dimensions();
+    assert_eq!(cols, rows);
+    (0..rows)
+        .map(|y| (0..cols).map(|x| encoded.module(x, y).unwrap()).collect())
+        .collect()
+}

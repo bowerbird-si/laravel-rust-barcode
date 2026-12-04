@@ -47,3 +47,9 @@ The example leaves a four-module quiet zone around the QR Code. The encoder sele
 deterministically. A scanner recovers the same payload at the requested error-correction level,
 while the selected mask, grid, and version can differ from PHP. SVG and HTML output match PHP
 byte for byte when rendered from the same grid and options.
+
+## Data Matrix
+
+Use `encode_data_matrix(payload)` for a square ECC 200 symbol, then render the grid with
+`GridStyle`. Leave a quiet zone at least one module wide. PHP and Rust can choose different
+compaction modes, so the grid can differ for the same payload.

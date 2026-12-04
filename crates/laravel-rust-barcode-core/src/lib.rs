@@ -2,11 +2,13 @@
 mod codabar;
 mod code39;
 mod code93;
+mod data_matrix;
 mod grid;
 mod industrial;
 mod markup;
 mod qr;
 
+pub use data_matrix::encode_data_matrix;
 pub use grid::{Grid, GridStyle};
 pub use markup::{LinearRenderOptions, RenderError};
 pub use qr::QrLevel;
