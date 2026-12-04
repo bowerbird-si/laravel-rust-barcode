@@ -1,0 +1,223 @@
+# Behavioural specification: `laravel-rust-barcode`
+
+Independent MIT implementation of the behaviour of [`milon/barcode`](https://github.com/milon/barcode)
+`v13.6.0` (commit `aff97c2d830c826313a2c435d3485479249b8747`, LGPL-3.0) for Laravel for Rust
+(`laravel-rust-barcode` and framework-free `laravel-rust-barcode-core`).
+
+This document is written from public barcode standards, upstream documentation, and observed behaviour of
+the PHP package. It contains no source code, no private internal identifiers, and no encoding tables or
+data copied from the upstream project. Implementers work strictly from this specification, the public
+specifications named below, permissive third-party crates where appropriate, and the PHP-generated
+conformance fixtures in `conformance/fixtures/`.
+
+---
+
+## 1. Symbologies and public specifications
+
+### 1.1 1D symbologies (31 types)
+
+Type names are matched ASCII case-insensitively without trimming whitespace (e.g. `"c39"` matches `C39`;
+`"C39 "` is rejected). Any unknown type name fails with an unsupported-type error.
+
+Every 1D symbol is a row of bars and spaces on a vertical grid of 1, 2, 3 or 11 units; the bar's height and its offset from the top are given in those units. Most symbologies use a single-unit grid, so every bar is full height; only the rows that differ say so. "Leading zero" means PHP puts a `0` in front of a short digit string.
+
+| Type | Symbology and public specification | Accepted input, normalisation and check digits | Bar geometry and PHP behaviour |
+| --- | --- | --- | --- |
+| `C39` | Code 39, ISO/IEC 16388 | `0-9`, `A-Z`, `-`, `.`, space, `$`, `/`, `+`, `%`. Lowercase ASCII is uppercased first. Star start and stop symbols are added. Empty input gives just the two stars. | 16 modules per character: 9 elements (5 bars, 4 spaces), narrow 1 and wide 3, plus a 1-module gap after every character, the stop star included. Any other character fails with the Code 39 hint. |
+| `C39+` | Code 39 with check digit, ISO/IEC 16388 | As `C39`. The check character (sum of the 43 character values, mod 43) is appended before the stop star. | As `C39`. |
+| `C39E` | Code 39 Full ASCII, ISO/IEC 16388 Annex A | ASCII `0x00` to `0x7F`. PHP uppercases first, then expands each remaining non-Code-39 character into a shift character (`$`, `%`, `/` or `+`) and a letter or digit, as the standard's table says. Lowercase letters therefore encode as single uppercase symbols, not `+` pairs. | As `C39`. Bytes `0x80` and above fail. Byte `0x0B` also fails: PHP's expansion table has a broken entry for it. |
+| `C39E+` | Code 39 Full ASCII with check digit | As `C39E`; the mod-43 check character is computed over the expanded string. | As `C39`. |
+| `C93` | Code 93, ANSI/AIM BC5 | ASCII `0x00` to `0x7F`. PHP uppercases first, then expands non-native characters with the four shift symbols, as the standard's table says. Two check characters follow: `C` (values weighted 1 to 20 from the right, mod 47) and `K` (weighted 1 to 15, mod 47, computed over the data and `C`). Star start and stop symbols. | 9 modules per symbol: 6 elements (3 bars) with widths 1 to 4. One extra 1-module bar follows the stop. Bytes `0x80` and above fail; byte `0x0B` fails. |
+| `S25` | Industrial 2 of 5, ANSI/AIM BC2 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even. Empty input gives the start and stop patterns only. | 14 modules per digit: 5 bars (widths 1 and 3) separated by 1-module spaces. 7 modules of start pattern and 8 of stop. |
+| `S25+` | Industrial 2 of 5 with check digit | As `S25`, then a mod-10 check digit (odd positions weighted 3, even positions 1), then a leading zero if the length is odd. | As `S25`. |
+| `I25` | Interleaved 2 of 5, ISO/IEC 16390 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even, then each digit pair is encoded as interleaved bars and spaces. Empty input gives the start and stop patterns only. | 7 modules per digit: 2 bars and 2 spaces, each narrow (1) or wide (2). 4 modules of start pattern and 5 of stop. |
+| `I25+` | Interleaved 2 of 5 with check digit | As `I25`, then the same mod-10 check digit as `S25+`, then a leading zero if the length is odd. | As `I25`. |
+| `C128` | Code 128, automatic code sets, ISO/IEC 15417 | Bytes `0x00` to `0x7F`, plus bytes `0xF1` to `0xF4` for FNC1 to FNC4. PHP divides the input into runs: 4 or more consecutive digits form a Code C run of the largest even length at the start of the run, control bytes `0x00` to `0x1F` form Code A runs, and everything else forms Code B runs. The start code matches the first run, except that a lone FNC byte at the very start is encoded in the code set of the run that follows. Between an A run and a B run a single-character run uses the Shift symbol instead of a code-switch symbol. A mod-103 check character and the stop pattern follow. | 11 modules per symbol, 6 elements, plus the 13-module stop. Empty input is accepted and yields start, check and stop only. |
+| `C128A` | Code 128, code set A | Bytes `0x00` to `0x5F` and FNC bytes `0xF1` to `0xF4`. Bytes `0x60` to `0x7F` and anything else fail with the Code A hint. | As `C128`. |
+| `C128B` | Code 128, code set B | Bytes `0x20` to `0x7F` and FNC bytes `0xF1` to `0xF4`. Control bytes and anything else fail with the Code B hint. | As `C128`. |
+| `C128C` | Code 128, code set C | An even number of digits, encoded in pairs. A single leading `0xF1` byte is allowed before them. An odd count fails with the even-length hint; any other character fails with the digits-only hint. | As `C128`. |
+| `GS1-128` | GS1-128, GS1 General Specifications section 7.8 (fixed lengths in section 3.2) | A string of Application Identifiers in parentheses, each followed by its value, for example `(01)09501101530003(17)261231(10)BATCH42`. PHP reads each identifier, checks that it knows it and that the value has the length that identifier requires (exactly for fixed-length identifiers, up to a maximum for variable-length ones), and separates a variable-length element from the next one with FNC1. The barcode starts with Start C and FNC1. | As `C128`. Empty input fails. An input that does not start with `(` fails with the parentheses hint. PHP knows a particular subset of the GS1 identifiers and reports each one it does not know as `Unknown application identifier <id>`: the fixtures under `gs1-128-*` record which. |
+| `EAN2` | EAN-2 add-on, ISO/IEC 15420 | Up to 2 digits, with a leading zero for 1 digit. A longer input is not shortened. The parity of the two digits (odd or even) is chosen by the number's value mod 4. | 20 modules. |
+| `EAN5` | EAN-5 add-on, ISO/IEC 15420 | Up to 5 digits, with leading zeros. A longer input is not shortened. Parity pattern chosen by `3 × (d1 + d3 + d5) + 9 × (d2 + d4)`, mod 10. | 47 modules. |
+| `EAN8` | EAN-8, ISO/IEC 15420 | Digits only; empty or non-digit input fails with the numeric hint. Fewer than 7 digits get leading zeros. Fewer than 8: the mod-10 check digit is appended. 8 digits: the last must equal the computed check digit, else the wrong-check-digit error. More than 8: only the first 8 count. | 67 modules. Guard bars at both ends and in the middle are 11 units high, the 8 digit bars 7 units. The human-readable digits are split 4 and 4. |
+| `EAN13` | EAN-13, ISO/IEC 15420 | Digits only; empty or non-digit input fails with the numeric hint. Fewer than 12 digits get leading zeros. Fewer than 13: the mod-10 check digit is appended. 13 digits: the last must match. More than 13: only the first 13 count. | 95 modules. Guards 11 units high, digit bars 7 units. Digits split 1, 6 and 6. |
+| `UPCA` | UPC-A, ISO/IEC 15420 | Digits only. Fewer than 11 digits get leading zeros, then the check digit is appended; 12 digits are checked; more than 12 use the first 12. The bars are those of the EAN-13 number with a `0` in front. | 95 modules, guards 11 units high, digit bars 7 units. Digits split 1, 5, 5 and 1 (the last is the check digit). |
+| `UPCE` | UPC-E, ISO/IEC 15420 | Digits only. PHP keeps the last 6 digits (or left-pads with zeros to 6), expands them to an 11-digit UPC-A number with number system `0` by the standard rule for the last digit, computes that number's mod-10 check digit, then compresses the number back to 6 digits. The compressed digits need not equal the input (for example `123` compresses back to `000120`). | 51 modules. Guards 11 units high, digit bars 7 units. Digits split 1, 6 and 1. |
+| `MSI` | MSI (Plessey) | Digits and uppercase `A-F`. Lowercase letters and anything else fail with the numeric hint. Empty input gives the guards only. | 12 modules per character: four bar and space pairs, each narrow (1) or wide (2). A 3-module start guard and a 4-module stop. |
+| `MSI+` | MSI with check digit | As `MSI`, then one check character: the character values are weighted 2, 3, 4, 5, 6, 7, 2, 3, ... from the right, summed mod 11, and the remainder is subtracted from 11. A value of 10 is written as the two characters `1` and `0`. | As `MSI`. |
+| `POSTNET` | POSTNET, USPS Publication 25 | Digits, with hyphens and spaces removed first. A mod-10 check digit is appended. | 5 bars per digit, each 1 module wide with a 1-module space, plus full-height frame bars at both ends: 10 modules per digit and 3 for the frame. Tall bars are 2 units high from the top, short bars 1 unit high at the bottom. Other characters make PHP fail with a division error. |
+| `PLANET` | PLANET, USPS | Input as `POSTNET`. | As `POSTNET`, with the tall and short pattern of each digit reversed. |
+| `RMS4CC` | Royal Mail 4-State Code | Uppercase letters and digits; lowercase is uppercased. A check character follows: the row and column sums of the character values, each mod 6. | 4 bars per character, each 1 module wide with a 1-module space: 8 modules per character, plus 3 for the start and stop bars. The four bar types are: full height (3 units), ascending (top 2 units), descending (bottom 2 units) and tracker (the middle unit). Other characters make PHP emit warnings and draw undefined bars instead of failing. |
+| `KIX` | KIX, PostNL | Input as `RMS4CC`, without check character, start or stop. | As `RMS4CC` without start and stop: 8 modules per character. Empty input gives a symbol of width 0. |
+| `IMB` | Intelligent Mail barcode, USPS-B-3200 | A 20-digit tracking number, optionally a hyphen and a routing code of 0, 5, 9 or 11 digits. PHP converts the two parts to a 102-bit number, computes the 11-bit frame check sequence, and maps the result to 10 codewords and 65 bars as the standard describes. | 65 bars, each 1 module wide and separated by a 1-module space, of the same four types as `RMS4CC`. A routing code of another length fails. PHP does not check the tracking number's length or digits: non-digits make it throw a `ValueError`, and an empty or short number still produces bars. |
+| `CODABAR` | Codabar, ANSI/AIM BC3-1995 | Digits, `-`, `$`, `:`, `/`, `.`, `+` and the letters `A-D`; lowercase is uppercased. PHP always adds an `A` at both ends, so `A1234A` is encoded as `AA1234AA`. | 8 elements per character (4 bars), each narrow (1) or wide (2) as the standard's table says. |
+| `CODE11` | Code 11, Interdec | Digits and `-`. One check character always follows: character values (dash is 10) weighted 1 to 10 from the right, mod 11. When the input is longer than 10 characters a second check character follows, weighted 1 to 9. A check value of 10 is written as a dash. Start and stop patterns are added. | 6 elements per character (3 bars), each narrow (1) or wide (2) as the standard's table says. |
+| `PHARMA` | Pharmacode, Laetus | PHP converts the string to an integer and encodes that number's binary value, from the most significant bit: a 1 bit is a narrow bar (1 module) and a 0 bit a wide bar (3 modules), with 2-module gaps. | PHP does not check a range: any positive number encodes, and zero, a negative number or non-numeric input gives a symbol of width 0. |
+| `PHARMA2T` | Pharmacode Two-Track, Laetus | PHP converts the string to an integer and writes it in base 3. Each digit is a bar: 1 is the upper half, 2 the lower half, 3 the full height, from the most significant digit. | 1-module bars with 1-module gaps on a 2-unit grid. Zero, empty or non-numeric input makes PHP loop forever: a port must reject it. |
+
+### 1.2 2D symbologies (3 families)
+
+Type strings are split on `,`. Slot 0 is uppercased and dispatched. `RAW`, `RAW2`, and `TEST` appear in
+upstream docblocks but are **not** dispatched and throw an unsupported-type error.
+
+| Type syntax | Symbology | Public specification | Parameters, defaults & input rules |
+| --- | --- | --- | --- |
+| `QRCODE` or `QRCODE,<ec>` | QR Code Model 2 | ISO/IEC 18004 | `<ec>` is `L` (default), `M`, `Q`, or `H`. Rejects empty input and the literal two-character string `\0`; accepts `"0"`, raw NUL byte `0x00`, UTF-8, and arbitrary bytes up to v40 capacity. **PHP quirks:** `<ec>` is checked case-sensitively before uppercasing, so `QRCODE,h` and unknown values like `QRCODE,X` silently fall back to `L`. **PHP nondeterminism:** PHP randomly discards 6 of the 8 ISO mask patterns and evaluates only 2, so unseeded PHP calls are nondeterministic across runs. |
+| `DATAMATRIX` | Data Matrix ECC 200 | ISO/IEC 16022 | No comma parameters. Square-first symbol sizing (up to 144×144), ASCII/C40/Text/X12/EDIFACT/Base256 compaction, Reed-Solomon ECC. Rejects empty input, literal `\0`, and oversized payloads (`> 1558` data codewords). |
+| `PDF417` or `PDF417,<a>,<e>` | PDF417 | ISO/IEC 15438 | `<a>`: aspect ratio width/height (float, default `2`). `<e>`: error correction level `0..=8`, or `-1`/empty for automatic selection. Rejects empty input, literal `\0`, and payloads exceeding 925 data codewords. Each logical row is expanded vertically by 4 grid rows with a 2-module blank border on all sides in the rendered grid. |
+| `PDF417,<a>,<e>,<t>,<s>,<f>,<o0>..,<o6>` | Macro PDF417 | ISO/IEC 15438 §G (Macro PDF417) | Enabled only when `<t>` (total segments), `<s>` (0-based segment index `0..=99998`, zero-padded to 5 digits), and `<f>` (file ID, text) are all non-empty. Optional fields: `o0` file name (text), `o1` segment count (numeric, 5-digit zero-padded), `o2` timestamp (numeric, 10-digit zero-padded), `o3` sender (text), `o4` addressee (text), `o5` file size (numeric), `o6` checksum (numeric, 5-digit zero-padded). When `s == t - 1`, appends the final-segment marker. In upstream comma strings, raw byte `0xFF` represents a literal comma inside `<f>` and `o0..o6`. |
+
+---
+
+## 2. Output formats and rendering contract
+
+### 2.1 Units, defaults, and float formatting
+
+- **1D:** `w` = width of a single narrow bar module in pixels (float or int); `h` = total barcode height in pixels (float or int).
+- **2D:** `w` = width of a single module cell in pixels (int); `h` = height of a single module cell in pixels (int).
+- **Padding:** quiet-zone margin in pixels added equally on all four sides (default `0`; negative values clamped to `0` in upstream).
+- **Bar geometry:** A 1D symbol is a sequence of bars and spaces, each with a width in modules. Every symbol has a total width in modules, and a vertical extent of 1, 2, 3 or 11 units depending on the symbology (see the tables above). A bar's drawn height is `bar height × h ÷ vertical extent` and a bar's vertical offset is `offset × h ÷ vertical extent`.
+- **Float rounding & formatting:** 1D SVG, HTML, PNG and JPEG round every bar width (modules × `w`), bar height and vertical offset to 3 decimal places, rounding halves away from zero, and print numbers without a trailing `.0` (PHP's `precision = 14`). The `x` position of a bar is the running sum of the rounded widths before it.
+
+| Surface | Format | Default `w` | Default `h` | Default `color` | Default `showCode` | Default `bgcolor` | Extra defaults |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1D | SVG | `2` | `30` | `'black'` | `true` (12px) | transparent | `inline = false` |
+| 1D | HTML | `2` | `30` | `'black'` | `0` (hidden; `true` = 12px; int = px) | transparent | — |
+| 1D | PNG | `2` | `30` | `[0, 0, 0]` | `false` | `null` (transparent) | base64 PNG |
+| 1D | JPG | `2` | `30` | `[0, 0, 0]` | `false` | white (`[255,255,255]`) | base64 JPEG; no retail HRI |
+| 2D | SVG | `3` | `3` | `'black'` | N/A | transparent | always full XML+DOCTYPE |
+| 2D | HTML | `10` | `10` | `'black'` | N/A | transparent | — |
+| 2D | PNG | `3` | `3` | `[0, 0, 0]` | N/A | `null` (transparent) | base64 PNG; optional logo |
+
+### 2.2 SVG output
+
+- **1D SVG (`inline = false`):** Begins with `<?xml version="1.0" standalone="no"?>\n` and SVG 1.1 `<!DOCTYPE svg ...>\n`. When `inline = true`, omits those two lines.
+- **Root `<svg>`:** `<svg width="<W>" height="<H>" version="1.1" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">\n`.
+  - 1D: `contentWidth = round(total modules × w, 3)`; `labelMargin = max(10, 6 × w)` when the code text is shown on a retail EAN/UPC symbol, else `0`; `W = contentWidth + 2 × pad + 2 × labelMargin`; `H = h + 2 × pad`.
+  - 2D: `W = round(columns × w + 2 × pad, 3)` and `H = round(rows × h + 2 × pad, 3)`, for a symbol of `columns × rows` modules.
+- **Bars & elements:**
+  - 1D uses `\t<g id="bars" fill="<color>" stroke="none">\n`, emitting one `\t\t<rect x="..." y="..." width="..." height="..." />\n` per dark bar run. When `showCode` is true and NOT retail EAN/UPC, each bar height is reduced by `12`, and a centered `<text x="..." text-anchor="middle"  y="..." id="code" fill="<color>" font-size ="12px" >...</text>` is emitted. When retail EAN/UPC (`EAN8`, `EAN13`, `UPCA`, `UPCE`), guard bars remain full height (`h`), data bars are `round(7 * h / 11, 3)`, and split `<text>` elements are placed left, centered under left/right data zones (or single middle zone for UPC-E), and right.
+  - 2D uses `\t<g id="elements" fill="<color>" stroke="none">\n`, emitting one `\t\t<rect x="..." y="..." width="<w>" height="<h>" />\n` per dark cell in row-major order (no run merging).
+
+### 2.3 HTML output
+
+- Root `<div style="font-size:0;position:relative;width:<W>px;height:<H>px;">\n`.
+- Each dark bar (1D) or dark cell (2D) emits `<div style="background-color:<color>;width:<bw>px;height:<bh>px;position:absolute;left:<x>px;top:<y>px;">&nbsp;</div>\n`.
+- For 1D non-retail `showCode`: `fontSize` is `12` when `showCode` is `true`, else `(int) showCode`. When it is not `0`, every bar's height is reduced by `fontSize + 12`, and a centred text `<div>` is placed at `bottom:<pad>px;left:<pad>px;` with width `contentWidth` and that font size.
+- For 1D retail EAN/UPC `showCode`: adds `labelMargin = max(10, 6 × w)` on both sides, and emits positioned split `<div>` elements at `bottom:<pad>px` with `line-height:1`.
+- 2D padding: the dark cells are offset by `pad` on both axes.
+
+### 2.4 PNG and JPEG output
+
+PNG and JPEG methods return base64-encoded image bytes, without a `data:` prefix.
+
+- **Background:** PNG is transparent when `bgcolor` is `null` and filled with `bgcolor` otherwise. JPEG has no transparency and ignores `bgcolor`: the image is drawn on white.
+- **Text font:** The human-readable code is drawn with a built-in 7×13 bitmap font, 13 px high.
+- **1D PNG with `showCode`, non-retail symbol:** Every bar is shortened by 13 px and the code is centred along the bottom.
+- **1D PNG with `showCode`, retail EAN/UPC symbol:** The image gains `labelMargin = (int) max(10, 6 × w)` on both sides. Guard bars keep their full height; data bars keep the `7/11` height. The digits are drawn in the bottom 13 rows, centred under the left and right data groups, with the leading digit to the left of the bars and the check digit to the right.
+- **1D JPEG:** There is no retail layout and no `labelMargin`. With `showCode`, every bar is shortened by 13 px and the whole code is drawn as one centred string (so a UPC-A at `w = 2, h = 30, showCode = true` is 214 px wide as PNG and 190 px wide as JPEG).
+- **2D PNG:** One filled rectangle per dark module. In memory the rectangle is `w − 1` by `h − 1` px; see section 3.2 for the file variant.
+- **2D logo (`setLogo`):** Only 2D PNG output composites a logo. The logo's width is a fraction of the image width: `0.2` by default, clamped to `[0.05, 0.35]`. Its height keeps the source aspect ratio. PHP draws a white rectangle behind it, `pad = max(2, round(logoWidth × 0.12))` larger on each side, centred on the symbol, then the resampled logo (PNG, JPEG or GIF) on top. A logo that is missing, unreadable or undecodable is silently skipped.
+
+### 2.5 File output (`*Path`) and URL helpers (`*Uri`)
+
+- **Store path:** `setStorPath()` sets the directory; its trailing separators are replaced by one. When none is set, PHP reads `config('barcode.store_path')` and otherwise uses the system temp directory.
+- **Filename:** When `filename` is given and not empty, PHP replaces `\` and `/` with the directory separator, keeps the last path segment, and strips a trailing `.png`, `.jpg`, `.jpeg` or `.JPG`-style extension (case-insensitive). If nothing is left, or no `filename` was given, the name is the slug of the code (1D) or of the code followed by the type string (2D). The extension is the image format's.
+- **Writing:** An existing file of that name is deleted first, then the image is written.
+- **Return values:** `*Path` returns the written file's path with the public directory prefix removed (a string still starting with `/`). `*Uri` calls `*Path` with the method's defaults, replaces `\` by `/`, and passes the result to the framework's URL generator.
+
+---
+
+## 3. Errors, defects in PHP, and how a port differs
+
+### 3.1 Errors
+
+PHP throws `InvalidBarcodeException` for everything below except the check digit, which throws `WrongCheckDigitException`.
+
+- **Unsupported type:** `Unsupported barcode type: <type>`, with the type exactly as given.
+- **Encoding failure:** `Unable to encode barcode of type <TYPE> for the given code.` with the type uppercased, followed by one of these hints:
+  - `C128A`: uppercase letters, digits, symbols and control characters are allowed, lowercase are not; use `C128B` or `C128`.
+  - `C128B`: ASCII 32 to 127.
+  - `C128C`: digits only in pairs; a separate hint when the count is odd.
+  - `C128`: a character cannot be represented.
+  - `GS1-128`: application identifiers go in parentheses (only when the code does not start with `(`), an unknown identifier, or the field's own length rule.
+  - `C39`, `C39+`: the Code 39 character set; use `C39E` for extended characters.
+  - `S25`, `S25+`, `I25`, `I25+`, `MSI`, `MSI+`, `EAN2`, `EAN5`, `EAN8`, `EAN13`, `UPCA`, `UPCE`, `PHARMA`, `PHARMA2T`, `POSTNET`, `PLANET`: a numeric code is required.
+  - `DATAMATRIX`, `PDF417`, `QRCODE`: the payload may be empty or too long.
+  - `C39E`, `C39E+`, `C93`, `CODABAR`, `CODE11`, `IMB`: no hint.
+
+  The exact text of every hint is in the `err-*` fixtures.
+- **Wrong check digit:** thrown by `EAN8`, `EAN13` and `UPCA` when the given check digit differs from the computed one.
+
+### 3.2 Defects in PHP, and how a port differs
+
+Each item is a behaviour a port should not reproduce. Record each one as a `diverged` ability in `parity.toml`, with a test showing the port's behaviour. Four of them are already decided and recorded in [`decisions/0001`](decisions/0001-keep-data-the-caller-can-read.md); the four `diverged` abilities in `parity.toml` name their fixtures.
+
+1. **Unescaped markup (`common.security.markup_escape`).** The code text and the colour go into SVG and HTML unescaped, so a code such as `<script>` or a colour such as `red;background:url(...)` injects markup. A port validates the colour against a closed grammar and escapes the code text. For ordinary codes and colours the output stays byte-identical to PHP.
+2. **Unbounded sizes (`common.security.bounds`).** `w`, `h`, `padding`, the payload and the logo are not limited, so a large value can exhaust memory. A port returns an error above documented limits.
+3. **Crashes instead of errors.** Several rejected inputs make PHP warn, throw a `TypeError`, `DivisionByZeroError` or `ValueError`, or (two-track Pharmacode at `0`, empty or non-numeric input) loop forever. A port returns a typed error for every invalid input.
+4. **Silent failures.** An unreadable logo is skipped, a failed file write returns the payload string, and `QRCODE,h` or `QRCODE,X` quietly means level `L`. A port reports each as an error.
+5. **Wrong-check-digit message.** PHP prints `Expected <given> get <computed>`, with the two digits the wrong way round, and prints nothing when either digit is `0`. A port reports both digits correctly.
+6. **Shifted modules in written 2D PNG files.** `DNS2D::getBarcodePNGPath` and `getBarcodePNGUri` draw every module one pixel right and down and one pixel wider and taller than the in-memory PNG does, so the symbol bleeds into its quiet zone and its last module row and column are cut off. Compare the fixtures `datamatrix-png-white-bg` and `file-2d-png-path-same-symbol-in-memory`: same input, the file's bars reach one pixel further. A port writes the same image it returns in memory.
+7. **Mutable generators.** `setPadding`, `setLogo` and `setStorPath` change a shared singleton for the rest of the request. A port takes these as per-call or per-instance options.
+8. **Random QR masks.** PHP draws random numbers to choose two of the eight mask patterns to score, so the same payload gives different symbols. A port scores every mask, as ISO/IEC 18004 describes.
+9. **Config file and magic methods.** PHP publishes a config file and reaches its protected methods through `__call` and `__callStatic`. A port configures itself the way its framework does and exposes only typed public APIs.
+10. **Codabar start and stop letters (decided).** PHP always adds an `A` at both ends and accepts letters anywhere. A port treats a letter `A` to `D` in the first or last position as that end's start or stop character, adds `A` only where it is missing, and rejects `A` to `D` anywhere else.
+11. **Lowercase in Code 39 Full ASCII and Code 93 (decided).** PHP uppercases the code first, so `a` and `A` give the same bars. A port does not uppercase: it encodes lowercase with the `+` shift pair of ISO/IEC 16388 Annex A, and natively in Code 93. Plain Code 39 (`C39`, `C39+`) keeps PHP's uppercasing, because Code 39 has no lowercase.
+12. **Vertical tab (decided).** PHP rejects byte `0x0B` in Code 39 Full ASCII and Code 93 because of a broken table entry. A port encodes it with the `$K` shift pair, as both standards define.
+
+### 3.3 What "the same" means for 2D symbols
+
+The ISO standards allow several valid symbols for one payload: QR leaves the mask to the encoder, Data Matrix leaves the choice between ASCII, C40, Text, X12, EDIFACT and Base 256, and PDF417 leaves the compaction and the error-correction level. PHP's choices are its own, and item 8 above means its QR choice is not even stable. PHP's QR encoder also picks a larger version than the standard's minimum for some payloads: 25 uppercase characters at level `L` fit version 1 by the ISO/IEC 18004 capacity table, and PHP puts them in version 2. So a 2D ability is tested on three separate claims:
+
+1. **Renderer parity.** Given the same module grid and options, the port's SVG and HTML are byte-identical to PHP's. Every 2D fixture carries the reference grid as `grid`: `cols`, `rows`, and `rows_hex`, one string per row with the modules bit-packed from the leftmost column, most significant bit first, zero-padded to a byte.
+2. **Decode parity.** An independent decoder recovers exactly the payload bytes from the port's symbol, with the requested error-correction level and parameters. Every 2D ability needs this.
+3. **Matrix parity.** The port's grid equals PHP's `grid` for the same input. Optional: claim it only for the inputs where it holds.
+
+A port whose QR mask differs from the fixtures still satisfies 1 and 2, and should not claim 3.
+
+---
+
+## 4. Laravel integration in PHP
+
+- **Config:** One key, `barcode.store_path`. The published config file defaults it to the application's
+  public directory. Outside Laravel the generators fall back to the system temp directory.
+- **Service provider:** `register()` binds two singletons, `DNS1D` and `DNS2D`; `boot()` publishes the
+  config file; `provides()` lists both bindings. Composer's Laravel auto-discovery registers the
+  provider and the two facade aliases `DNS1D` and `DNS2D`.
+- **Facades:** Each facade forwards to its singleton, so `setPadding`, `setLogo` and `setStorPath` called
+  through a facade change that singleton for the rest of the request.
+- **Documented template use:** The README shows the SVG and HTML output printed unescaped
+  (`{!! ... !!}`), and the PNG and JPEG base64 strings placed in a `data:` URL.
+
+How a Laravel for Rust package registers services and config is the implementer's design choice: follow
+the framework's conventions and the `port-package` skill. This section only states what PHP does.
+
+---
+
+## 5. Conformance fixtures (`format_version: 1`)
+
+The fixtures are PHP's answers to the cases in `conformance/cases/`. The format is documented in
+[`conformance/README.md`](../conformance/README.md); what matters for implementation:
+
+- **SVG and HTML** fixtures hold the exact string PHP returned. Byte-for-byte equality with these strings
+  is the test of the renderers and, for 1D, of the encoders.
+- **PNG and JPEG** fixtures hold facts about the decoded image, not bytes: size, clear-pixel count,
+  background and bar colours, bar-pixel count and bounding box, three horizontal scanlines (1D) and a
+  one-sample-per-module grid (2D). Rows that cross the human-readable text are reported as `hri_band`
+  and are excluded from the scanlines, because they depend on PHP's bitmap font.
+- **File output** fixtures hold the relative path or URL PHP built, including how a custom `filename` is
+  sanitised, and the same raster facts for the file.
+- **Error** fixtures hold the exception class and message.
+- Every QR case records the random `seed` that makes PHP's mask choice reproducible. A port that selects
+  a mask by the standard's scoring rule will produce a different but equally valid symbol for those
+  cases: the three-tier 2D contract in section 3.2 says which comparison applies.
+
+The generator calls only the public API of `milon/barcode` `v13.6.0` and records outputs only.
+
+---
+
+## Provenance and handover log
+
+- **2026-12-04 — Spec writer (Session 1):** Read `milon/barcode` `v13.6.0` (commit `aff97c2d830c826313a2c435d3485479249b8747`, LGPL-3.0) to author this specification (`design/SPEC.md`), the shared Linear document `"Barcode: behaviour spec"` (`18ea8eea0fd5`), `parity.toml` (68 abilities, all `planned`), and `conformance/` (independently authored cases, public-API-only PHP generator, and PHP-generated fixtures). Wrote no implementation code and copied no upstream code or encoding tables.
+- **Handover to Session 2 (Implementer):** Fresh session with zero exposure to `milon/barcode` PHP source or tests. Implement `laravel-rust-barcode-core` and `laravel-rust-barcode` strictly from this document, the cited public standards, permissive third-party crates, and `conformance/fixtures/`.

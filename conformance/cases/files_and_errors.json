@@ -1,0 +1,498 @@
+[
+  {
+    "id": "file-1d-png-path-default-slug",
+    "ability": "1d.output.png_path",
+    "surface": "1d",
+    "method": "getBarcodePNGPath",
+    "input": {
+      "code": "SKU-1042",
+      "type": "C39",
+      "w": 2,
+      "h": 30,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "showCode": false,
+      "bgcolor": [
+        255,
+        255,
+        255
+      ]
+    }
+  },
+  {
+    "id": "file-1d-png-path-custom-sanitized",
+    "ability": "common.filename_sanitize",
+    "surface": "1d",
+    "method": "getBarcodePNGPath",
+    "input": {
+      "code": "SKU-1042",
+      "type": "C39",
+      "w": 2,
+      "h": 30,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "showCode": false,
+      "bgcolor": [
+        255,
+        255,
+        255
+      ],
+      "filename": "../traversal/label-42.PNG"
+    }
+  },
+  {
+    "id": "file-1d-jpg-path-custom-jpeg-ext",
+    "ability": "1d.output.jpg_path",
+    "surface": "1d",
+    "method": "getBarcodeJPGPath",
+    "input": {
+      "code": "SKU-1042",
+      "type": "C39",
+      "w": 2,
+      "h": 30,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "showCode": false,
+      "filename": "nested\\card-9.jpeg"
+    }
+  },
+  {
+    "id": "file-1d-png-uri",
+    "ability": "1d.output.png_uri",
+    "surface": "1d",
+    "method": "getBarcodePNGUri",
+    "input": {
+      "code": "URI-1D-1",
+      "type": "C128",
+      "w": 2,
+      "h": 30,
+      "color": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "file-1d-jpg-uri",
+    "ability": "1d.output.jpg_uri",
+    "surface": "1d",
+    "method": "getBarcodeJPGUri",
+    "input": {
+      "code": "URI-1D-2",
+      "type": "C128",
+      "w": 2,
+      "h": 30,
+      "color": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "file-2d-png-path-default-slug",
+    "ability": "2d.output.png_path",
+    "surface": "2d",
+    "method": "getBarcodePNGPath",
+    "input": {
+      "code": "https://example.test/item/7",
+      "type": "QRCODE",
+      "w": 3,
+      "h": 3,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bgcolor": [
+        255,
+        255,
+        255
+      ],
+      "seed": 2001
+    }
+  },
+  {
+    "id": "file-2d-png-path-custom-filename",
+    "ability": "common.filename_sanitize",
+    "surface": "2d",
+    "method": "getBarcodePNGPath",
+    "input": {
+      "code": "https://example.test/item/7",
+      "type": "QRCODE,H",
+      "w": 3,
+      "h": 3,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bgcolor": [
+        255,
+        255,
+        255
+      ],
+      "filename": "item-7.png",
+      "seed": 2002
+    }
+  },
+  {
+    "id": "file-2d-png-uri",
+    "ability": "2d.output.png_uri",
+    "surface": "2d",
+    "method": "getBarcodePNGUri",
+    "input": {
+      "code": "DM-URI-1",
+      "type": "DATAMATRIX",
+      "w": 3,
+      "h": 3,
+      "color": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "file-2d-png-path-same-symbol-in-memory",
+    "ability": "2d.output.png_path",
+    "surface": "2d",
+    "method": "getBarcodePNGPath",
+    "input": {
+      "code": "DM-SAMPLE-12345",
+      "type": "DATAMATRIX",
+      "w": 4,
+      "h": 4,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bgcolor": [
+        255,
+        255,
+        255
+      ],
+      "padding": 4
+    },
+    "notes": "Same input as datamatrix-png-white-bg. PHP's file writer draws each module one pixel right and down and one pixel larger, so the bars run into the quiet zone and the last module row and column are clipped: compare bar_bbox and bar_pixel_count."
+  },
+  {
+    "id": "err-1d-unsupported-type",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "123",
+      "type": "NOTATYPE"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-1d-type-trailing-space",
+    "ability": "common.type_case_insensitive",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "123",
+      "type": "C39 "
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-2d-unsupported-raw",
+    "ability": "common.error.invalid_barcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "123",
+      "type": "RAW"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-2d-unsupported-test",
+    "ability": "common.error.invalid_barcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "123",
+      "type": "TEST"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-c39-invalid-char",
+    "ability": "1d.c39",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "BAD!",
+      "type": "C39"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-c39e-vt-byte",
+    "ability": "1d.c39e",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code_hex": "410b42",
+      "type": "C39E"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-c93-vt-byte",
+    "ability": "1d.c93",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code_hex": "410b42",
+      "type": "C93"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-s25-non-digit",
+    "ability": "1d.s25",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "12A4",
+      "type": "S25"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-i25-non-digit",
+    "ability": "1d.i25",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "12A4",
+      "type": "I25"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-c128a-lowercase",
+    "ability": "1d.c128a",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "abc",
+      "type": "C128A"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-c128b-control",
+    "ability": "1d.c128b",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code_hex": "410142",
+      "type": "C128B"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-c128c-odd-length",
+    "ability": "1d.c128c",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "12345",
+      "type": "C128C"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-c128c-letters",
+    "ability": "1d.c128c",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "12AB",
+      "type": "C128C"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-gs1-128-no-parens",
+    "ability": "1d.gs1_128",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "0109501101530003",
+      "type": "GS1-128"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-gs1-128-unknown-ai",
+    "ability": "1d.gs1_128",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "(9999)123",
+      "type": "GS1-128"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-gs1-128-wrong-length",
+    "ability": "1d.gs1_128",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "(01)12345",
+      "type": "GS1-128"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-ean8-empty",
+    "ability": "1d.ean8",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "",
+      "type": "EAN8"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-ean13-non-digit",
+    "ability": "1d.ean13",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "590123412345X",
+      "type": "EAN13"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-msi-lowercase",
+    "ability": "1d.msi",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "12ab",
+      "type": "MSI"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-codabar-invalid-char",
+    "ability": "1d.codabar",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "12Z",
+      "type": "CODABAR"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-code11-invalid-char",
+    "ability": "1d.code11",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "12A",
+      "type": "CODE11"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-imb-bad-routing-len",
+    "ability": "1d.imb",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567094987654321-123",
+      "type": "IMB"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-wrong-check-digit-nonzero",
+    "ability": "common.error.wrong_check_digit",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "12345681",
+      "type": "EAN8"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-wrong-check-digit-zero",
+    "ability": "common.error.wrong_check_digit",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "5901234123450",
+      "type": "EAN13"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-qr-empty",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "",
+      "type": "QRCODE"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-qr-literal-backslash-zero",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "\\0",
+      "type": "QRCODE"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-datamatrix-empty",
+    "ability": "2d.datamatrix",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "",
+      "type": "DATAMATRIX"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-pdf417-empty",
+    "ability": "2d.pdf417",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "",
+      "type": "PDF417"
+    },
+    "expect_error": true
+  }
+]

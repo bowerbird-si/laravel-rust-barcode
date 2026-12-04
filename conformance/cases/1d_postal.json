@@ -1,0 +1,100 @@
+[
+  {
+    "id": "postnet-svg-5-digit",
+    "ability": "1d.postnet",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "90210", "type": "POSTNET", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "postnet-svg-9-digit-hyphen",
+    "ability": "1d.postnet",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "12345-6789", "type": "POSTNET", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "postnet-png-two-heights",
+    "ability": "1d.postnet",
+    "surface": "1d",
+    "method": "getBarcodePNG",
+    "input": { "code": "12345-6789", "type": "POSTNET", "w": 2, "h": 40, "color": [0, 0, 0], "showCode": false, "bgcolor": [255, 255, 255] }
+  },
+  {
+    "id": "planet-svg-11-digit",
+    "ability": "1d.planet",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "40123456789", "type": "PLANET", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "planet-png-two-heights",
+    "ability": "1d.planet",
+    "surface": "1d",
+    "method": "getBarcodePNG",
+    "input": { "code": "40123456789", "type": "PLANET", "w": 2, "h": 40, "color": [0, 0, 0], "showCode": false, "bgcolor": [255, 255, 255] }
+  },
+  {
+    "id": "rms4cc-svg-alnum-lowercase",
+    "ability": "1d.rms4cc",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "sn34rd1a", "type": "RMS4CC", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "rms4cc-png-four-states",
+    "ability": "1d.rms4cc",
+    "surface": "1d",
+    "method": "getBarcodePNG",
+    "input": { "code": "SN34RD1A", "type": "RMS4CC", "w": 2, "h": 36, "color": [0, 0, 0], "showCode": false, "bgcolor": [255, 255, 255] }
+  },
+  {
+    "id": "kix-svg-alnum",
+    "ability": "1d.kix",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "2500GG30250", "type": "KIX", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "kix-png-four-states",
+    "ability": "1d.kix",
+    "surface": "1d",
+    "method": "getBarcodePNG",
+    "input": { "code": "2500GG30250", "type": "KIX", "w": 2, "h": 36, "color": [0, 0, 0], "showCode": false, "bgcolor": [255, 255, 255] }
+  },
+  {
+    "id": "imb-svg-tracking-only",
+    "ability": "1d.imb",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "01234567094987654321", "type": "IMB", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "imb-svg-routing-5",
+    "ability": "1d.imb",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "01234567094987654321-01234", "type": "IMB", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "imb-svg-routing-9",
+    "ability": "1d.imb",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "01234567094987654321-012345678", "type": "IMB", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "imb-svg-routing-11",
+    "ability": "1d.imb",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": { "code": "01234567094987654321-01234567891", "type": "IMB", "w": 2, "h": 30, "color": "black", "showCode": false, "inline": true }
+  },
+  {
+    "id": "imb-png-four-states",
+    "ability": "1d.imb",
+    "surface": "1d",
+    "method": "getBarcodePNG",
+    "input": { "code": "01234567094987654321-01234567891", "type": "IMB", "w": 2, "h": 36, "color": [0, 0, 0], "showCode": false, "bgcolor": [255, 255, 255] }
+  }
+]

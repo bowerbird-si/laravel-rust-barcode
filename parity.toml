@@ -1,0 +1,451 @@
+# The PHP parity contract for this port. Format: the kit's parity/README.md.
+# Validate with `scripts/kit parity validate`; the README's parity table is generated from it.
+#
+# milon/barcode is LGPL-3.0 and this package is MIT: an independent implementation. Nobody who
+# implements reads the PHP source; see design/SPEC.md and the port-package skill.
+schema = 1
+
+[upstream]
+package = "milon/barcode"
+version = "v13.6.0"
+commit = "aff97c2d830c826313a2c435d3485479249b8747"     # the full commit SHA of that release
+license = "LGPL-3.0"
+url = "https://github.com/milon/barcode"
+
+[environment]
+# The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
+
+[environment.packages]
+"illuminate/support" = "v13.45.0"
+"milon/barcode" = "v13.6.0"
+
+[regenerate]
+setup = "install-php-extensions bcmath gd @composer >/dev/null"
+command = "conformance/generate.sh"
+outputs = ["conformance/fixtures"]
+
+[fixtures]
+count = 181
+source = "self"
+
+[parity]
+level = "partial"
+verified = 2026-12-04
+
+# One row per upstream ability. Every row starts `planned`: nothing is implemented yet. The shared
+# behaviour is in design/SPEC.md; the evidence is in conformance/fixtures/cases/<group>.json#<case id>.
+# Core rows are the abilities a typical app uses.
+
+# ---- 1D symbologies --------------------------------------------------------------------------------
+[[ability]]
+id = "1d.c39"
+upstream = "DNS1D type C39 (Code 39)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "1d.c39_plus"
+upstream = "DNS1D type C39+ (Code 39 with mod-43 checksum)"
+status = "planned"
+
+[[ability]]
+id = "1d.c39e"
+upstream = "DNS1D type C39E (Code 39 Extended)"
+status = "planned"
+
+[[ability]]
+id = "1d.c39e_plus"
+upstream = "DNS1D type C39E+ (Code 39 Extended with checksum)"
+status = "planned"
+
+[[ability]]
+id = "1d.c93"
+upstream = "DNS1D type C93 (Code 93)"
+status = "planned"
+
+[[ability]]
+id = "1d.s25"
+upstream = "DNS1D type S25 (Standard 2 of 5)"
+status = "planned"
+
+[[ability]]
+id = "1d.s25_plus"
+upstream = "DNS1D type S25+ (Standard 2 of 5 with checksum)"
+status = "planned"
+
+[[ability]]
+id = "1d.i25"
+upstream = "DNS1D type I25 (Interleaved 2 of 5)"
+status = "planned"
+
+[[ability]]
+id = "1d.i25_plus"
+upstream = "DNS1D type I25+ (Interleaved 2 of 5 with checksum)"
+status = "planned"
+
+[[ability]]
+id = "1d.c128"
+upstream = "DNS1D type C128 (Code 128, automatic code sets A/B/C)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "1d.c128a"
+upstream = "DNS1D type C128A (Code 128 code set A)"
+status = "planned"
+
+[[ability]]
+id = "1d.c128b"
+upstream = "DNS1D type C128B (Code 128 code set B)"
+status = "planned"
+
+[[ability]]
+id = "1d.c128c"
+upstream = "DNS1D type C128C (Code 128 code set C)"
+status = "planned"
+
+[[ability]]
+id = "1d.gs1_128"
+upstream = "DNS1D type GS1-128 (parenthesized application identifiers)"
+status = "planned"
+
+[[ability]]
+id = "1d.ean2"
+upstream = "DNS1D type EAN2 (2-digit add-on)"
+status = "planned"
+
+[[ability]]
+id = "1d.ean5"
+upstream = "DNS1D type EAN5 (5-digit add-on)"
+status = "planned"
+
+[[ability]]
+id = "1d.ean8"
+upstream = "DNS1D type EAN8"
+status = "planned"
+
+[[ability]]
+id = "1d.ean13"
+upstream = "DNS1D type EAN13"
+status = "planned"
+core = true
+
+[[ability]]
+id = "1d.upca"
+upstream = "DNS1D type UPCA"
+status = "planned"
+core = true
+
+[[ability]]
+id = "1d.upce"
+upstream = "DNS1D type UPCE"
+status = "planned"
+
+[[ability]]
+id = "1d.msi"
+upstream = "DNS1D type MSI"
+status = "planned"
+
+[[ability]]
+id = "1d.msi_plus"
+upstream = "DNS1D type MSI+ (modulo-11 checksum)"
+status = "planned"
+
+[[ability]]
+id = "1d.postnet"
+upstream = "DNS1D type POSTNET"
+status = "planned"
+
+[[ability]]
+id = "1d.planet"
+upstream = "DNS1D type PLANET"
+status = "planned"
+
+[[ability]]
+id = "1d.rms4cc"
+upstream = "DNS1D type RMS4CC (Royal Mail 4-state)"
+status = "planned"
+
+[[ability]]
+id = "1d.kix"
+upstream = "DNS1D type KIX"
+status = "planned"
+
+[[ability]]
+id = "1d.imb"
+upstream = "DNS1D type IMB (Intelligent Mail barcode)"
+status = "planned"
+
+[[ability]]
+id = "1d.codabar"
+upstream = "DNS1D type CODABAR"
+status = "planned"
+
+[[ability]]
+id = "1d.code11"
+upstream = "DNS1D type CODE11"
+status = "planned"
+
+[[ability]]
+id = "1d.pharma"
+upstream = "DNS1D type PHARMA (Pharmacode)"
+status = "planned"
+
+[[ability]]
+id = "1d.pharma2t"
+upstream = "DNS1D type PHARMA2T (two-track Pharmacode)"
+status = "planned"
+
+# ---- 2D symbologies --------------------------------------------------------------------------------
+[[ability]]
+id = "2d.qrcode"
+upstream = "DNS2D type QRCODE and QRCODE,L|M|Q|H"
+status = "planned"
+core = true
+
+[[ability]]
+id = "2d.datamatrix"
+upstream = "DNS2D type DATAMATRIX"
+status = "planned"
+core = true
+
+[[ability]]
+id = "2d.pdf417"
+upstream = "DNS2D type PDF417 and PDF417,aspect,ecc"
+status = "planned"
+core = true
+
+[[ability]]
+id = "2d.pdf417.macro"
+upstream = "DNS2D type PDF417,aspect,ecc,total,index,file-id,o0..o6 (Macro PDF417)"
+status = "planned"
+
+# ---- 1D output formats -----------------------------------------------------------------------------
+[[ability]]
+id = "1d.output.svg"
+upstream = "DNS1D::getBarcodeSVG(code, type, w = 2, h = 30, color = 'black', showCode = true, inline = false)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "1d.output.svg.inline"
+upstream = "DNS1D::getBarcodeSVG(..., inline = true) omits the XML declaration and doctype"
+status = "planned"
+
+[[ability]]
+id = "1d.output.html"
+upstream = "DNS1D::getBarcodeHTML(code, type, w = 2, h = 30, color = 'black', showCode = 0)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "1d.output.png"
+upstream = "DNS1D::getBarcodePNG(code, type, w, h, color, showCode, bgcolor) returns base64"
+status = "planned"
+core = true
+
+[[ability]]
+id = "1d.output.png_path"
+upstream = "DNS1D::getBarcodePNGPath(..., filename = null)"
+status = "planned"
+
+[[ability]]
+id = "1d.output.png_uri"
+upstream = "DNS1D::getBarcodePNGUri(code, type, w, h, color)"
+status = "planned"
+
+[[ability]]
+id = "1d.output.jpg"
+upstream = "DNS1D::getBarcodeJPG(code, type, w, h, color, showCode) returns base64"
+status = "planned"
+
+[[ability]]
+id = "1d.output.jpg_path"
+upstream = "DNS1D::getBarcodeJPGPath(..., filename = null)"
+status = "planned"
+
+[[ability]]
+id = "1d.output.jpg_uri"
+upstream = "DNS1D::getBarcodeJPGUri(code, type, w, h, color)"
+status = "planned"
+
+[[ability]]
+id = "1d.hri.default"
+upstream = "1D human-readable code under the bars (showCode, non-EAN/UPC)"
+status = "planned"
+
+[[ability]]
+id = "1d.hri.ean_upc"
+upstream = "Retail EAN-8, EAN-13, UPC-A and UPC-E layout: taller guard bars and split digits"
+status = "planned"
+
+[[ability]]
+id = "1d.padding"
+upstream = "DNS1D::setPadding / getPadding (quiet zone)"
+status = "planned"
+
+[[ability]]
+id = "1d.bgcolor"
+upstream = "DNS1D::getBarcodePNG bgcolor (transparent by default)"
+status = "planned"
+
+# ---- 2D output formats -----------------------------------------------------------------------------
+[[ability]]
+id = "2d.output.svg"
+upstream = "DNS2D::getBarcodeSVG(code, type, w = 3, h = 3, color = 'black')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "2d.output.html"
+upstream = "DNS2D::getBarcodeHTML(code, type, w = 10, h = 10, color = 'black')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "2d.output.png"
+upstream = "DNS2D::getBarcodePNG(code, type, w, h, color, bgcolor) returns base64"
+status = "planned"
+core = true
+
+[[ability]]
+id = "2d.output.png_path"
+upstream = "DNS2D::getBarcodePNGPath(..., filename = null)"
+status = "planned"
+
+[[ability]]
+id = "2d.output.png_uri"
+upstream = "DNS2D::getBarcodePNGUri(code, type, w, h, color)"
+status = "planned"
+
+[[ability]]
+id = "2d.padding"
+upstream = "DNS2D::setPadding / getPadding (quiet zone)"
+status = "planned"
+
+[[ability]]
+id = "2d.bgcolor"
+upstream = "DNS2D::getBarcodePNG bgcolor (transparent by default)"
+status = "planned"
+
+[[ability]]
+id = "2d.logo"
+upstream = "DNS2D::setLogo(path, widthPercent) / getLogoPath (centred logo on PNG output)"
+status = "planned"
+
+# ---- Shared behaviour ------------------------------------------------------------------------------
+[[ability]]
+id = "common.type_case_insensitive"
+upstream = "Barcode type names match without regard to ASCII case (strtoupper)"
+status = "planned"
+
+[[ability]]
+id = "common.store_path"
+upstream = "setStorPath, config('barcode.store_path') and the temp-directory fallback"
+status = "planned"
+
+[[ability]]
+id = "common.filename_sanitize"
+upstream = "Custom filename: directory stripped, image extension removed, slug of the code as default"
+status = "planned"
+
+[[ability]]
+id = "common.error.invalid_barcode"
+upstream = "InvalidBarcodeException (unsupported type, encoding failure with a hint)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "common.error.wrong_check_digit"
+upstream = "WrongCheckDigitException on an EAN-8, EAN-13 or UPC-A check-digit mismatch"
+status = "planned"
+
+# ---- Decided differences (design/decisions/0001): accepted by the OSS Orchestrator for both ports ----
+# PHP's output for each case is in the fixtures; the port is tested to differ from it in the stated way.
+[[ability]]
+id = "1d.codabar.caller_start_stop"
+upstream = "DNS1D type CODABAR always adds A at both ends, so A1234B becomes AA1234BB"
+status = "diverged"
+reason = "A letter A-D at the first or last position is that end's start or stop character; A is added only where it is missing, and A-D elsewhere is an error. PHP doubles letters the caller supplied and accepts letters inside the code (design/decisions/0001)."
+tests = [
+  "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-start-stop-b",
+  "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-start-only",
+  "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-caller-stop-only",
+  "conformance/fixtures/cases/1d_industrial_retail.json#codabar-svg-interior-letters",
+  "conformance/fixtures/cases/1d_industrial_retail.json#err-codabar-invalid-letter-e",
+]
+
+[[ability]]
+id = "1d.c39e.lowercase"
+upstream = "DNS1D types C39E and C39E+ uppercase the code before the Code 39 Full ASCII expansion, so a encodes as A"
+status = "diverged"
+reason = "No uppercasing before the expansion: lowercase uses the ISO/IEC 16388 Annex A plus-shift, so the scanner reads back the caller's text (design/decisions/0001)."
+tests = [
+  "conformance/fixtures/cases/1d_core.json#c39e-svg-lowercase-vs-upper",
+  "conformance/fixtures/cases/1d_core.json#c39e-svg-hello",
+  "conformance/fixtures/cases/1d_core.json#c39e-svg-shift-and-symbol",
+  "conformance/fixtures/cases/1d_core.json#c39e-plus-svg-lowercase",
+  "conformance/fixtures/cases/1d_core.json#c39e-plus-svg-hello",
+]
+
+[[ability]]
+id = "1d.c93.lowercase"
+upstream = "DNS1D type C93 uppercases the code before expansion, so a encodes as A"
+status = "diverged"
+reason = "No uppercasing: lowercase is native in Code 93, so the scanner reads back the caller's text (design/decisions/0001)."
+tests = [
+  "conformance/fixtures/cases/1d_industrial_retail.json#c93-svg-lowercase-vs-upper",
+  "conformance/fixtures/cases/1d_industrial_retail.json#c93-svg-hello",
+]
+
+[[ability]]
+id = "1d.vertical_tab"
+upstream = "DNS1D types C39E, C39E+ and C93 reject byte 0x0B (InvalidBarcodeException)"
+status = "diverged"
+reason = "Byte 0x0B is encoded as ISO/IEC 16388 Annex A and Code 93 define it, with the dollar-K shift pair, instead of being rejected because of a defect in PHP's expansion table (design/decisions/0001)."
+tests = [
+  "conformance/fixtures/cases/files_and_errors.json#err-c39e-vt-byte",
+  "conformance/fixtures/cases/files_and_errors.json#err-c93-vt-byte",
+]
+
+# ---- Deliberate differences (planned until the port implements and tests them) ---------------------
+[[ability]]
+id = "common.security.markup_escape"
+upstream = "The code text and colour go into SVG and HTML unescaped"
+status = "planned"
+
+[[ability]]
+id = "common.security.bounds"
+upstream = "Unbounded dimensions, padding and logo size"
+status = "planned"
+
+# ---- Laravel integration ---------------------------------------------------------------------------
+[[ability]]
+id = "laravel.config.store_path"
+upstream = "config('barcode.store_path') (publishable config file)"
+status = "planned"
+
+[[ability]]
+id = "laravel.provider"
+upstream = "BarcodeServiceProvider::register / boot / provides"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.facade.dns1d"
+upstream = "DNS1D facade (container singleton 'DNS1D')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.facade.dns2d"
+upstream = "DNS2D facade (container singleton 'DNS2D')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.html_safe"
+upstream = "Documented Blade use: {!! DNS1D::getBarcodeHTML(...) !!}"
+status = "planned"

@@ -1,0 +1,20 @@
+[package]
+name = "laravel-rust-barcode"
+description = "Rust port of milon/barcode: 1D and 2D barcode generator (SVG, HTML, PNG, JPEG) for Laravel for Rust. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-barcode"
+readme = "README.md"
+keywords = ["laravel", "barcode", "milon"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

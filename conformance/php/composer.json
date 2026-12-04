@@ -1,0 +1,16 @@
+{
+    "name": "bowerbird-si/laravel-rust-barcode-conformance",
+    "description": "The PHP oracle for laravel-rust-barcode (and its Go sibling) conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "ext-bcmath": "*",
+        "ext-gd": "*",
+        "milon/barcode": "v13.6.0"
+    },
+    "config": {
+        "platform-check": false,
+        "sort-packages": true
+    }
+}

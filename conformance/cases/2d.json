@@ -1,0 +1,508 @@
+[
+  {
+    "id": "qr-svg-default-l",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "https://example.test/barcode",
+      "type": "QRCODE",
+      "w": 3,
+      "h": 3,
+      "color": "black",
+      "seed": 1001
+    }
+  },
+  {
+    "id": "qr-svg-ec-m",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "https://example.test/barcode",
+      "type": "QRCODE,M",
+      "w": 3,
+      "h": 3,
+      "color": "black",
+      "seed": 1002
+    }
+  },
+  {
+    "id": "qr-svg-ec-q",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "https://example.test/barcode",
+      "type": "QRCODE,Q",
+      "w": 3,
+      "h": 3,
+      "color": "black",
+      "seed": 1003
+    }
+  },
+  {
+    "id": "qr-svg-ec-h",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "https://example.test/barcode",
+      "type": "QRCODE,H",
+      "w": 3,
+      "h": 3,
+      "color": "#112233",
+      "seed": 1004
+    }
+  },
+  {
+    "id": "qr-svg-lowercase-ec-php-fallback",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "HELLO",
+      "type": "QRCODE,h",
+      "w": 3,
+      "h": 3,
+      "color": "black",
+      "seed": 1005
+    },
+    "notes": "PHP validates ECC case-sensitively and silently falls back to L; Rust/Go intentionally parse case-insensitively."
+  },
+  {
+    "id": "qr-svg-case-insensitive-prefix",
+    "ability": "common.type_case_insensitive",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "HELLO",
+      "type": "qrcode,H",
+      "w": 3,
+      "h": 3,
+      "color": "black",
+      "seed": 1006
+    }
+  },
+  {
+    "id": "qr-svg-single-zero",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "0",
+      "type": "QRCODE,L",
+      "w": 3,
+      "h": 3,
+      "color": "black",
+      "seed": 1007
+    }
+  },
+  {
+    "id": "qr-svg-utf8-payload",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "Café ✓日本",
+      "type": "QRCODE,L",
+      "w": 2,
+      "h": 2,
+      "color": "black",
+      "seed": 1071
+    }
+  },
+  {
+    "id": "qr-svg-numeric-long",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "0123456789012345678901234567890123456789",
+      "type": "QRCODE,M",
+      "w": 2,
+      "h": 2,
+      "color": "black",
+      "seed": 1072
+    }
+  },
+  {
+    "id": "qr-svg-alphanumeric-upper",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "HELLO WORLD 123",
+      "type": "QRCODE,Q",
+      "w": 2,
+      "h": 2,
+      "color": "black",
+      "seed": 1073
+    }
+  },
+  {
+    "id": "qr-svg-ec-h-large-version",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "https://example.test/segment/segment/segment/segment/segment/segment/segment/segment/segment/",
+      "type": "QRCODE,H",
+      "w": 1,
+      "h": 1,
+      "color": "black",
+      "seed": 1074
+    }
+  },
+  {
+    "id": "qr-svg-nul-byte",
+    "ability": "2d.qrcode",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code_hex": "00",
+      "type": "QRCODE,L",
+      "w": 3,
+      "h": 3,
+      "color": "black",
+      "seed": 1008
+    }
+  },
+  {
+    "id": "qr-svg-padding",
+    "ability": "2d.padding",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "PAD-2D",
+      "type": "QRCODE,M",
+      "w": 4,
+      "h": 4,
+      "color": "black",
+      "padding": 12,
+      "seed": 1009
+    }
+  },
+  {
+    "id": "qr-html-default",
+    "ability": "2d.output.html",
+    "surface": "2d",
+    "method": "getBarcodeHTML",
+    "input": {
+      "code": "QR-HTML",
+      "type": "QRCODE,L",
+      "w": 10,
+      "h": 10,
+      "color": "black",
+      "seed": 1010
+    }
+  },
+  {
+    "id": "qr-png-transparent",
+    "ability": "2d.output.png",
+    "surface": "2d",
+    "method": "getBarcodePNG",
+    "input": {
+      "code": "https://example.test/qr",
+      "type": "QRCODE,M",
+      "w": 4,
+      "h": 4,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "seed": 1011
+    }
+  },
+  {
+    "id": "qr-png-bgcolor-and-padding",
+    "ability": "2d.bgcolor",
+    "surface": "2d",
+    "method": "getBarcodePNG",
+    "input": {
+      "code": "https://example.test/qr",
+      "type": "QRCODE,M",
+      "w": 4,
+      "h": 4,
+      "color": [
+        10,
+        20,
+        30
+      ],
+      "bgcolor": [
+        245,
+        245,
+        245
+      ],
+      "padding": 8,
+      "seed": 1012
+    }
+  },
+  {
+    "id": "qr-png-logo-default",
+    "ability": "2d.logo",
+    "surface": "2d",
+    "method": "getBarcodePNG",
+    "input": {
+      "code": "https://example.test/logo",
+      "type": "QRCODE,H",
+      "w": 6,
+      "h": 6,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bgcolor": [
+        255,
+        255,
+        255
+      ],
+      "logo": true,
+      "logo_width_percent": 0.2,
+      "seed": 1013
+    }
+  },
+  {
+    "id": "qr-png-logo-clamped-high",
+    "ability": "2d.logo",
+    "surface": "2d",
+    "method": "getBarcodePNG",
+    "input": {
+      "code": "https://example.test/logo",
+      "type": "QRCODE,H",
+      "w": 6,
+      "h": 6,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bgcolor": [
+        255,
+        255,
+        255
+      ],
+      "logo": true,
+      "logo_width_percent": 0.8,
+      "seed": 1014
+    }
+  },
+  {
+    "id": "datamatrix-svg-ascii",
+    "ability": "2d.datamatrix",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "DM-SAMPLE-12345",
+      "type": "DATAMATRIX",
+      "w": 3,
+      "h": 3,
+      "color": "black"
+    }
+  },
+  {
+    "id": "datamatrix-svg-mixed-punctuation",
+    "ability": "2d.datamatrix",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "A12345#B67890#CDEF#XYZ123#",
+      "type": "DATAMATRIX",
+      "w": 3,
+      "h": 3,
+      "color": "black"
+    }
+  },
+  {
+    "id": "datamatrix-svg-spaces-and-dots",
+    "ability": "2d.datamatrix",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "901x 3.5-A10-SAMPLE",
+      "type": "DATAMATRIX",
+      "w": 3,
+      "h": 3,
+      "color": "black"
+    }
+  },
+  {
+    "id": "datamatrix-html",
+    "ability": "2d.datamatrix",
+    "surface": "2d",
+    "method": "getBarcodeHTML",
+    "input": {
+      "code": "DM-HTML",
+      "type": "DATAMATRIX",
+      "w": 8,
+      "h": 8,
+      "color": "black"
+    }
+  },
+  {
+    "id": "datamatrix-png-white-bg",
+    "ability": "2d.datamatrix",
+    "surface": "2d",
+    "method": "getBarcodePNG",
+    "input": {
+      "code": "DM-SAMPLE-12345",
+      "type": "DATAMATRIX",
+      "w": 4,
+      "h": 4,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bgcolor": [
+        255,
+        255,
+        255
+      ],
+      "padding": 4
+    }
+  },
+  {
+    "id": "datamatrix-svg-long-payload-base256-boundary",
+    "ability": "2d.datamatrix",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "type": "DATAMATRIX",
+      "w": 1,
+      "h": 1,
+      "color": "black"
+    }
+  },
+  {
+    "id": "pdf417-svg-default",
+    "ability": "2d.pdf417",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "PDF417 Sample Payload 12345",
+      "type": "PDF417",
+      "w": 2,
+      "h": 1,
+      "color": "black"
+    }
+  },
+  {
+    "id": "pdf417-svg-custom-aspect-ecc",
+    "ability": "2d.pdf417",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "PDF417 Aspect Three ECC Two",
+      "type": "PDF417,3,2",
+      "w": 2,
+      "h": 1,
+      "color": "black"
+    }
+  },
+  {
+    "id": "pdf417-svg-ecl-8-min-columns",
+    "ability": "2d.pdf417",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "ECC8",
+      "type": "PDF417,0.5,8",
+      "w": 2,
+      "h": 1,
+      "color": "black"
+    }
+  },
+  {
+    "id": "pdf417-svg-control-delimiters",
+    "ability": "2d.pdf417",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code_hex": "5b293e2b30361d31305644454d4f1d50393837361e04",
+      "type": "PDF417",
+      "w": 2,
+      "h": 1,
+      "color": "black"
+    }
+  },
+  {
+    "id": "pdf417-html",
+    "ability": "2d.pdf417",
+    "surface": "2d",
+    "method": "getBarcodeHTML",
+    "input": {
+      "code": "PDF417-HTML",
+      "type": "PDF417",
+      "w": 4,
+      "h": 2,
+      "color": "black"
+    }
+  },
+  {
+    "id": "pdf417-png-white-bg",
+    "ability": "2d.pdf417",
+    "surface": "2d",
+    "method": "getBarcodePNG",
+    "input": {
+      "code": "PDF417 Sample Payload 12345",
+      "type": "PDF417",
+      "w": 2,
+      "h": 2,
+      "color": [
+        0,
+        0,
+        0
+      ],
+      "bgcolor": [
+        255,
+        255,
+        255
+      ],
+      "padding": 4
+    }
+  },
+  {
+    "id": "pdf417-macro-svg-segment-0",
+    "ability": "2d.pdf417.macro",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "Segment zero data",
+      "type": "PDF417,2,2,2,0,001,doc.txt,2,1700000000,Alice,Bob,512,99",
+      "w": 2,
+      "h": 1,
+      "color": "black"
+    }
+  },
+  {
+    "id": "pdf417-macro-svg-final-segment",
+    "ability": "2d.pdf417.macro",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "Segment one final",
+      "type": "PDF417,2,2,2,1,001",
+      "w": 2,
+      "h": 1,
+      "color": "black"
+    }
+  },
+  {
+    "id": "pdf417-macro-svg-comma-escape-0xff",
+    "ability": "2d.pdf417.macro",
+    "surface": "2d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "Comma escape test",
+      "type_hex": "5044463431372c322c322c322c302c3031ff30322c66696c65ff312e747874",
+      "w": 2,
+      "h": 1,
+      "color": "black"
+    },
+    "notes": "type_hex is PDF417,2,2,2,0,01<0xff>02,file<0xff>1.txt (0xFF unescapes to literal comma in PHP)"
+  }
+]

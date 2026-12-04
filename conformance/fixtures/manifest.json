@@ -1,0 +1,21 @@
+{
+    "format_version": 1,
+    "generator": "conformance/php/generate.php",
+    "php": "8.5.12",
+    "packages": {
+        "illuminate/support": "v13.45.0",
+        "milon/barcode": "v13.6.0"
+    },
+    "extensions": {
+        "bcmath": "8.5.12",
+        "gd": "2.3.3"
+    },
+    "case_count": 181,
+    "files": [
+        "cases/1d_core.json",
+        "cases/1d_industrial_retail.json",
+        "cases/1d_postal.json",
+        "cases/2d.json",
+        "cases/files_and_errors.json"
+    ]
+}

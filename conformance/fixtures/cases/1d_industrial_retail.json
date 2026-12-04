@@ -1,0 +1,2696 @@
+[
+    {
+        "id": "c93-svg-basic",
+        "ability": "1d.c93",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "CODE93-TEST!",
+            "type": "C93",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"308\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"46\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"62\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"66\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"80\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"86\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"90\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"104\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"112\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"122\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"144\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"150\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"156\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"162\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"170\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"176\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"180\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"186\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"190\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"198\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"204\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"210\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"216\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"224\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"228\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"234\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"240\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"244\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"252\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"258\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"264\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"270\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"276\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"280\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"288\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"292\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"296\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"306\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "c93-html",
+        "ability": "1d.c93",
+        "surface": "1d",
+        "method": "getBarcodeHTML",
+        "input": {
+            "code": "ab~12",
+            "type": "C93",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": 0
+        },
+        "expected": {
+            "output": "<div style=\"font-size:0;position:relative;width:182px;height:30px;\">\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:0px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:4px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:8px;height:30px;position:absolute;left:8px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:18px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:24px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:28px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:36px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:42px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:48px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:54px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:62px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:68px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:72px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:78px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:82px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:90px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:94px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:100px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:108px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:112px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:120px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:126px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:130px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:140px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:144px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:152px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:158px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:162px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:166px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:8px;height:30px;position:absolute;left:170px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:180px;top:0px;\">&nbsp;</div>\n</div>\n"
+        }
+    },
+    {
+        "id": "c93-png",
+        "ability": "1d.c93",
+        "surface": "1d",
+        "method": "getBarcodePNG",
+        "input": {
+            "code": "CODE93-TEST!",
+            "type": "C93",
+            "w": 2,
+            "h": 36,
+            "color": [
+                0,
+                0,
+                0
+            ],
+            "showCode": false,
+            "bgcolor": [
+                255,
+                255,
+                255
+            ]
+        },
+        "expected": {
+            "mime": "image/png",
+            "width": 308,
+            "height": 36,
+            "transparent": false,
+            "clear_pixel_count": 0,
+            "background_rgba": [
+                255,
+                255,
+                255,
+                255
+            ],
+            "bar_rgba": [
+                0,
+                0,
+                0,
+                255
+            ],
+            "bar_pixel_count": 5760,
+            "bar_bbox": [
+                0,
+                0,
+                307,
+                35
+            ],
+            "hri_band": null,
+            "scanlines": {
+                "top": {
+                    "y": 5,
+                    "runs": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            8
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            6
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            8
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            8
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            6
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            8
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ]
+                    ]
+                },
+                "mid": {
+                    "y": 18,
+                    "runs": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            8
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            6
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            8
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            8
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            6
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            8
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ]
+                    ]
+                },
+                "low": {
+                    "y": 30,
+                    "runs": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            8
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            6
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            8
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            8
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            6
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            6
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            8
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ]
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "id": "c93-svg-lowercase-vs-upper",
+        "ability": "1d.c93",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "aBc",
+            "type": "C93",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"128\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"28\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"76\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"90\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"98\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"104\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"112\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"116\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "c93-svg-hello",
+        "ability": "1d.c93",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "Hello",
+            "type": "C93",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"164\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"50\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"58\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"62\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"76\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"80\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"90\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"114\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"122\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"138\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"144\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"148\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"152\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"162\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "s25-svg-all-digits",
+        "ability": "1d.s25",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "0123456789",
+            "type": "S25",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"310\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"40\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"76\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"116\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"124\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"128\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"144\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"148\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"156\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"164\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"176\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"180\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"184\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"188\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"196\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"204\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"208\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"212\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"216\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"220\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"224\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"232\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"240\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"248\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"252\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"256\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"264\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"268\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"272\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"280\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"284\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"292\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"296\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"302\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"306\" y=\"0\" width=\"4\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "s25-svg-odd-padded",
+        "ability": "1d.s25",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "808",
+            "type": "S25",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"142\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"40\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"76\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"80\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"112\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"116\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"124\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"128\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"134\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"138\" y=\"0\" width=\"4\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "s25-plus-svg",
+        "ability": "1d.s25_plus",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "12345",
+            "type": "S25+",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"198\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"28\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"80\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"104\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"116\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"128\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"140\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"148\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"152\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"156\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"160\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"164\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"176\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"184\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"190\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"194\" y=\"0\" width=\"4\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "s25-plus-html",
+        "ability": "1d.s25_plus",
+        "surface": "1d",
+        "method": "getBarcodeHTML",
+        "input": {
+            "code": "123456",
+            "type": "S25+",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": 0
+        },
+        "expected": {
+            "output": "<div style=\"font-size:0;position:relative;width:254px;height:30px;\">\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:0px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:6px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:12px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:16px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:20px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:24px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:32px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:40px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:44px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:52px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:56px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:60px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:64px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:72px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:76px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:84px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:88px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:92px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:100px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:108px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:116px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:120px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:124px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:128px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:132px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:136px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:144px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:148px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:156px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:164px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:168px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:176px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:180px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:184px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:188px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:196px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:204px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:208px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:212px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:220px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:224px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:228px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:232px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:240px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:246px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:250px;top:0px;\">&nbsp;</div>\n</div>\n"
+        }
+    },
+    {
+        "id": "i25-svg-even",
+        "ability": "1d.i25",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "0123456789",
+            "type": "I25",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"158\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"14\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"50\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"58\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"70\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"82\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"86\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"102\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"114\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"144\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"148\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"154\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "i25-svg-odd-padded",
+        "ability": "1d.i25",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "543",
+            "type": "I25",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"74\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"14\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"58\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"70\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "i25-plus-svg",
+        "ability": "1d.i25_plus",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "123456",
+            "type": "I25+",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"130\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"14\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"50\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"58\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"70\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"82\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"86\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"98\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"104\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"110\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"114\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "i25-plus-png",
+        "ability": "1d.i25_plus",
+        "surface": "1d",
+        "method": "getBarcodePNG",
+        "input": {
+            "code": "12345",
+            "type": "I25+",
+            "w": 2,
+            "h": 36,
+            "color": [
+                0,
+                0,
+                0
+            ],
+            "showCode": false,
+            "bgcolor": [
+                255,
+                255,
+                255
+            ]
+        },
+        "expected": {
+            "mime": "image/png",
+            "width": 102,
+            "height": 36,
+            "transparent": false,
+            "clear_pixel_count": 0,
+            "background_rgba": [
+                255,
+                255,
+                255,
+                255
+            ],
+            "bar_rgba": [
+                0,
+                0,
+                0,
+                255
+            ],
+            "bar_pixel_count": 1872,
+            "bar_bbox": [
+                0,
+                0,
+                99,
+                35
+            ],
+            "hri_band": null,
+            "scanlines": {
+                "top": {
+                    "y": 5,
+                    "runs": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ]
+                    ]
+                },
+                "mid": {
+                    "y": 18,
+                    "runs": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ]
+                    ]
+                },
+                "low": {
+                    "y": 30,
+                    "runs": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            4
+                        ],
+                        [
+                            1,
+                            4
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ]
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "id": "gs1-128-svg-fixed-and-variable",
+        "ability": "1d.gs1_128",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "(01)09501101530003(17)261231(10)BATCH42",
+            "type": "GS1-128",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"554\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"58\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"66\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"80\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"98\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"102\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"110\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"140\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"146\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"154\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"160\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"176\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"182\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"190\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"198\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"204\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"210\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"220\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"226\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"236\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"242\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"252\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"258\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"264\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"268\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"276\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"286\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"292\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"302\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"308\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"316\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"324\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"330\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"334\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"344\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"352\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"360\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"364\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"374\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"378\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"386\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"396\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"402\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"414\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"418\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"426\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"434\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"440\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"450\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"454\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"462\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"470\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"476\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"484\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"492\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"502\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"506\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"516\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"522\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"528\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"538\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"546\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"550\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"554\" y=\"0\" width=\"0\" height=\"30\" />\n\t\t<rect x=\"554\" y=\"0\" width=\"0\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "gs1-128-svg-two-variable-ais",
+        "ability": "1d.gs1_128",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "(10)LOT99(21)SER001",
+            "type": "GS1-128",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"466\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"66\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"70\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"80\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"102\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"110\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"118\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"138\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"150\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"154\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"164\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"176\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"186\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"190\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"198\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"208\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"212\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"220\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"224\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"232\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"242\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"248\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"258\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"264\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"268\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"278\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"286\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"292\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"300\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"308\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"316\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"322\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"330\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"340\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"344\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"352\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"358\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"366\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"374\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"378\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"386\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"396\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"404\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"410\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"418\" y=\"0\" width=\"8\" height=\"30\" />\n\t\t<rect x=\"428\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"432\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"440\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"450\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"458\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"462\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"466\" y=\"0\" width=\"0\" height=\"30\" />\n\t\t<rect x=\"466\" y=\"0\" width=\"0\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "gs1-128-html",
+        "ability": "1d.gs1_128",
+        "surface": "1d",
+        "method": "getBarcodeHTML",
+        "input": {
+            "code": "(00)123456789012345678",
+            "type": "GS1-128",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": 0
+        },
+        "expected": {
+            "output": "<div style=\"font-size:0;position:relative;width:312px;height:30px;\">\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:0px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:6px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:12px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:8px;height:30px;position:absolute;left:22px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:32px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:36px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:44px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:50px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:58px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:66px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:70px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:78px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:88px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:96px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:100px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:110px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:122px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:126px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:132px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:144px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:148px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:154px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:8px;height:30px;position:absolute;left:160px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:170px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:176px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:180px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:188px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:198px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:206px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:210px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:220px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:232px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:236px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:242px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:254px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:258px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:264px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:276px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:282px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:286px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:6px;height:30px;position:absolute;left:296px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:2px;height:30px;position:absolute;left:304px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:4px;height:30px;position:absolute;left:308px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:0px;height:30px;position:absolute;left:312px;top:0px;\">&nbsp;</div>\n<div style=\"background-color:black;width:0px;height:30px;position:absolute;left:312px;top:0px;\">&nbsp;</div>\n</div>\n"
+        }
+    },
+    {
+        "id": "ean2-svg-all-parities",
+        "ability": "1d.ean2",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "43",
+            "type": "EAN2",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": true,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"40\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"18\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"6\" height=\"18\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"28\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"38\" y=\"0\" width=\"2\" height=\"18\" />\n\t<text x=\"20\" text-anchor=\"middle\"  y=\"30\" id=\"code\" fill=\"black\" font-size =\"12px\" >43</text>\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "ean2-svg-single-digit",
+        "ability": "1d.ean2",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "7",
+            "type": "EAN2",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"40\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"10\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"38\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "ean5-svg-five-digits",
+        "ability": "1d.ean5",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "52495",
+            "type": "EAN5",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": true,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"94\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"18\" />\n\t\t<rect x=\"10\" y=\"0\" width=\"6\" height=\"18\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"4\" height=\"18\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"6\" height=\"18\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"4\" height=\"18\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"2\" height=\"18\" />\n\t\t<rect x=\"82\" y=\"0\" width=\"4\" height=\"18\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"18\" />\n\t<text x=\"47\" text-anchor=\"middle\"  y=\"30\" id=\"code\" fill=\"black\" font-size =\"12px\" >52495</text>\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "ean5-svg-padded",
+        "ability": "1d.ean5",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "99",
+            "type": "EAN5",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"94\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"14\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"28\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"34\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"50\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"6\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "msi-svg-digits-and-hex",
+        "ability": "1d.msi",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "0129AF",
+            "type": "MSI",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"158\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"66\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"90\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"102\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"114\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"138\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"144\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"150\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"156\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "msi-plus-svg-mod11",
+        "ability": "1d.msi_plus",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "123456",
+            "type": "MSI+",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"182\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"66\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"90\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"102\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"114\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"138\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"144\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"150\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"156\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"162\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"174\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"180\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "msi-plus-svg-check-ten",
+        "ability": "1d.msi_plus",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "6",
+            "type": "MSI+",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"86\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"54\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"66\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"72\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "codabar-svg-digits",
+        "ability": "1d.codabar",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "123456",
+            "type": "CODABAR",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"164\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"38\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"46\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"62\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"70\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"82\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"86\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"98\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"102\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"112\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"118\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"122\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"128\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"132\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"142\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"146\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"154\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"160\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "codabar-svg-already-wrapped-and-symbols",
+        "ability": "1d.codabar",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "A12-$/:+B",
+            "type": "CODABAR",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"238\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"34\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"40\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"94\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"104\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"116\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"124\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"130\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"140\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"146\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"152\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"156\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"162\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"172\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"180\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"188\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"194\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"200\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"206\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"210\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"216\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"220\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"228\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"234\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "codabar-svg-caller-start-stop-b",
+        "ability": "1d.codabar",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "A1234B",
+            "type": "CODABAR",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"168\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"34\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"40\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"104\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"114\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"124\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"130\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"140\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"146\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"150\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"158\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"164\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "codabar-svg-caller-start-only",
+        "ability": "1d.codabar",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "B1234",
+            "type": "CODABAR",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"146\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"28\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"34\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"38\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"104\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"114\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"124\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"128\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"142\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "codabar-svg-caller-stop-only",
+        "ability": "1d.codabar",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "1234D",
+            "type": "CODABAR",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"146\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"38\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"46\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"62\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"70\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"82\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"86\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"98\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"102\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"106\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"112\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"124\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"128\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"142\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "codabar-svg-interior-letters",
+        "ability": "1d.codabar",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "A12B34C",
+            "type": "CODABAR",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"190\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"34\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"40\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"44\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"84\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"90\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"106\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"114\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"118\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"122\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"130\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"142\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"146\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"150\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"156\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"162\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"172\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"180\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"186\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "err-codabar-invalid-letter-e",
+        "ability": "1d.codabar",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "E1234",
+            "type": "CODABAR"
+        },
+        "expected": {
+            "error_class": "Milon\\Barcode\\InvalidBarcodeException",
+            "error_message": "Unable to encode barcode of type CODABAR for the given code."
+        }
+    },
+    {
+        "id": "code11-svg-c-check-only",
+        "ability": "1d.code11",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "123-456789",
+            "type": "CODE11",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"202\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"38\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"82\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"94\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"106\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"110\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"116\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"122\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"130\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"142\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"148\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"154\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"158\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"164\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"172\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"176\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"182\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"186\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"190\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"198\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "code11-svg-c-and-k-check",
+        "ability": "1d.code11",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "01234567890",
+            "type": "CODE11",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"232\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"40\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"46\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"52\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"62\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"70\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"78\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"82\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"88\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"94\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"106\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"110\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"116\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"122\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"126\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"130\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"136\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"142\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"148\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"154\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"158\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"164\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"168\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"172\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"176\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"180\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"186\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"192\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"196\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"202\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"208\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"212\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"216\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"220\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"228\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "code11-svg-k-equals-10-dash",
+        "ability": "1d.code11",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "12345678901",
+            "type": "CODE11",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"234\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"38\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"42\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"48\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"56\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"64\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"68\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"74\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"80\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"86\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"92\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"96\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"102\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"108\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"112\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"116\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"122\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"128\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"134\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"140\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"144\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"150\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"154\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"158\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"162\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"166\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"172\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"178\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"182\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"188\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"192\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"198\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"204\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"208\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"214\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"218\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"222\" y=\"0\" width=\"4\" height=\"30\" />\n\t\t<rect x=\"230\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "pharma-svg-basic",
+        "ability": "1d.pharma",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "42",
+            "type": "PHARMA",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"38\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"6\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "pharma-svg-max-standard",
+        "ability": "1d.pharma",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "131070",
+            "type": "PHARMA",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"156\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"10\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"40\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"50\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"60\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"70\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"80\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"90\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"100\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"110\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"120\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"130\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"140\" y=\"0\" width=\"6\" height=\"30\" />\n\t\t<rect x=\"150\" y=\"0\" width=\"6\" height=\"30\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "pharma2t-svg-three-states",
+        "ability": "1d.pharma2t",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "98765",
+            "type": "PHARMA2T",
+            "w": 2,
+            "h": 30,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"42\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"15\" width=\"2\" height=\"15\" />\n\t\t<rect x=\"4\" y=\"15\" width=\"2\" height=\"15\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"2\" height=\"15\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"15\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"2\" height=\"15\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"28\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"32\" y=\"0\" width=\"2\" height=\"15\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"15\" />\n\t\t<rect x=\"40\" y=\"0\" width=\"2\" height=\"15\" />\n\t</g>\n</svg>\n"
+        }
+    },
+    {
+        "id": "pharma2t-png-three-states",
+        "ability": "1d.pharma2t",
+        "surface": "1d",
+        "method": "getBarcodePNG",
+        "input": {
+            "code": "98765",
+            "type": "PHARMA2T",
+            "w": 2,
+            "h": 40,
+            "color": [
+                0,
+                0,
+                0
+            ],
+            "showCode": false,
+            "bgcolor": [
+                255,
+                255,
+                255
+            ]
+        },
+        "expected": {
+            "mime": "image/png",
+            "width": 42,
+            "height": 40,
+            "transparent": false,
+            "clear_pixel_count": 0,
+            "background_rgba": [
+                255,
+                255,
+                255,
+                255
+            ],
+            "bar_rgba": [
+                0,
+                0,
+                0,
+                255
+            ],
+            "bar_pixel_count": 572,
+            "bar_bbox": [
+                0,
+                0,
+                41,
+                39
+            ],
+            "hri_band": null,
+            "scanlines": {
+                "top": {
+                    "y": 6,
+                    "runs": [
+                        [
+                            0,
+                            8
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ]
+                    ]
+                },
+                "mid": {
+                    "y": 20,
+                    "runs": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ]
+                    ]
+                },
+                "low": {
+                    "y": 34,
+                    "runs": [
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            14
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            2
+                        ],
+                        [
+                            1,
+                            2
+                        ],
+                        [
+                            0,
+                            12
+                        ]
+                    ]
+                }
+            }
+        }
+    }
+]
