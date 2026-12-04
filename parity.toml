@@ -433,6 +433,13 @@ tests = [
   "conformance/fixtures/cases/files_and_errors.json#err-c93-vt-byte",
 ]
 
+[[ability]]
+id = "1d.two_of_five.empty"
+upstream = "DNS1D types S25, S25+, I25 and I25+ produce a symbol for an empty payload"
+status = "diverged"
+reason = "Both ports require at least one input digit, including the check-digit variants (design/SPEC.md section 1.3)."
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::rejects_empty_two_of_five_payloads"]
+
 # ---- Deliberate differences (planned until the port implements and tests them) ---------------------
 [[ability]]
 id = "common.security.markup_escape"

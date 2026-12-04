@@ -14,3 +14,5 @@ Code 39 Full ASCII (`C39E`, `C39E+`) preserves lowercase letters and encodes the
 
 Code 93 preserves lowercase and the vertical tab as well. Codabar preserves a caller-supplied
 start or stop letter and supplies `A` at a missing end. Interior delimiter letters are rejected.
+
+Industrial and Interleaved 2 of 5 require at least one digit, with or without a check digit.

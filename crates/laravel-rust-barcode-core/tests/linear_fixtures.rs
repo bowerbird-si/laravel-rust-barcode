@@ -118,3 +118,28 @@ fn markup_escapes_text_and_rejects_color_injection() {
     assert_eq!(symbol.svg(None, true, options), Err(RenderError::Color));
     assert_eq!(symbol.html(None, options), Err(RenderError::Color));
 }
+
+#[test]
+fn rejects_empty_two_of_five_payloads() {
+    let source = include_str!("../../../conformance/fixtures/cases/1d_deliberate_differences.json");
+    let fixtures: Vec<Value> = serde_json::from_str(source).unwrap();
+    let mut matched = 0;
+    for fixture in fixtures {
+        let input = &fixture["input"];
+        let id = fixture["id"].as_str().unwrap();
+        if matches!(
+            id,
+            "s25-svg-guards-only" | "s25-plus-svg-empty" | "i25-svg-guards-only" | "i25-plus-svg-empty"
+        ) {
+            let kind = input["type"].as_str().unwrap().parse::<Linear>().unwrap();
+            let code = input["code"].as_str().unwrap();
+            assert_eq!(
+                kind.encode(code),
+                Err(laravel_rust_barcode_core::EncodeError::InvalidPayload),
+                "{id}"
+            );
+            matched += 1;
+        }
+    }
+    assert_eq!(matched, 4);
+}

@@ -19,6 +19,9 @@ pub(crate) fn two_of_five(
     interleaved: bool,
     checksum: bool,
 ) -> Result<LinearSymbol, EncodeError> {
+    if data.is_empty() {
+        return Err(EncodeError::InvalidPayload);
+    }
     let mut digits = Vec::with_capacity(data.len() + 2);
     for &byte in data {
         if !byte.is_ascii_digit() {
