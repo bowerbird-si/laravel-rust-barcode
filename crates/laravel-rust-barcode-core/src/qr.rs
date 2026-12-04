@@ -33,7 +33,7 @@ impl QrLevel {
     /// ```
     pub fn encode(self, data: impl AsRef<[u8]>) -> Result<Grid, EncodeError> {
         let data = data.as_ref();
-        if data.is_empty() || data == b"\\0" {
+        if data.is_empty() {
             return Err(EncodeError::InvalidPayload);
         }
         // Version 40-L fits 7,089 numeric digits. No QR payload can be longer.

@@ -97,6 +97,17 @@ fn qr_decodes_to_the_original_bytes_at_the_requested_level() {
         matched += 1;
     }
     assert!(matched >= 12);
+    let errors: Vec<Value> = serde_json::from_str(include_str!(
+        "../../../conformance/fixtures/cases/files_and_errors.json"
+    ))
+    .unwrap();
+    let literal = errors
+        .iter()
+        .find(|case| case["id"] == "err-qr-literal-backslash-zero")
+        .unwrap();
+    let text = literal["input"]["code"].as_str().unwrap();
+    assert_eq!(decode_qr(&QrLevel::L.encode(text).unwrap()).payload, [0x5c, 0x30]);
+
     let bytes = [0xff, 0x00, 0x1b, 0x80];
     let decoded = decode_qr(&QrLevel::Q.encode(bytes).unwrap());
     assert_eq!(decoded.payload, bytes);
@@ -181,4 +192,13 @@ fn square_bits(encoded: &Grid) -> Vec<Vec<bool>> {
     (0..rows)
         .map(|y| (0..cols).map(|x| encoded.module(x, y).unwrap()).collect())
         .collect()
+}
+
+#[test]
+fn grid_rejects_negative_padding() {
+    use laravel_rust_barcode_core::RenderError;
+    let grid = Grid::from_packed(1, 1, &[0x80]).unwrap();
+    let style = GridStyle::new().padding(-1);
+    assert_eq!(grid.svg(style), Err(RenderError::NegativePadding));
+    assert_eq!(grid.html(style), Err(RenderError::NegativePadding));
 }

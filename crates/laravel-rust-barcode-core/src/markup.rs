@@ -18,6 +18,8 @@ pub enum RenderError {
     Color,
     /// A packed grid has an incorrect length or nonzero padding bits.
     GridLength,
+    /// A quiet-zone margin cannot be negative.
+    NegativePadding,
 }
 
 impl fmt::Display for RenderError {
@@ -26,6 +28,7 @@ impl fmt::Display for RenderError {
             Self::Bounds => "barcode rendering limits exceeded",
             Self::Color => "invalid barcode colour",
             Self::GridLength => "invalid packed barcode grid",
+            Self::NegativePadding => "barcode padding cannot be negative",
         })
     }
 }
@@ -70,7 +73,7 @@ impl<'a> LinearRenderOptions<'a> {
         self
     }
 
-    /// Set PHP's `setPadding` margin in pixels. Negative margins are treated as zero.
+    /// Set PHP's `setPadding` margin in pixels. Negative margins are rejected when rendering.
     pub fn padding(mut self, padding: f64) -> Self {
         self.padding = padding;
         self
@@ -95,10 +98,10 @@ impl<'a> LinearRenderOptions<'a> {
         if !valid_color(self.color) {
             return Err(RenderError::Color);
         }
-        Ok(Self {
-            padding: self.padding.max(0.0),
-            ..self
-        })
+        if self.padding < 0.0 {
+            return Err(RenderError::NegativePadding);
+        }
+        Ok(self)
     }
 }
 

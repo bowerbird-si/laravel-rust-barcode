@@ -78,7 +78,15 @@ fn check_fixtures(source: &str, kinds: &[&str], minimum: usize) {
                 .unwrap_or(if input["showCode"] == true { 12 } else { 0 });
             symbol.html((font != 0).then_some((data, font as u16)), options)
         };
-        assert!(actual.unwrap() == expected, "{id}");
+        if id == "c39-svg-negative-padding" {
+            assert_eq!(
+                actual,
+                Err(laravel_rust_barcode_core::RenderError::NegativePadding),
+                "{id}"
+            );
+        } else {
+            assert!(actual.unwrap() == expected, "{id}");
+        }
         matched += 1;
     }
     assert!(matched >= minimum);

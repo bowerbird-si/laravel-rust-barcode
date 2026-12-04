@@ -153,7 +153,7 @@ impl Grid {
         }
         let module_w = u32::from(w);
         let module_h = u32::from(h);
-        let pad = style.padding.max(0) as u32;
+        let pad = u32::try_from(style.padding).map_err(|_| RenderError::NegativePadding)?;
         Ok(Layout {
             module_w,
             module_h,
@@ -195,7 +195,7 @@ impl<'a> GridStyle<'a> {
         self
     }
 
-    /// Set PHP's `setPadding` margin in pixels. Negative margins are treated as zero.
+    /// Set PHP's `setPadding` margin in pixels. Negative margins are rejected when rendering.
     pub fn padding(mut self, padding: i32) -> Self {
         self.padding = padding;
         self

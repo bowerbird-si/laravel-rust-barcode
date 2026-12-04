@@ -441,6 +441,23 @@ status = "diverged"
 reason = "Both ports require at least one input digit, including the check-digit variants (design/SPEC.md section 1.3)."
 tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::rejects_empty_two_of_five_payloads"]
 
+[[ability]]
+id = "common.padding.negative"
+upstream = "PHP silently clamps negative padding to zero"
+status = "diverged"
+reason = "Negative padding is rejected as an invalid option (design/SPEC.md section 9.1)."
+tests = [
+  "crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures",
+  "crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::grid_rejects_negative_padding",
+]
+
+[[ability]]
+id = "2d.qrcode.literal_backslash_zero"
+upstream = "PHP rejects the two-byte QR payload consisting of a backslash and a zero"
+status = "diverged"
+reason = "The port preserves both payload bytes (design/SPEC.md section 9.1)."
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::qr_decodes_to_the_original_bytes_at_the_requested_level"]
+
 # ---- Deliberate differences (planned until the port implements and tests them) ---------------------
 [[ability]]
 id = "common.security.markup_escape"
