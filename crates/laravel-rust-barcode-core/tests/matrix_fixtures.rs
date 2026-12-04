@@ -1,0 +1,131 @@
+//! Test markup using the committed PHP module grids.
+#![allow(clippy::unwrap_used)]
+
+use laravel_rust_barcode_core::{Grid, GridStyle};
+use serde_json::Value;
+
+#[test]
+fn svg_and_html_match_reference_grids() {
+    let source = include_str!("../../../conformance/fixtures/cases/2d.json");
+    let fixtures: Vec<Value> = serde_json::from_str(source).unwrap();
+    let mut matched = 0;
+    for fixture in fixtures {
+        let Some(expected) = fixture["expected"]["output"].as_str() else {
+            continue;
+        };
+        let grid = &fixture["expected"]["grid"];
+        let cols = grid["cols"].as_u64().unwrap() as u16;
+        let rows = grid["rows"].as_u64().unwrap() as u16;
+        let packed: Vec<u8> = grid["rows_hex"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|row| {
+                let hex = row.as_str().unwrap();
+                (0..hex.len())
+                    .step_by(2)
+                    .map(|index| u8::from_str_radix(&hex[index..index + 2], 16).unwrap())
+            })
+            .collect();
+        let symbol = Grid::from_packed(cols, rows, &packed).unwrap();
+        let input = &fixture["input"];
+        let style = GridStyle::new()
+            .module(
+                input["w"].as_u64().unwrap() as u16,
+                input["h"].as_u64().unwrap() as u16,
+            )
+            .padding(input["padding"].as_i64().unwrap_or(0) as i32)
+            .color(input["color"].as_str().unwrap());
+        let rendered = if fixture["method"] == "getBarcodeSVG" {
+            symbol.svg(style)
+        } else {
+            symbol.html(style)
+        };
+        assert!(rendered.unwrap() == expected, "{}", fixture["id"]);
+        matched += 1;
+    }
+    assert_eq!(matched, 27);
+}
+
+#[test]
+fn qr_decodes_to_the_original_bytes_at_the_requested_level() {
+    use laravel_rust_barcode_core::QrLevel;
+    use quircs::EccLevel;
+
+    let source = include_str!("../../../conformance/fixtures/cases/2d.json");
+    let fixtures: Vec<Value> = serde_json::from_str(source).unwrap();
+    let mut matched = 0;
+    for fixture in fixtures {
+        let input = &fixture["input"];
+        let Some(kind) = input["type"].as_str() else {
+            continue;
+        };
+        let (name, level) = kind.split_once(',').unwrap_or((kind, "L"));
+        if !name.eq_ignore_ascii_case("QRCODE") {
+            continue;
+        }
+        let data = if let Some(text) = input["code"].as_str() {
+            text.as_bytes().to_vec()
+        } else {
+            let hex = input["code_hex"].as_str().unwrap();
+            (0..hex.len())
+                .step_by(2)
+                .map(|index| u8::from_str_radix(&hex[index..index + 2], 16).unwrap())
+                .collect()
+        };
+        let level = level.parse::<QrLevel>();
+        if fixture["expected"]["error_message"].is_string() || level.is_err() {
+            assert!(
+                level.and_then(|level| level.encode(&data)).is_err(),
+                "{}",
+                fixture["id"]
+            );
+            continue;
+        }
+        let level = level.unwrap();
+        let symbol = level.encode(&data).unwrap();
+        let decoded = decode_qr(&symbol);
+        let expected_level = match level {
+            QrLevel::L => EccLevel::L,
+            QrLevel::M => EccLevel::M,
+            QrLevel::Q => EccLevel::Q,
+            QrLevel::H => EccLevel::H,
+        };
+        assert_eq!(decoded.payload, data, "{}", fixture["id"]);
+        assert_eq!(decoded.ecc_level, expected_level, "{}", fixture["id"]);
+        assert_eq!(level.encode(&data).unwrap(), symbol);
+        matched += 1;
+    }
+    assert!(matched >= 12);
+    let bytes = [0xff, 0x00, 0x1b, 0x80];
+    let decoded = decode_qr(&QrLevel::Q.encode(bytes).unwrap());
+    assert_eq!(decoded.payload, bytes);
+    assert_eq!(decoded.data_type, Some(quircs::DataType::Byte));
+}
+
+fn decode_qr(grid: &Grid) -> quircs::Data {
+    let (cols, rows) = grid.dimensions();
+    let margin = 4;
+    let scale = 4;
+    let width = usize::from(cols + 2 * margin) * scale;
+    let height = usize::from(rows + 2 * margin) * scale;
+    let mut pixels = vec![255; width * height];
+    for y in 0..rows {
+        for x in 0..cols {
+            if grid.module(x, y) == Some(true) {
+                let x = usize::from(x + margin) * scale;
+                let y = usize::from(y + margin) * scale;
+                for line in pixels.chunks_exact_mut(width).skip(y).take(scale) {
+                    line[x..x + scale].fill(0);
+                }
+            }
+        }
+    }
+    quircs::Quirc::default()
+        .identify(width, height, &pixels)
+        .next()
+        .unwrap()
+        .unwrap()
+        .decode()
+        .unwrap()
+}

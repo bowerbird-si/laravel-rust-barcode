@@ -214,7 +214,8 @@ status = "planned"
 [[ability]]
 id = "2d.qrcode"
 upstream = "DNS2D type QRCODE and QRCODE,L|M|Q|H"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::qr_decodes_to_the_original_bytes_at_the_requested_level"]
 core = true
 
 [[ability]]
@@ -307,13 +308,15 @@ status = "planned"
 [[ability]]
 id = "2d.output.svg"
 upstream = "DNS2D::getBarcodeSVG(code, type, w = 3, h = 3, color = 'black')"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::svg_and_html_match_reference_grids"]
 core = true
 
 [[ability]]
 id = "2d.output.html"
 upstream = "DNS2D::getBarcodeHTML(code, type, w = 10, h = 10, color = 'black')"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::svg_and_html_match_reference_grids"]
 core = true
 
 [[ability]]
@@ -335,7 +338,8 @@ status = "planned"
 [[ability]]
 id = "2d.padding"
 upstream = "DNS2D::setPadding / getPadding (quiet zone)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::svg_and_html_match_reference_grids"]
 
 [[ability]]
 id = "2d.bgcolor"

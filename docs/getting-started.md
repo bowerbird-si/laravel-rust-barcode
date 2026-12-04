@@ -30,3 +30,20 @@ label with `None`. With default rendering options, each narrow module is 2 px wi
 Encoding returns `EncodeError` for an unknown type name, an invalid byte or a payload above
 4096 bytes. Rendering returns `RenderError` for out-of-range dimensions or an invalid colour.
 Markup colours accept alphabetic names and hexadecimal RGB.
+
+## QR Code
+
+Use `QrLevel` to encode QR Code Model 2 symbols and `GridStyle` to render them.
+
+```rust
+use laravel_rust_barcode_core::{GridStyle, QrLevel};
+
+let code = QrLevel::M.encode("https://example.com")?;
+let svg = code.svg(GridStyle::new().module(4, 4).padding(16))?;
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+The example leaves a four-module quiet zone around the QR Code. The encoder selects the mask
+deterministically. A scanner recovers the same payload at the requested error-correction level,
+while the selected mask, grid, and version can differ from PHP. SVG and HTML output match PHP
+byte for byte when rendered from the same grid and options.

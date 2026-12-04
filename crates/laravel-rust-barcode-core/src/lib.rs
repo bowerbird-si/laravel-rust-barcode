@@ -2,10 +2,14 @@
 mod codabar;
 mod code39;
 mod code93;
+mod grid;
 mod industrial;
 mod markup;
+mod qr;
 
+pub use grid::{Grid, GridStyle};
 pub use markup::{LinearRenderOptions, RenderError};
+pub use qr::QrLevel;
 
 use std::fmt;
 
@@ -17,7 +21,7 @@ pub enum EncodeError {
     UnsupportedType,
     /// A payload byte is outside the chosen symbology's alphabet.
     InvalidPayload,
-    /// The payload exceeds the encoder's 4096-byte limit.
+    /// The input exceeds the encoder's payload length limit.
     PayloadTooLong,
 }
 
@@ -26,7 +30,7 @@ impl fmt::Display for EncodeError {
         f.write_str(match self {
             Self::UnsupportedType => "unsupported barcode type",
             Self::InvalidPayload => "invalid barcode payload",
-            Self::PayloadTooLong => "barcode payload exceeds 4096 bytes",
+            Self::PayloadTooLong => "barcode payload exceeds its length limit",
         })
     }
 }

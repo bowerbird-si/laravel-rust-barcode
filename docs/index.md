@@ -16,3 +16,7 @@ The framework-free core encodes linear barcodes and renders them as SVG or HTML.
 | `MSI`, `MSI+` | `Linear::Msi`, `Linear::MsiCheck` | MSI Plessey, optionally with a check digit |
 | `C93` | `Linear::Code93` | Code 93 Full ASCII |
 | `CODABAR` | `Linear::Codabar` | Codabar |
+
+## QR Code
+
+The core also generates QR Code Model 2 at levels L, M, Q and H. See [getting started](getting-started.md#qr-code).

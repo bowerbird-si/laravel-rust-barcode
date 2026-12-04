@@ -2,7 +2,7 @@ use std::fmt::{self, Write};
 
 use crate::LinearSymbol;
 
-const SVG_HEADER: &str = concat!(
+pub(crate) const SVG_HEADER: &str = concat!(
     "<?xml version=\"1.0\" standalone=\"no\"?>\n",
     "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" ",
     "\"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n",
@@ -16,6 +16,8 @@ pub enum RenderError {
     Bounds,
     /// The colour contains characters outside the supported grammar.
     Color,
+    /// A packed grid has an incorrect length or nonzero padding bits.
+    GridLength,
 }
 
 impl fmt::Display for RenderError {
@@ -23,6 +25,7 @@ impl fmt::Display for RenderError {
         f.write_str(match self {
             Self::Bounds => "barcode rendering limits exceeded",
             Self::Color => "invalid barcode colour",
+            Self::GridLength => "invalid packed barcode grid",
         })
     }
 }
@@ -89,12 +92,7 @@ impl<'a> LinearRenderOptions<'a> {
             return Err(RenderError::Bounds);
         }
 
-        let valid_color = if let Some(digits) = self.color.strip_prefix('#') {
-            matches!(digits.len(), 3 | 6) && digits.bytes().all(|byte| byte.is_ascii_hexdigit())
-        } else {
-            (1..=24).contains(&self.color.len()) && self.color.bytes().all(|byte| byte.is_ascii_alphabetic())
-        };
-        if !valid_color {
+        if !valid_color(self.color) {
             return Err(RenderError::Color);
         }
         Ok(Self {
@@ -242,4 +240,12 @@ fn escaped(text: &str) -> String {
         }
     }
     output
+}
+
+pub(crate) fn valid_color(color: &str) -> bool {
+    if let Some(digits) = color.strip_prefix('#') {
+        matches!(digits.len(), 3 | 6) && digits.bytes().all(|byte| byte.is_ascii_hexdigit())
+    } else {
+        (1..=24).contains(&color.len()) && color.bytes().all(|byte| byte.is_ascii_alphabetic())
+    }
 }
