@@ -33,7 +33,7 @@ A case file is a JSON array. Each case has:
 | `method` | The PHP method called: `getBarcodeSVG`, `getBarcodeHTML`, `getBarcodePNG`, `getBarcodeJPG`, `getBarcodePNGPath`, `getBarcodeJPGPath`, `getBarcodePNGUri`, `getBarcodeJPGUri` |
 | `input` | `code` (or `code_hex`, for bytes that JSON cannot hold), `type` (or `type_hex`), then the method's optional arguments with their PHP defaults: `w`, `h`, `color`, `showCode`, `inline`, `bgcolor`, `filename`, `padding`, `seed` |
 | `expect_error` | `true` when PHP must throw |
-| `notes` | Optional, copied into the fixture. Records a port verdict where the port deliberately differs. |
+| `notes` | Optional, copied into the fixture. Records a shared port verdict for a marked case. See [SPEC section 9](../design/SPEC.md#9-deliberate-differences-from-php). |
 
 2D-only input keys: `logo` (`true` composites the suite's synthetic 24×24 PNG logo) and
 `logo_width_percent`.

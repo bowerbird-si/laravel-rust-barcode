@@ -669,7 +669,7 @@
       "showCode": false,
       "inline": true
     },
-    "notes": "PHP draws the first two digits and calculates the parity from the full input 123. Go rejects the overlong input with ErrInvalidCode."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. EAN-2 allows at most 2 digits. PHP draws the first two but uses the whole input for parity."
   },
   {
     "id": "codabar-svg-one-start-letter",

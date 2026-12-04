@@ -697,7 +697,7 @@
       "showCode": true,
       "inline": true
     },
-    "notes": "PHP uses the first thirteen digits. Go rejects the overlong input with ErrInvalidCode."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. EAN-13 allows at most 13 digits including the check digit. PHP drops the suffix."
   },
   {
     "id": "ean8-svg-longer-keeps-first-8",
@@ -713,7 +713,7 @@
       "showCode": true,
       "inline": true
     },
-    "notes": "PHP uses the first eight digits. Go rejects the overlong input with ErrInvalidCode."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. EAN-8 allows at most 8 digits including the check digit. PHP drops the suffix."
   },
   {
     "id": "upca-svg-longer-keeps-first-12",
@@ -729,7 +729,7 @@
       "showCode": true,
       "inline": true
     },
-    "notes": "PHP uses the first twelve digits. Go rejects the overlong input with ErrInvalidCode."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. UPC-A allows at most 12 digits including the check digit. PHP drops the suffix."
   },
   {
     "id": "ean13-html-retail-hri",
@@ -837,7 +837,7 @@
       ],
       "showCode": true
     },
-    "notes": "PHP uses a single bitmap label in JPEG. Go uses the retail guard bars and split digit layout."
+    "notes": "Port verdict (SPEC section 9): Match the 190 × 44 JPEG layout with one centred label. PHP’s JPEG convention keeps the full supplied code in a single text band without retail margins."
   },
   {
     "id": "upce-svg-6-digit-end-0",
@@ -913,7 +913,7 @@
       "showCode": true,
       "inline": true
     },
-    "notes": "PHP uses the last six digits. Go rejects the overlong input with ErrInvalidCode."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. UPC-E accepts at most 6 data digits. PHP drops the prefix."
   },
   {
     "id": "upce-html-retail-hri",
@@ -979,6 +979,6 @@
       "showCode": false,
       "inline": true
     },
-    "notes": "PHP clamps negative padding to zero. Go rejects negative padding with ErrInvalidOption."
+    "notes": "Port verdict (SPEC section 9): Reject invalid option. A negative margin is invalid. PHP silently clamps it to zero."
   }
 ]

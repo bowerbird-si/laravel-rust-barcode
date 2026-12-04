@@ -2809,7 +2809,7 @@
         "expected": {
             "output": "<svg width=\"20\" height=\"30\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"1\" height=\"30\" />\n\t\t<rect x=\"2\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"5\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"9\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"1\" height=\"30\" />\n\t\t<rect x=\"15\" y=\"0\" width=\"2\" height=\"30\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"30\" />\n\t</g>\n</svg>\n"
         },
-        "notes": "PHP draws the first two digits and calculates the parity from the full input 123. Go rejects the overlong input with ErrInvalidCode."
+        "notes": "Port verdict (SPEC section 9): Reject invalid payload. EAN-2 allows at most 2 digits. PHP draws the first two but uses the whole input for parity."
     },
     {
         "id": "codabar-svg-one-start-letter",

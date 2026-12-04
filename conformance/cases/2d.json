@@ -477,7 +477,7 @@
       "h": 1,
       "color": "black"
     },
-    "notes": "PHP encodes the file ID in text compaction. Go uses the standard numeric file ID codeword."
+    "notes": "Port verdict (SPEC section 9): Encode file ID `001`, segment 0 of 2 and all seven supplied optional fields. One direct file-ID codeword preserves the ID across decoders. This segment has no final marker."
   },
   {
     "id": "pdf417-macro-svg-final-segment",
@@ -491,7 +491,7 @@
       "h": 1,
       "color": "black"
     },
-    "notes": "PHP encodes the file ID in text compaction. Go uses the standard numeric file ID codeword."
+    "notes": "Port verdict (SPEC section 9): Encode file ID `001`, segment index 1 and the final marker. The last index requires the final marker. No optional segment count was supplied."
   },
   {
     "id": "pdf417-macro-svg-comma-escape-0xff",
@@ -505,7 +505,7 @@
       "h": 1,
       "color": "black"
     },
-    "notes": "PHP treats 0xFF as a comma in the file ID and file name. Go rejects the resulting nonnumeric file ID with ErrInvalidOption. A comma in the file name is allowed."
+    "notes": "Port verdict (SPEC section 9): Reject invalid option. The unescaped file ID `01,02` is nonnumeric. A comma in the optional filename is valid."
   },
   {
     "id": "datamatrix-png-one-pixel-module",

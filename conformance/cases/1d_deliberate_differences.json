@@ -13,7 +13,7 @@
       "showCode": false,
       "inline": true
     },
-    "notes": "PHP emits only the start and stop patterns, 15 modules in all. Both ports must reject empty input as an invalid payload."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. Empty input carries no digits. PHP emits only the 15-module guard pattern."
   },
   {
     "id": "s25-plus-svg-empty",
@@ -29,7 +29,7 @@
       "showCode": false,
       "inline": true
     },
-    "notes": "PHP encodes 00 between the guards: a leading zero and a zero check digit. Both ports must reject empty input as an invalid payload."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. A check digit cannot supply the missing payload. PHP encodes `00`."
   },
   {
     "id": "i25-svg-guards-only",
@@ -45,7 +45,7 @@
       "showCode": false,
       "inline": true
     },
-    "notes": "PHP emits only the start and stop patterns, 9 modules in all. Both ports must reject empty input as an invalid payload."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. Empty input carries no digits. PHP emits only the 9-module guard pattern."
   },
   {
     "id": "i25-plus-svg-empty",
@@ -61,6 +61,6 @@
       "showCode": false,
       "inline": true
     },
-    "notes": "PHP encodes 00 between the guards: a leading zero and a zero check digit. Both ports must reject empty input as an invalid payload."
+    "notes": "Port verdict (SPEC section 9): Reject invalid payload. A check digit cannot supply the missing payload. PHP encodes `00`."
   }
 ]

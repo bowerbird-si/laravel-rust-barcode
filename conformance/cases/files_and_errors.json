@@ -21,7 +21,7 @@
         255
       ]
     },
-    "notes": "PHP lowercases the slug. Go preserves the case of the code and tests the absolute path under the configured store."
+    "notes": "Port verdict (SPEC section 9): Store as `sku-1042.png`. The lowercase slug matches PHP and stays inside the store."
   },
   {
     "id": "file-1d-png-path-custom-sanitized",
@@ -46,7 +46,7 @@
       ],
       "filename": "../traversal/label-42.PNG"
     },
-    "notes": "Both use the basename and the format extension. Go appends a collision suffix because sanitising changed the supplied filename."
+    "notes": "Port verdict (SPEC section 9): Store as `label-42.png`. Discarding the directory segments confines the write and preserves the safe basename."
   },
   {
     "id": "file-1d-jpg-path-custom-jpeg-ext",
@@ -66,7 +66,7 @@
       "showCode": false,
       "filename": "nested\\card-9.jpeg"
     },
-    "notes": "Both use the basename and the format extension. Go appends a collision suffix because sanitising changed the supplied filename."
+    "notes": "Port verdict (SPEC section 9): Store as `card-9.jpg`. Backslash is a directory separator for this input and JPEG supplies the final extension."
   },
   {
     "id": "file-1d-png-uri",
@@ -84,7 +84,7 @@
         0
       ]
     },
-    "notes": "PHP lowercases the slug under its public URL. Go preserves the case of the code and constructs the URI under the configured StoreURL."
+    "notes": "Port verdict (SPEC section 9): Return `https://example.test/barcodes/uri-1d-1.png`. The configured public prefix and PHP-compatible slug give the same URL."
   },
   {
     "id": "file-1d-jpg-uri",
@@ -102,7 +102,7 @@
         0
       ]
     },
-    "notes": "PHP lowercases the slug under its public URL. Go preserves the case of the code and constructs the URI under the configured StoreURL."
+    "notes": "Port verdict (SPEC section 9): Return `https://example.test/barcodes/uri-1d-2.jpg`. The configured public prefix and PHP-compatible slug give the same URL."
   },
   {
     "id": "file-2d-png-path-default-slug",
@@ -126,7 +126,7 @@
       ],
       "seed": 2001
     },
-    "notes": "PHP slugs the code and type together. Go uses the sanitised code, a hyphen and the short type label in the stem, with a collision suffix when sanitising changes it. Go writes the same PNG it returns in memory."
+    "notes": "Port verdict (SPEC section 9): Store as `httpsexampletestitem7qrcode.png` with exact module bounds. PHP slugs the concatenated code and type. The stored raster uses the in-memory renderer."
   },
   {
     "id": "file-2d-png-path-custom-filename",
@@ -151,7 +151,7 @@
       "filename": "item-7.png",
       "seed": 2002
     },
-    "notes": "Go uses its own filename and collision rules and writes the same PNG it returns in memory. PHP overdraws matrix modules in written PNGs."
+    "notes": "Port verdict (SPEC section 9): Store as `item-7.png` with exact module bounds. The safe custom basename matches PHP. The stored raster uses the in-memory renderer."
   },
   {
     "id": "file-2d-png-uri",
@@ -169,7 +169,7 @@
         0
       ]
     },
-    "notes": "PHP joins the code and type in the slug. Go separates them with a hyphen, builds the URI from StoreURL, and writes the same PNG it returns in memory."
+    "notes": "Port verdict (SPEC section 9): Return `https://example.test/barcodes/dm-uri-1datamatrix.png` with exact module bounds in the file. The PHP slug and public URL are safe. The stored raster uses the in-memory renderer."
   },
   {
     "id": "file-2d-png-path-same-symbol-in-memory",
@@ -193,7 +193,7 @@
       ],
       "padding": 4
     },
-    "notes": "Same input as datamatrix-png-white-bg. PHP's file writer overdraws each module by one pixel on the right and bottom. Both ports use the same module bounds in memory and on disk. Go also separates the code and type with a hyphen in the filename."
+    "notes": "Port verdict (SPEC section 9): Store as `dm-sample-12345datamatrix.png` with exact module bounds. The PHP basename is safe. Drawing exactly each module preserves the quiet zone."
   },
   {
     "id": "err-1d-unsupported-type",
@@ -549,7 +549,7 @@
       "type": "EAN8"
     },
     "expect_error": true,
-    "notes": "PHP's message puts the given digit first. Go returns a typed check-digit error with expected 7 and actual 1."
+    "notes": "Port verdict (SPEC section 9): Return a typed mismatch with expected 7 and supplied 1. Separate fields put the computed and supplied digits in their correct roles."
   },
   {
     "id": "err-wrong-check-digit-zero",
@@ -561,7 +561,7 @@
       "type": "EAN13"
     },
     "expect_error": true,
-    "notes": "PHP omits the message when the given digit is zero. Go returns a typed check-digit error with expected 7 and actual 0."
+    "notes": "Port verdict (SPEC section 9): Return a typed mismatch with expected 7 and supplied 0. Zero is a supplied digit and must be reported."
   },
   {
     "id": "err-qr-empty",
@@ -584,7 +584,7 @@
       "type": "QRCODE"
     },
     "expect_error": true,
-    "notes": "PHP rejects the two literal bytes 0x5C and 0x30. Go accepts them and must recover both bytes on decode."
+    "notes": "Port verdict (SPEC section 9): Encode and recover bytes `0x5C 0x30`. Backslash and zero belong to the payload. PHP rejects the pair."
   },
   {
     "id": "err-datamatrix-empty",
