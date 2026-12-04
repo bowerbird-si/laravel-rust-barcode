@@ -210,6 +210,94 @@
     "expect_error": true
   },
   {
+    "id": "err-1d-unsupported-2of5-matrix",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567890128",
+      "type": "C25STANDARD"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-1d-unsupported-2of5-iata",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567890128",
+      "type": "C25IATA"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-1d-unsupported-2of5-industrial",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567890128",
+      "type": "C25IND"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-1d-unsupported-2of5-data-logic",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567890128",
+      "type": "C25LOGIC"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-1d-unsupported-2of5-itf",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567890128",
+      "type": "ITF"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-1d-unsupported-2of5-itf-14",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567890128",
+      "type": "ITF-14"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-1d-unsupported-2of5-leitcode",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567890128",
+      "type": "DPLEIT"
+    },
+    "expect_error": true
+  },
+  {
+    "id": "err-1d-unsupported-2of5-identcode",
+    "ability": "common.error.invalid_barcode",
+    "surface": "1d",
+    "method": "getBarcodeSVG",
+    "input": {
+      "code": "01234567890128",
+      "type": "DPIDENT"
+    },
+    "expect_error": true
+  },
+  {
     "id": "err-2d-unsupported-raw",
     "ability": "common.error.invalid_barcode",
     "surface": "2d",

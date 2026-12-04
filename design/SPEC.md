@@ -30,9 +30,9 @@ Every 1D symbol is a row of bars and spaces on a vertical grid of 1, 2, 3 or 11 
 | `C39E` | Code 39 Full ASCII, ISO/IEC 16388 Annex A | ASCII `0x00` to `0x7F`. Annex A defines the expansion into Code 39 symbols, including the four shift characters when they occur as data. PHP uppercases first. The port keeps lowercase and encodes it with the plus shift (ADR 0001). | As `C39`. Bytes `0x80` and above fail. PHP rejects byte `0x0B`. The port encodes it as the dollar shift followed by K. |
 | `C39E+` | Code 39 Full ASCII with check digit | As `C39E`; the mod-43 check character is computed over the expanded string. | As `C39`. |
 | `C93` | Code 93, ANSI/AIM BC5 | ASCII `0x00` to `0x7F`. Full ASCII uses four dedicated shift symbols. PHP uppercases first. The port encodes lowercase with the dedicated plus shift followed by the corresponding uppercase letter (ADR 0001). Two check characters follow: `C` (values weighted 1 to 20 from the right, mod 47) and `K` (weighted 1 to 15, mod 47, computed over the data and `C`). Star start and stop symbols. | 9 modules per symbol: 6 elements (3 bars) with widths 1 to 4. One extra 1-module bar follows the stop. Bytes `0x80` and above fail. PHP rejects byte `0x0B`. The port encodes it as the dedicated dollar shift followed by K. |
-| `S25` | Industrial 2 of 5, ANSI/AIM BC2 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even. Empty input gives the start and stop patterns only. | 14 modules per digit: 5 bars (widths 1 and 3) separated by 1-module spaces. 8 modules of start pattern and 7 of stop. |
+| `S25` | Industrial 2 of 5, ANSI/AIM BC2 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even. Empty input gives the start and stop patterns only. | 14 modules per digit: 5 bars (widths 1 and 3) separated by 1-module spaces. 8 modules of start pattern and 7 of stop. See section 2.6 for the exact runs. |
 | `S25+` | Industrial 2 of 5 with check digit | Digits as in `S25`. Compute the mod-10 check digit on the original input, with weights 3 and 1 alternating from the left (weight 3 on the first digit). Append the digit, then add a leading zero if the result has odd length. | As `S25`. |
-| `I25` | Interleaved 2 of 5, ISO/IEC 16390 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even, then each digit pair is encoded as interleaved bars and spaces. Empty input gives the start and stop patterns only. | 14 modules per pair: 5 bars from the first digit and 5 interleaved spaces from the second. Each group of 5 has three narrow (1) and two wide (2) elements. 4 modules of start pattern and 5 of stop. |
+| `I25` | Interleaved 2 of 5, ISO/IEC 16390 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even, then each digit pair is encoded as interleaved bars and spaces. Empty input gives the start and stop patterns only. | 14 modules per pair: 5 bars from the first digit and 5 interleaved spaces from the second. Each group of 5 has three narrow (1) and two wide (2) elements. 4 modules of start pattern and 5 of stop, including the final blank. See section 2.6 for the exact runs. |
 | `I25+` | Interleaved 2 of 5 with check digit | Digits as in `I25`. Append the same mod-10 check digit as `S25+` before adding any leading zero. | As `I25`. |
 | `C128` | Code 128, automatic code sets, ISO/IEC 15417 | Bytes `0x00` to `0x7F`, plus bytes `0xF1` to `0xF4` for FNC1 to FNC4. PHP divides the input into runs: 4 or more consecutive digits form a Code C run of the largest even length at the start of the run, control bytes `0x00` to `0x1F` form Code A runs, and everything else forms Code B runs. The start code matches the first run, except that a lone FNC byte at the very start is encoded in the code set of the run that follows. Between an A run and a B run a single-character run uses the Shift symbol instead of a code-switch symbol. The check value is the start code value plus a weighted sum modulo 103, with weights increasing from 1 after the start. Include shift, switch and FNC symbols in the sum. The stop pattern follows the check character. | 11 modules per symbol, 6 elements, plus the 13-module stop. Empty input is accepted and yields start, check and stop only. |
 | `C128A` | Code 128, code set A | Bytes `0x00` to `0x5F` and FNC bytes `0xF1` to `0xF4`. Bytes `0x60` to `0x7F` and anything else fail with the Code A hint. | As `C128`. |
@@ -152,6 +152,42 @@ PNG and JPEG methods return base64-encoded image bytes, without a `data:` prefix
 - **Writing:** An existing file of that name is deleted first, then the image is written.
 - **Return values:** `*Path` returns the written file's path with the public directory prefix removed (a string still starting with `/`). `*Uri` calls `*Path` with the method's defaults, replaces `\` by `/`, and passes the result to the framework's URL generator.
 
+### 2.6 Standard and Interleaved 2 of 5 runs
+
+The sequences below give widths in modules, from left to right, alternating bar and space
+and starting with a bar. They were measured from the SVG rectangle widths and positions and
+the overall SVG width at one pixel per module. All bars are full height.
+
+**S25 and S25+.** The start is `2, 1, 2, 1, 1, 1` (8 modules). The stop is
+`2, 1, 1, 1, 2` (7 modules) and ends at the right edge of the symbol. Each digit takes
+14 modules and has three 1-module bars and two 3-module bars. Each bar is followed by a
+1-module space, including the last bar of each digit. That final space is the entire gap
+before the next digit or the stop. The narrow-to-wide ratio is 1:3 in the data and 1:2 in
+the guards. All ten digit patterns and their spacing match Zint's Industrial 2 of 5.
+Zint uses 3-module bars in the corresponding guard positions, giving 10-module start and
+9-module stop patterns. [Zint Industrial 2 of 5 reference][zint-industrial]
+
+**I25 and I25+.** The start is `1, 1, 1, 1` (4 modules). The stop is `2, 1, 1, 1`
+(5 modules). The visible stop consists of a 2-module bar, a 1-module space and a 1-module
+bar. The final 1-module blank is part of the stop and counts toward the symbol width even
+with zero padding. Each digit pair has 14 modules. The first digit gives five bars and the
+second gives the five alternating spaces, with three narrow and two wide elements per digit.
+The wide data bars, wide data spaces and first stop bar all measure 2 modules, so the
+narrow-to-wide ratio is 1:2 throughout. The wide positions for each digit match Zint's
+Interleaved 2 of 5, which uses a 1:3 ratio. The pairs are consecutive with no extra gap.
+[Zint Interleaved 2 of 5 reference][zint-interleaved]
+
+Empty `S25` and `I25` consist of the start and stop only, for widths of 15 and 9 modules
+respectively. Empty `S25+` and `I25+` encode `00` between the same guards. The check digit is
+zero and the leading zero makes the digit count even.
+
+PHP dispatches only `S25`, `S25+`, `I25` and `I25+` in this family. Matrix, IATA, Data
+Logic, ITF-14, Leitcode and Identcode have no separate types. The unsupported-type fixtures
+also pin rejection of Zint's separate Industrial name `C25IND` and the shorthand `ITF`.
+
+[zint-industrial]: https://github.com/zint/zint/blob/0ae2739546f26b93eb292930e83fe3d2a45f6326/backend/2of5.c
+[zint-interleaved]: https://github.com/zint/zint/blob/0ae2739546f26b93eb292930e83fe3d2a45f6326/backend/2of5inter.c
+
 ---
 
 ## 3. Errors, defects in PHP, and how a port differs
@@ -251,5 +287,6 @@ The generator calls only the public API of `milon/barcode` `v13.6.0` and records
 
 - **2026-12-04 — Spec writer (Session 1):** Read `milon/barcode` `v13.6.0` (commit `aff97c2d830c826313a2c435d3485479249b8747`, LGPL-3.0) to author this specification (`design/SPEC.md`), the shared Linear document `"Barcode: behaviour spec"` (`18ea8eea0fd5`), `parity.toml` (68 abilities, all `planned`), and `conformance/` (independently authored cases, public-API-only PHP generator, and PHP-generated fixtures). Wrote no implementation code and copied no upstream code or encoding tables.
 - **2026-12-04 — Spec writer handoff:** Checked the linear encoding rules, rendering geometry and error cases against the pinned PHP oracle. Updated ADR 0001 in both ports and extended the shared fixture set.
+- **2026-12-04 — Spec writer follow-up:** Measured the 2-of-5 runs from public PHP SVG output and pinned them in the shared fixtures.
 - **Handover to Session 2 (Implementer):** Fresh session with zero exposure to `milon/barcode` PHP source or tests. Implement `laravel-rust-barcode-core` and `laravel-rust-barcode` strictly from this document, the cited public standards, permissive third-party crates, and `conformance/fixtures/`.
 - **2026-12-04 — Implementer (Session 2):** Started from spec commit `4977fae`. Implementation inputs are this specification, ADR 0001, public symbology standards, permissively licensed dependencies and the supplied public API output fixtures. No upstream PHP source, tests or bundled libraries were read.

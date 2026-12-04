@@ -10,7 +10,7 @@
         "bcmath": "8.5.12",
         "gd": "bundled (2.1.0 compatible)"
     },
-    "case_count": 190,
+    "case_count": 205,
     "files": [
         "cases/1d_core.json",
         "cases/1d_industrial_retail.json",
