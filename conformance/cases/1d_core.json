@@ -696,7 +696,8 @@
       "color": "black",
       "showCode": true,
       "inline": true
-    }
+    },
+    "notes": "PHP uses the first thirteen digits. Go rejects the overlong input with ErrInvalidCode."
   },
   {
     "id": "ean8-svg-longer-keeps-first-8",
@@ -711,7 +712,8 @@
       "color": "black",
       "showCode": true,
       "inline": true
-    }
+    },
+    "notes": "PHP uses the first eight digits. Go rejects the overlong input with ErrInvalidCode."
   },
   {
     "id": "upca-svg-longer-keeps-first-12",
@@ -726,7 +728,8 @@
       "color": "black",
       "showCode": true,
       "inline": true
-    }
+    },
+    "notes": "PHP uses the first twelve digits. Go rejects the overlong input with ErrInvalidCode."
   },
   {
     "id": "ean13-html-retail-hri",
@@ -833,7 +836,8 @@
         0
       ],
       "showCode": true
-    }
+    },
+    "notes": "PHP uses a single bitmap label in JPEG. Go uses the retail guard bars and split digit layout."
   },
   {
     "id": "upce-svg-6-digit-end-0",
@@ -908,7 +912,8 @@
       "color": "black",
       "showCode": true,
       "inline": true
-    }
+    },
+    "notes": "PHP uses the last six digits. Go rejects the overlong input with ErrInvalidCode."
   },
   {
     "id": "upce-html-retail-hri",
@@ -974,6 +979,6 @@
       "showCode": false,
       "inline": true
     },
-    "notes": "PHP clamps negative padding to zero."
+    "notes": "PHP clamps negative padding to zero. Go rejects negative padding with ErrInvalidOption."
   }
 ]

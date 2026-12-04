@@ -2428,7 +2428,8 @@
                 ],
                 "dark_modules": 4448
             }
-        }
+        },
+        "notes": "PHP encodes the file ID in text compaction. Go uses the standard numeric file ID codeword."
     },
     {
         "id": "pdf417-macro-svg-final-segment",
@@ -2503,7 +2504,8 @@
                 ],
                 "dark_modules": 2764
             }
-        }
+        },
+        "notes": "PHP encodes the file ID in text compaction. Go uses the standard numeric file ID codeword."
     },
     {
         "id": "pdf417-macro-svg-comma-escape-0xff",
@@ -2599,7 +2601,7 @@
                 "dark_modules": 3908
             }
         },
-        "notes": "type_hex is PDF417,2,2,2,0,01<0xff>02,file<0xff>1.txt (0xFF unescapes to literal comma in PHP)"
+        "notes": "PHP treats 0xFF as a comma in the file ID and file name. Go rejects the resulting nonnumeric file ID with ErrInvalidOption. A comma in the file name is allowed."
     },
     {
         "id": "datamatrix-png-one-pixel-module",

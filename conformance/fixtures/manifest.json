@@ -13,6 +13,7 @@
     "case_count": 205,
     "files": [
         "cases/1d_core.json",
+        "cases/1d_deliberate_differences.json",
         "cases/1d_industrial_retail.json",
         "cases/1d_postal.json",
         "cases/2d.json",

@@ -30,9 +30,9 @@ Every 1D symbol is a row of bars and spaces on a vertical grid of 1, 2, 3 or 11 
 | `C39E` | Code 39 Full ASCII, ISO/IEC 16388 Annex A | ASCII `0x00` to `0x7F`. Annex A defines the expansion into Code 39 symbols, including the four shift characters when they occur as data. PHP uppercases first. The port keeps lowercase and encodes it with the plus shift (ADR 0001). | As `C39`. Bytes `0x80` and above fail. PHP rejects byte `0x0B`. The port encodes it as the dollar shift followed by K. |
 | `C39E+` | Code 39 Full ASCII with check digit | As `C39E`; the mod-43 check character is computed over the expanded string. | As `C39`. |
 | `C93` | Code 93, ANSI/AIM BC5 | ASCII `0x00` to `0x7F`. Full ASCII uses four dedicated shift symbols. PHP uppercases first. The port encodes lowercase with the dedicated plus shift followed by the corresponding uppercase letter (ADR 0001). Two check characters follow: `C` (values weighted 1 to 20 from the right, mod 47) and `K` (weighted 1 to 15, mod 47, computed over the data and `C`). Star start and stop symbols. | 9 modules per symbol: 6 elements (3 bars) with widths 1 to 4. One extra 1-module bar follows the stop. Bytes `0x80` and above fail. PHP rejects byte `0x0B`. The port encodes it as the dedicated dollar shift followed by K. |
-| `S25` | Industrial 2 of 5, ANSI/AIM BC2 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even. Empty input gives the start and stop patterns only. | 14 modules per digit: 5 bars (widths 1 and 3) separated by 1-module spaces. 8 modules of start pattern and 7 of stop. See section 2.6 for the exact runs. |
+| `S25` | Industrial 2 of 5, ANSI/AIM BC2 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even. PHP renders only the start and stop patterns for empty input (section 1.3). | 14 modules per digit: 5 bars (widths 1 and 3) separated by 1-module spaces. 8 modules of start pattern and 7 of stop. See section 2.6 for the exact runs. |
 | `S25+` | Industrial 2 of 5 with check digit | Digits as in `S25`. Compute the mod-10 check digit on the original input, with weights 3 and 1 alternating from the left (weight 3 on the first digit). Append the digit, then add a leading zero if the result has odd length. | As `S25`. |
-| `I25` | Interleaved 2 of 5, ISO/IEC 16390 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even, then each digit pair is encoded as interleaved bars and spaces. Empty input gives the start and stop patterns only. | 14 modules per pair: 5 bars from the first digit and 5 interleaved spaces from the second. Each group of 5 has three narrow (1) and two wide (2) elements. 4 modules of start pattern and 5 of stop, including the final blank. See section 2.6 for the exact runs. |
+| `I25` | Interleaved 2 of 5, ISO/IEC 16390 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even, then each digit pair is encoded as interleaved bars and spaces. PHP renders only the start and stop patterns for empty input (section 1.3). | 14 modules per pair: 5 bars from the first digit and 5 interleaved spaces from the second. Each group of 5 has three narrow (1) and two wide (2) elements. 4 modules of start pattern and 5 of stop, including the final blank. See section 2.6 for the exact runs. |
 | `I25+` | Interleaved 2 of 5 with check digit | Digits as in `I25`. Append the same mod-10 check digit as `S25+` before adding any leading zero. | As `I25`. |
 | `C128` | Code 128, automatic code sets, ISO/IEC 15417 | Bytes `0x00` to `0x7F`, plus bytes `0xF1` to `0xF4` for FNC1 to FNC4. PHP divides the input into runs: 4 or more consecutive digits form a Code C run of the largest even length at the start of the run, control bytes `0x00` to `0x1F` form Code A runs, and everything else forms Code B runs. The start code matches the first run, except that a lone FNC byte at the very start is encoded in the code set of the run that follows. Between an A run and a B run a single-character run uses the Shift symbol instead of a code-switch symbol. The check value is the start code value plus a weighted sum modulo 103, with weights increasing from 1 after the start. Include shift, switch and FNC symbols in the sum. The stop pattern follows the check character. | 11 modules per symbol, 6 elements, plus the 13-module stop. Empty input is accepted and yields start, check and stop only. |
 | `C128A` | Code 128, code set A | Bytes `0x00` to `0x5F` and FNC bytes `0xF1` to `0xF4`. Bytes `0x60` to `0x7F` and anything else fail with the Code A hint. | As `C128`. |
@@ -83,6 +83,11 @@ upstream docblocks but are **not** dispatched and throw an unsupported-type erro
 | `DATAMATRIX` | Data Matrix ECC 200 | ISO/IEC 16022 | No comma parameters. Square-first symbol sizing (up to 144×144), ASCII/C40/Text/X12/EDIFACT/Base256 compaction, Reed-Solomon ECC. Rejects empty input, literal `\0`, and oversized payloads (`> 1558` data codewords). |
 | `PDF417` or `PDF417,<a>,<e>` | PDF417 | ISO/IEC 15438 | `<a>`: aspect ratio width/height (float, default `2`). `<e>`: error correction level `0..=8`, or `-1`/empty for automatic selection. Rejects empty input, literal `\0`, and payloads exceeding 925 data codewords. Each logical row is expanded vertically by 4 grid rows with a 2-module blank border on all sides in the rendered grid. |
 | `PDF417,<a>,<e>,<t>,<s>,<f>,<o0>..,<o6>` | Macro PDF417 | ISO/IEC 15438 §G (Macro PDF417) | Enabled only when `<t>` (total segments), `<s>` (0-based segment index `0..=99998`, zero-padded to 5 digits), and `<f>` (file ID, text) are all non-empty. Optional fields: `o0` file name (text), `o1` segment count (numeric, 5-digit zero-padded), `o2` timestamp (numeric, 10-digit zero-padded), `o3` sender (text), `o4` addressee (text), `o5` file size (numeric), `o6` checksum (numeric, 5-digit zero-padded). When `s == t - 1`, appends the final-segment marker. In upstream comma strings, raw byte `0xFF` represents a literal comma inside `<f>` and `o0..o6`. |
+
+### 1.3 Empty input for 2 of 5
+
+The ports must reject empty input as an invalid payload for `S25`, `S25+`, `I25` and `I25+`.
+Section 2.6 records what PHP renders for those inputs.
 
 ---
 
@@ -177,9 +182,10 @@ narrow-to-wide ratio is 1:2 throughout. The wide positions for each digit match 
 Interleaved 2 of 5, which uses a 1:3 ratio. The pairs are consecutive with no extra gap.
 [Zint Interleaved 2 of 5 reference][zint-interleaved]
 
-Empty `S25` and `I25` consist of the start and stop only, for widths of 15 and 9 modules
-respectively. Empty `S25+` and `I25+` encode `00` between the same guards. The check digit is
-zero and the leading zero makes the digit count even.
+In PHP, empty input produces only the start and stop for `S25` and `I25`, for widths of 15
+and 9 modules respectively. For `S25+` and `I25+`, PHP encodes `00` between the guards.
+The check digit is zero and the leading zero makes the digit count even. The ports deliberately
+reject all four inputs as invalid payloads (sections 1.3 and 3.2).
 
 PHP dispatches only `S25`, `S25+`, `I25` and `I25+` in this family. Matrix, IATA, Data
 Logic, ITF-14, Leitcode and Identcode have no separate types. The unsupported-type fixtures
@@ -229,6 +235,9 @@ Each item is a behaviour a port should not reproduce. Record each one as a `dive
 10. **Codabar start and stop letters (decided).** PHP always adds an `A` at both ends and accepts letters anywhere. A port treats a letter `A` to `D` in the first or last position as that end's start or stop character, adds `A` only where it is missing, and rejects `A` to `D` anywhere else.
 11. **Lowercase in Code 39 Full ASCII and Code 93 (decided).** PHP uppercases the code first, so `a` and `A` give the same bars. A port does not uppercase: it encodes lowercase with the `+` shift pair of ISO/IEC 16388 Annex A, and with the dedicated plus shift in Code 93. Plain Code 39 (`C39`, `C39+`) keeps PHP's uppercasing, because Code 39 has no lowercase.
 12. **Vertical tab (decided).** PHP rejects byte `0x0B` in Code 39 Full ASCII and Code 93 because of a broken table entry. A port encodes it with the dollar shift followed by K, using Code 93's dedicated shift symbol in that symbology.
+13. **Empty 2-of-5 input (decided).** Both ports must reject empty input for `S25`, `S25+`,
+    `I25` and `I25+` (section 1.3). The cases in `1d_deliberate_differences.json` preserve
+    the PHP SVG output described in section 2.6.
 
 ### 3.3 What "the same" means for 2D symbols
 
@@ -265,7 +274,8 @@ The fixtures are PHP's answers to the cases in `conformance/cases/`. The format 
 [`conformance/README.md`](../conformance/README.md); what matters for implementation:
 
 - **SVG and HTML** fixtures hold the exact string PHP returned. Byte-for-byte equality with these strings
-  is the test of the renderers and, for 1D, of the encoders.
+  is the test of the renderers and, for 1D, of the encoders where the behaviour is shared. For a
+  deliberate difference, assert the port verdict in the case notes and the linked specification.
 - **PNG and JPEG** fixtures hold facts about the decoded image, not bytes: size, clear-pixel count,
   background and bar colours, bar-pixel count and bounding box, three horizontal scanlines (1D) and a
   one-sample-per-module grid (2D). Rows that cross the human-readable text are reported as `hri_band`

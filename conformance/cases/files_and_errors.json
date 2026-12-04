@@ -20,7 +20,8 @@
         255,
         255
       ]
-    }
+    },
+    "notes": "PHP lowercases the slug. Go preserves the case of the code and tests the absolute path under the configured store."
   },
   {
     "id": "file-1d-png-path-custom-sanitized",
@@ -44,7 +45,8 @@
         255
       ],
       "filename": "../traversal/label-42.PNG"
-    }
+    },
+    "notes": "Both use the basename and the format extension. Go appends a collision suffix because sanitising changed the supplied filename."
   },
   {
     "id": "file-1d-jpg-path-custom-jpeg-ext",
@@ -63,7 +65,8 @@
       ],
       "showCode": false,
       "filename": "nested\\card-9.jpeg"
-    }
+    },
+    "notes": "Both use the basename and the format extension. Go appends a collision suffix because sanitising changed the supplied filename."
   },
   {
     "id": "file-1d-png-uri",
@@ -80,7 +83,8 @@
         0,
         0
       ]
-    }
+    },
+    "notes": "PHP lowercases the slug under its public URL. Go preserves the case of the code and constructs the URI under the configured StoreURL."
   },
   {
     "id": "file-1d-jpg-uri",
@@ -97,7 +101,8 @@
         0,
         0
       ]
-    }
+    },
+    "notes": "PHP lowercases the slug under its public URL. Go preserves the case of the code and constructs the URI under the configured StoreURL."
   },
   {
     "id": "file-2d-png-path-default-slug",
@@ -120,7 +125,8 @@
         255
       ],
       "seed": 2001
-    }
+    },
+    "notes": "PHP slugs the code and type together. Go uses the sanitised code, a hyphen and the short type label in the stem, with a collision suffix when sanitising changes it. Go writes the same PNG it returns in memory."
   },
   {
     "id": "file-2d-png-path-custom-filename",
@@ -144,7 +150,8 @@
       ],
       "filename": "item-7.png",
       "seed": 2002
-    }
+    },
+    "notes": "Go uses its own filename and collision rules and writes the same PNG it returns in memory. PHP overdraws matrix modules in written PNGs."
   },
   {
     "id": "file-2d-png-uri",
@@ -161,7 +168,8 @@
         0,
         0
       ]
-    }
+    },
+    "notes": "PHP joins the code and type in the slug. Go separates them with a hyphen, builds the URI from StoreURL, and writes the same PNG it returns in memory."
   },
   {
     "id": "file-2d-png-path-same-symbol-in-memory",
@@ -185,7 +193,7 @@
       ],
       "padding": 4
     },
-    "notes": "Same input as datamatrix-png-white-bg. PHP's file writer overdraws each module by one pixel on the right and bottom. Both ports use the same module bounds in memory and on disk."
+    "notes": "Same input as datamatrix-png-white-bg. PHP's file writer overdraws each module by one pixel on the right and bottom. Both ports use the same module bounds in memory and on disk. Go also separates the code and type with a hyphen in the filename."
   },
   {
     "id": "err-1d-unsupported-type",
@@ -540,7 +548,8 @@
       "code": "12345681",
       "type": "EAN8"
     },
-    "expect_error": true
+    "expect_error": true,
+    "notes": "PHP's message puts the given digit first. Go returns a typed check-digit error with expected 7 and actual 1."
   },
   {
     "id": "err-wrong-check-digit-zero",
@@ -551,7 +560,8 @@
       "code": "5901234123450",
       "type": "EAN13"
     },
-    "expect_error": true
+    "expect_error": true,
+    "notes": "PHP omits the message when the given digit is zero. Go returns a typed check-digit error with expected 7 and actual 0."
   },
   {
     "id": "err-qr-empty",
@@ -573,7 +583,8 @@
       "code": "\\0",
       "type": "QRCODE"
     },
-    "expect_error": true
+    "expect_error": true,
+    "notes": "PHP rejects the two literal bytes 0x5C and 0x30. Go accepts them and must recover both bytes on decode."
   },
   {
     "id": "err-datamatrix-empty",

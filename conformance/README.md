@@ -33,7 +33,7 @@ A case file is a JSON array. Each case has:
 | `method` | The PHP method called: `getBarcodeSVG`, `getBarcodeHTML`, `getBarcodePNG`, `getBarcodeJPG`, `getBarcodePNGPath`, `getBarcodeJPGPath`, `getBarcodePNGUri`, `getBarcodeJPGUri` |
 | `input` | `code` (or `code_hex`, for bytes that JSON cannot hold), `type` (or `type_hex`), then the method's optional arguments with their PHP defaults: `w`, `h`, `color`, `showCode`, `inline`, `bgcolor`, `filename`, `padding`, `seed` |
 | `expect_error` | `true` when PHP must throw |
-| `notes` | Optional, copied into the fixture |
+| `notes` | Optional, copied into the fixture. Records a port verdict where the port deliberately differs. |
 
 2D-only input keys: `logo` (`true` composites the suite's synthetic 24×24 PNG logo) and
 `logo_width_percent`.
@@ -53,6 +53,11 @@ A case file is a JSON array. Each case has:
 | `getBarcodePNGPath`, `getBarcodeJPGPath` | `path` (relative to the public root, `/` separators) and `image` (raster facts) |
 | `getBarcodePNGUri`, `getBarcodeJPGUri` | `uri` and `image` |
 | any, with `expect_error` | `error_class` and `error_message` |
+
+`expected` always records PHP's result. The case notes identify deliberate differences and which
+port they apply to. The `1d_deliberate_differences.json` group records the empty 2-of-5 observations.
+For each of those four cases, a conformance runner asserts an invalid-payload error before comparing
+rendered output. Other differences stay with their existing case groups.
 
 Every 2D case that succeeds also carries `grid`, the symbol's exact module layout, read from the SVG
 PHP renders for it at one pixel per module and without padding:

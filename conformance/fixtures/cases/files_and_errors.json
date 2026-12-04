@@ -1267,7 +1267,8 @@
                     }
                 }
             }
-        }
+        },
+        "notes": "PHP lowercases the slug. Go preserves the case of the code and tests the absolute path under the configured store."
     },
     {
         "id": "file-1d-png-path-custom-sanitized",
@@ -2538,7 +2539,8 @@
                     }
                 }
             }
-        }
+        },
+        "notes": "Both use the basename and the format extension. Go appends a collision suffix because sanitising changed the supplied filename."
     },
     {
         "id": "file-1d-jpg-path-custom-jpeg-ext",
@@ -3804,7 +3806,8 @@
                     }
                 }
             }
-        }
+        },
+        "notes": "Both use the basename and the format extension. Go appends a collision suffix because sanitising changed the supplied filename."
     },
     {
         "id": "file-1d-png-uri",
@@ -4672,7 +4675,8 @@
                     }
                 }
             }
-        }
+        },
+        "notes": "PHP lowercases the slug under its public URL. Go preserves the case of the code and constructs the URI under the configured StoreURL."
     },
     {
         "id": "file-1d-jpg-uri",
@@ -5540,7 +5544,8 @@
                     }
                 }
             }
-        }
+        },
+        "notes": "PHP lowercases the slug under its public URL. Go preserves the case of the code and constructs the URI under the configured StoreURL."
     },
     {
         "id": "file-2d-png-path-default-slug",
@@ -5653,7 +5658,8 @@
                 ],
                 "dark_modules": 326
             }
-        }
+        },
+        "notes": "PHP slugs the code and type together. Go uses the sanitised code, a hyphen and the short type label in the stem, with a collision suffix when sanitising changes it. Go writes the same PNG it returns in memory."
     },
     {
         "id": "file-2d-png-path-custom-filename",
@@ -5783,7 +5789,8 @@
                 ],
                 "dark_modules": 555
             }
-        }
+        },
+        "notes": "Go uses its own filename and collision rules and writes the same PNG it returns in memory. PHP overdraws matrix modules in written PNGs."
     },
     {
         "id": "file-2d-png-uri",
@@ -5868,7 +5875,8 @@
                 ],
                 "dark_modules": 108
             }
-        }
+        },
+        "notes": "PHP joins the code and type in the slug. Go separates them with a hyphen, builds the URI from StoreURL, and writes the same PNG it returns in memory."
     },
     {
         "id": "file-2d-png-path-same-symbol-in-memory",
@@ -5968,7 +5976,7 @@
                 "dark_modules": 160
             }
         },
-        "notes": "Same input as datamatrix-png-white-bg. PHP's file writer overdraws each module by one pixel on the right and bottom. Both ports use the same module bounds in memory and on disk."
+        "notes": "Same input as datamatrix-png-white-bg. PHP's file writer overdraws each module by one pixel on the right and bottom. Both ports use the same module bounds in memory and on disk. Go also separates the code and type with a hyphen in the filename."
     },
     {
         "id": "err-1d-unsupported-type",
@@ -6419,7 +6427,8 @@
         "expected": {
             "error_class": "Milon\\Barcode\\WrongCheckDigitException",
             "error_message": "Expected 1 get 7"
-        }
+        },
+        "notes": "PHP's message puts the given digit first. Go returns a typed check-digit error with expected 7 and actual 1."
     },
     {
         "id": "err-wrong-check-digit-zero",
@@ -6433,7 +6442,8 @@
         "expected": {
             "error_class": "Milon\\Barcode\\WrongCheckDigitException",
             "error_message": ""
-        }
+        },
+        "notes": "PHP omits the message when the given digit is zero. Go returns a typed check-digit error with expected 7 and actual 0."
     },
     {
         "id": "err-qr-empty",
@@ -6461,7 +6471,8 @@
         "expected": {
             "error_class": "Milon\\Barcode\\InvalidBarcodeException",
             "error_message": "Unable to encode barcode of type QRCODE for the given code. The payload may be empty or exceed the maximum capacity for this symbology."
-        }
+        },
+        "notes": "PHP rejects the two literal bytes 0x5C and 0x30. Go accepts them and must recover both bytes on decode."
     },
     {
         "id": "err-datamatrix-empty",

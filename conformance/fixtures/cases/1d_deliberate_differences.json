@@ -1,0 +1,78 @@
+[
+    {
+        "id": "s25-svg-guards-only",
+        "ability": "1d.s25",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "",
+            "type": "S25",
+            "w": 1,
+            "h": 10,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"15\" height=\"10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"3\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"11\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"13\" y=\"0\" width=\"2\" height=\"10\" />\n\t</g>\n</svg>\n"
+        },
+        "notes": "PHP emits only the start and stop patterns, 15 modules in all. Both ports must reject empty input as an invalid payload."
+    },
+    {
+        "id": "s25-plus-svg-empty",
+        "ability": "1d.s25_plus",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "",
+            "type": "S25+",
+            "w": 1,
+            "h": 10,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"43\" height=\"10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"3\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"10\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"3\" height=\"10\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"3\" height=\"10\" />\n\t\t<rect x=\"20\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"22\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"24\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"26\" y=\"0\" width=\"3\" height=\"10\" />\n\t\t<rect x=\"30\" y=\"0\" width=\"3\" height=\"10\" />\n\t\t<rect x=\"34\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"36\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"39\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"41\" y=\"0\" width=\"2\" height=\"10\" />\n\t</g>\n</svg>\n"
+        },
+        "notes": "PHP encodes 00 between the guards: a leading zero and a zero check digit. Both ports must reject empty input as an invalid payload."
+    },
+    {
+        "id": "i25-svg-guards-only",
+        "ability": "1d.i25",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "",
+            "type": "I25",
+            "w": 1,
+            "h": 10,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"9\" height=\"10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"2\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"7\" y=\"0\" width=\"1\" height=\"10\" />\n\t</g>\n</svg>\n"
+        },
+        "notes": "PHP emits only the start and stop patterns, 9 modules in all. Both ports must reject empty input as an invalid payload."
+    },
+    {
+        "id": "i25-plus-svg-empty",
+        "ability": "1d.i25_plus",
+        "surface": "1d",
+        "method": "getBarcodeSVG",
+        "input": {
+            "code": "",
+            "type": "I25+",
+            "w": 1,
+            "h": 10,
+            "color": "black",
+            "showCode": false,
+            "inline": true
+        },
+        "expected": {
+            "output": "<svg width=\"23\" height=\"10\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">\n\t<g id=\"bars\" fill=\"black\" stroke=\"none\">\n\t\t<rect x=\"0\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"2\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"4\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"6\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"8\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"12\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"16\" y=\"0\" width=\"1\" height=\"10\" />\n\t\t<rect x=\"18\" y=\"0\" width=\"2\" height=\"10\" />\n\t\t<rect x=\"21\" y=\"0\" width=\"1\" height=\"10\" />\n\t</g>\n</svg>\n"
+        },
+        "notes": "PHP encodes 00 between the guards: a leading zero and a zero check digit. Both ports must reject empty input as an invalid payload."
+    }
+]

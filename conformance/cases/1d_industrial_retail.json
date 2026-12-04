@@ -203,38 +203,6 @@
     }
   },
   {
-    "id": "s25-svg-guards-only",
-    "ability": "1d.s25",
-    "surface": "1d",
-    "method": "getBarcodeSVG",
-    "input": {
-      "code": "",
-      "type": "S25",
-      "w": 1,
-      "h": 10,
-      "color": "black",
-      "showCode": false,
-      "inline": true
-    },
-    "notes": "At one pixel per module, the SVG bar widths and intervening spaces give the two guard sequences."
-  },
-  {
-    "id": "s25-plus-svg-empty",
-    "ability": "1d.s25_plus",
-    "surface": "1d",
-    "method": "getBarcodeSVG",
-    "input": {
-      "code": "",
-      "type": "S25+",
-      "w": 1,
-      "h": 10,
-      "color": "black",
-      "showCode": false,
-      "inline": true
-    },
-    "notes": "Empty input gains a zero check digit and a leading zero between the guards."
-  },
-  {
     "id": "s25-plus-svg-all-digits",
     "ability": "1d.s25_plus",
     "surface": "1d",
@@ -251,22 +219,6 @@
     "notes": "Exercises every digit with the check digit and leading zero present."
   },
   {
-    "id": "i25-svg-guards-only",
-    "ability": "1d.i25",
-    "surface": "1d",
-    "method": "getBarcodeSVG",
-    "input": {
-      "code": "",
-      "type": "I25",
-      "w": 1,
-      "h": 10,
-      "color": "black",
-      "showCode": false,
-      "inline": true
-    },
-    "notes": "At one pixel per module, the SVG isolates the start and stop runs."
-  },
-  {
     "id": "i25-svg-all-digits-in-both-positions",
     "ability": "1d.i25",
     "surface": "1d",
@@ -281,22 +233,6 @@
       "inline": true
     },
     "notes": "Every digit appears as bars and as spaces. The wide data runs and the first stop bar are two pixels wide."
-  },
-  {
-    "id": "i25-plus-svg-empty",
-    "ability": "1d.i25_plus",
-    "surface": "1d",
-    "method": "getBarcodeSVG",
-    "input": {
-      "code": "",
-      "type": "I25+",
-      "w": 1,
-      "h": 10,
-      "color": "black",
-      "showCode": false,
-      "inline": true
-    },
-    "notes": "Empty input gains a zero check digit and a leading zero between the guards."
   },
   {
     "id": "i25-plus-svg-all-digits-in-both-positions",
@@ -733,7 +669,7 @@
       "showCode": false,
       "inline": true
     },
-    "notes": "PHP draws the first two digits and calculates the parity from the full input 123."
+    "notes": "PHP draws the first two digits and calculates the parity from the full input 123. Go rejects the overlong input with ErrInvalidCode."
   },
   {
     "id": "codabar-svg-one-start-letter",
