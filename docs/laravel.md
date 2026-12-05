@@ -1,5 +1,7 @@
 # Laravel integration
 
+Add the adapter with `cargo add laravel-rust-barcode@0.1`.
+
 Register the barcode provider to use linear and matrix encoders from the Laravel container or MiniJinja templates.
 
 ```rust

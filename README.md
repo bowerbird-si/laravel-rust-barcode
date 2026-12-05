@@ -15,7 +15,7 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust-barcode-core = { git = "https://github.com/bowerbird-si/laravel-rust-barcode" }
+laravel-rust-barcode-core = "0.1"
 ```
 
 ```rust
