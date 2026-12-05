@@ -63,3 +63,14 @@ background defaults to transparent. JPEG uses white. Linear labels use a 7 × 13
 
 For a 2D logo, decode the logo bytes with `Logo::decode` and pass it to the grid renderer. Logos
 must be PNG, JPEG or GIF, at most 2 MiB and 1024 pixels per side.
+
+
+## Write images to disk
+
+Create a `Store` with an existing directory and call `write` with the rendered image, the original
+payload, the full PHP type string for a 2D barcode, and an optional filename. The store writes the
+same bytes as the in-memory image and replaces an existing file atomically. Use the resulting
+`StoredBarcode` to get its disk path, public path or public URL.
+
+Default slugs transliterate Latin-1 and Latin Extended-A letters. For a custom name, the store keeps
+the final path component and chooses the extension from the rendered format.

@@ -15,6 +15,7 @@ mod postal;
 mod qr;
 mod raster;
 mod retail;
+mod store;
 
 pub use data_matrix::encode_data_matrix;
 pub use grid::{Grid, GridStyle};
@@ -22,6 +23,7 @@ pub use markup::{LinearRenderOptions, RenderError};
 pub use pdf417_code::Pdf417Options;
 pub use qr::QrLevel;
 pub use raster::{Logo, RasterImage, RasterOptions};
+pub use store::{Store, StoreError, StoredBarcode};
 
 use std::fmt;
 

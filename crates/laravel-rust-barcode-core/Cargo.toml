@@ -20,6 +20,8 @@ datamatrix = "0.3.3"
 base64 = "0.22"
 font8x8 = { version = "0.3.1", default-features = false }
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif"] }
+tempfile = "3"
+unicode-normalization = "0.1"
 
 [lints]
 workspace = true

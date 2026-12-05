@@ -284,12 +284,14 @@ core = true
 [[ability]]
 id = "1d.output.png_path"
 upstream = "DNS1D::getBarcodePNGPath(..., filename = null)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::stored_files_match_safe_names_uris_and_in_memory_bytes"]
 
 [[ability]]
 id = "1d.output.png_uri"
 upstream = "DNS1D::getBarcodePNGUri(code, type, w, h, color)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::stored_files_match_safe_names_uris_and_in_memory_bytes"]
 
 [[ability]]
 id = "1d.output.jpg"
@@ -300,12 +302,14 @@ tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_fixt
 [[ability]]
 id = "1d.output.jpg_path"
 upstream = "DNS1D::getBarcodeJPGPath(..., filename = null)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::stored_files_match_safe_names_uris_and_in_memory_bytes"]
 
 [[ability]]
 id = "1d.output.jpg_uri"
 upstream = "DNS1D::getBarcodeJPGUri(code, type, w, h, color)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::stored_files_match_safe_names_uris_and_in_memory_bytes"]
 
 [[ability]]
 id = "1d.hri.default"
@@ -353,12 +357,14 @@ core = true
 [[ability]]
 id = "2d.output.png_path"
 upstream = "DNS2D::getBarcodePNGPath(..., filename = null)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::stored_files_match_safe_names_uris_and_in_memory_bytes"]
 
 [[ability]]
 id = "2d.output.png_uri"
 upstream = "DNS2D::getBarcodePNGUri(code, type, w, h, color)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::stored_files_match_safe_names_uris_and_in_memory_bytes"]
 
 [[ability]]
 id = "2d.padding"
@@ -387,12 +393,14 @@ status = "planned"
 [[ability]]
 id = "common.store_path"
 upstream = "setStorPath, config('barcode.store_path') and the temp-directory fallback"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::storing_the_same_name_replaces_the_complete_image"]
 
 [[ability]]
 id = "common.filename_sanitize"
 upstream = "Custom filename: directory stripped, image extension removed, slug of the code as default"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::filenames_transliterate_latin_and_preserve_safe_custom_names"]
 
 [[ability]]
 id = "common.error.invalid_barcode"
