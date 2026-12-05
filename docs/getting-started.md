@@ -53,3 +53,13 @@ byte for byte when rendered from the same grid and options.
 Use `encode_data_matrix(payload)` for a square ECC 200 symbol, then render the grid with
 `GridStyle`. Leave a quiet zone at least one module wide. PHP and Rust can choose different
 compaction modes, so the grid can differ for the same payload.
+
+
+## PNG and JPEG
+
+Call `png` on a linear or 2D symbol or `jpeg` on a linear symbol. The resulting image exposes the
+encoded bytes and a base64 string. Raster images are limited to 4096 pixels per side. The PNG
+background defaults to transparent. JPEG uses white. Linear labels use a 7 × 13 bitmap cell.
+
+For a 2D logo, decode the logo bytes with `Logo::decode` and pass it to the grid renderer. Logos
+must be PNG, JPEG or GIF, at most 2 MiB and 1024 pixels per side.

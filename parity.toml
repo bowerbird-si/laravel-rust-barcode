@@ -277,7 +277,8 @@ core = true
 [[ability]]
 id = "1d.output.png"
 upstream = "DNS1D::getBarcodePNG(code, type, w, h, color, showCode, bgcolor) returns base64"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_fixtures_preserve_dimensions_colors_and_bar_geometry"]
 core = true
 
 [[ability]]
@@ -293,7 +294,8 @@ status = "planned"
 [[ability]]
 id = "1d.output.jpg"
 upstream = "DNS1D::getBarcodeJPG(code, type, w, h, color, showCode) returns base64"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_fixtures_preserve_dimensions_colors_and_bar_geometry"]
 
 [[ability]]
 id = "1d.output.jpg_path"
@@ -323,7 +325,8 @@ status = "planned"
 [[ability]]
 id = "1d.bgcolor"
 upstream = "DNS1D::getBarcodePNG bgcolor (transparent by default)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_fixtures_preserve_dimensions_colors_and_bar_geometry"]
 
 # ---- 2D output formats -----------------------------------------------------------------------------
 [[ability]]
@@ -343,7 +346,8 @@ core = true
 [[ability]]
 id = "2d.output.png"
 upstream = "DNS2D::getBarcodePNG(code, type, w, h, color, bgcolor) returns base64"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_fixtures_preserve_dimensions_colors_and_bar_geometry"]
 core = true
 
 [[ability]]
@@ -365,12 +369,14 @@ tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::svg_and_htm
 [[ability]]
 id = "2d.bgcolor"
 upstream = "DNS2D::getBarcodePNG bgcolor (transparent by default)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_fixtures_preserve_dimensions_colors_and_bar_geometry"]
 
 [[ability]]
 id = "2d.logo"
 upstream = "DNS2D::setLogo(path, widthPercent) / getLogoPath (centred logo on PNG output)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_handles_logo_bounds_and_linear_labels"]
 
 # ---- Shared behaviour ------------------------------------------------------------------------------
 [[ability]]

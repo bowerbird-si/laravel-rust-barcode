@@ -20,6 +20,10 @@ pub enum RenderError {
     GridLength,
     /// A quiet-zone margin cannot be negative.
     NegativePadding,
+    /// A logo has an unsupported format or could not be decoded.
+    Logo,
+    /// A raster image could not be encoded.
+    Raster,
 }
 
 impl fmt::Display for RenderError {
@@ -29,6 +33,8 @@ impl fmt::Display for RenderError {
             Self::Color => "invalid barcode colour",
             Self::GridLength => "invalid packed barcode grid",
             Self::NegativePadding => "barcode padding cannot be negative",
+            Self::Logo => "invalid barcode logo",
+            Self::Raster => "barcode raster encoding failed",
         })
     }
 }
@@ -241,7 +247,7 @@ impl LinearSymbol {
         Ok(output)
     }
 
-    fn vertical_bar(&self, index: usize, height: f64, label_cutout: f64) -> (f64, f64) {
+    pub(crate) fn vertical_bar(&self, index: usize, height: f64, label_cutout: f64) -> (f64, f64) {
         if let Some(&units) = self.bar_heights.get(index) {
             return (0.0, rounded(height * f64::from(units) / 11.0));
         }
@@ -253,7 +259,7 @@ impl LinearSymbol {
         )
     }
 
-    fn label_margin(&self, shown: bool, module_width: f64) -> f64 {
+    pub(crate) fn label_margin(&self, shown: bool, module_width: f64) -> f64 {
         if shown && self.retail.is_some() {
             (6.0 * module_width).max(10.0)
         } else {
@@ -261,7 +267,11 @@ impl LinearSymbol {
         }
     }
 
-    fn label_groups(&self, margin: f64, options: LinearRenderOptions<'_>) -> Option<Vec<LabelGroup>> {
+    pub(crate) fn label_groups(
+        &self,
+        margin: f64,
+        options: LinearRenderOptions<'_>,
+    ) -> Option<Vec<LabelGroup>> {
         let (kind, digits) = self.retail.as_ref()?;
         if margin == 0.0 {
             return None;
@@ -310,11 +320,14 @@ impl LinearSymbol {
         Some(groups)
     }
 
-    fn content_width(&self, options: LinearRenderOptions<'_>) -> f64 {
+    pub(crate) fn content_width(&self, options: LinearRenderOptions<'_>) -> f64 {
         rounded(f64::from(self.width) * options.module_width)
     }
 
-    fn scaled_bars(&self, options: LinearRenderOptions<'_>) -> impl Iterator<Item = (f64, f64, usize)> {
+    pub(crate) fn scaled_bars(
+        &self,
+        options: LinearRenderOptions<'_>,
+    ) -> impl Iterator<Item = (f64, f64, usize)> {
         let mut x = milli(options.padding);
         self.widths.iter().enumerate().filter_map(move |(index, &run)| {
             let width = milli(f64::from(run) * options.module_width);
@@ -325,11 +338,11 @@ impl LinearSymbol {
     }
 }
 
-struct LabelGroup {
-    text: String,
-    left: f64,
-    width: f64,
-    anchor: &'static str,
+pub(crate) struct LabelGroup {
+    pub(crate) text: String,
+    pub(crate) left: f64,
+    pub(crate) width: f64,
+    pub(crate) anchor: &'static str,
 }
 
 fn milli(value: f64) -> i64 {
