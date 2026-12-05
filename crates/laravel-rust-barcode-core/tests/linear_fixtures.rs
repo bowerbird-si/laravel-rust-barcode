@@ -76,7 +76,7 @@ fn check_fixtures(source: &str, kinds: &[&str], minimum: usize) {
             continue;
         }
         let symbol = result.unwrap();
-        let data = std::str::from_utf8(&data).unwrap();
+        let data = std::str::from_utf8(&data).unwrap_or_default();
         let svg = fixture["method"] == "getBarcodeSVG";
         let options = LinearRenderOptions::new()
             .module_width(input["w"].as_f64().unwrap_or(2.0))
@@ -239,4 +239,18 @@ fn postal_and_pharma_svg_match_reference_geometry() {
     );
     assert!(Linear::PharmaTwoTrack.encode("0").is_err());
     assert!(Linear::Rm4scc.encode("?").is_err());
+}
+
+#[test]
+fn shared_code128_and_gs1_markup_matches_the_fixtures() {
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_core.json"),
+        &["C128", "C128A", "C128B", "C128C"],
+        13,
+    );
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_industrial_retail.json"),
+        &["GS1-128"],
+        3,
+    );
 }

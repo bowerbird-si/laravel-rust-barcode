@@ -24,4 +24,4 @@ workspace = true
 [dev-dependencies]
 serde_json = "1"
 quircs = "0.10.3"
-rxing = { version = "0.9.4", default-features = false, features = ["datamatrix", "decoders", "encoding_rs"] }
+rxing = { version = "0.9.4", default-features = false, features = ["datamatrix", "decoders", "encoding_rs", "oned"] }

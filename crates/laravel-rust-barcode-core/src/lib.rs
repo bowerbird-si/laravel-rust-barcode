@@ -1,6 +1,7 @@
 //! Framework-free barcode encoders and renderers.
 mod codabar;
 mod code11;
+mod code128;
 mod code39;
 mod code93;
 mod data_matrix;
@@ -175,6 +176,21 @@ pub enum Linear {
     /// PHP `PHARMA2T`, two-track Pharmacode.
     #[doc(alias = "PHARMA2T")]
     PharmaTwoTrack,
+    /// PHP `C128`, a Code 128 mode.
+    #[doc(alias = "C128")]
+    Code128,
+    /// PHP `C128A`, a Code 128 mode.
+    #[doc(alias = "C128A")]
+    Code128A,
+    /// PHP `C128B`, a Code 128 mode.
+    #[doc(alias = "C128B")]
+    Code128B,
+    /// PHP `C128C`, a Code 128 mode.
+    #[doc(alias = "C128C")]
+    Code128C,
+    /// PHP `GS1-128`, a Code 128 mode.
+    #[doc(alias = "GS1-128")]
+    Gs1128,
 }
 
 impl Linear {
@@ -211,6 +227,9 @@ impl Linear {
             Self::Kix => postal::royal_mail(data, true),
             Self::Pharma => pharma::encode(data, false),
             Self::PharmaTwoTrack => pharma::encode(data, true),
+            Self::Code128 | Self::Code128A | Self::Code128B | Self::Code128C | Self::Gs1128 => {
+                code128::encode(self, data)
+            }
             Self::Ean2 | Self::Ean5 | Self::Ean8 | Self::Ean13 | Self::UpcA | Self::UpcE => {
                 retail::encode(self, data)
             }
@@ -249,6 +268,11 @@ impl Linear {
             Self::Kix => "KIX",
             Self::Pharma => "PHARMA",
             Self::PharmaTwoTrack => "PHARMA2T",
+            Self::Code128 => "C128",
+            Self::Code128A => "C128A",
+            Self::Code128B => "C128B",
+            Self::Code128C => "C128C",
+            Self::Gs1128 => "GS1-128",
         }
     }
 }
@@ -283,6 +307,11 @@ impl std::str::FromStr for Linear {
             Self::Kix,
             Self::Pharma,
             Self::PharmaTwoTrack,
+            Self::Code128,
+            Self::Code128A,
+            Self::Code128B,
+            Self::Code128C,
+            Self::Gs1128,
         ]
         .into_iter()
         .find(|kind| name.eq_ignore_ascii_case(kind.as_str()))

@@ -97,28 +97,33 @@ tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_htm
 [[ability]]
 id = "1d.c128"
 upstream = "DNS1D type C128 (Code 128, automatic code sets A/B/C)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::shared_code128_and_gs1_markup_matches_the_fixtures"]
 core = true
 
 [[ability]]
 id = "1d.c128a"
 upstream = "DNS1D type C128A (Code 128 code set A)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::shared_code128_and_gs1_markup_matches_the_fixtures"]
 
 [[ability]]
 id = "1d.c128b"
 upstream = "DNS1D type C128B (Code 128 code set B)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::shared_code128_and_gs1_markup_matches_the_fixtures"]
 
 [[ability]]
 id = "1d.c128c"
 upstream = "DNS1D type C128C (Code 128 code set C)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::shared_code128_and_gs1_markup_matches_the_fixtures"]
 
 [[ability]]
 id = "1d.gs1_128"
 upstream = "DNS1D type GS1-128 (parenthesized application identifiers)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::shared_code128_and_gs1_markup_matches_the_fixtures"]
 
 [[ability]]
 id = "1d.ean2"
@@ -471,6 +476,13 @@ upstream = "PHP rejects the two-byte QR payload consisting of a backslash and a 
 status = "diverged"
 reason = "The port preserves both payload bytes (design/SPEC.md section 9.1)."
 tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::qr_decodes_to_the_original_bytes_at_the_requested_level"]
+
+[[ability]]
+id = "1d.c128.control_runs"
+upstream = "PHP may use one SHIFT for consecutive control characters, causing loss on decode"
+status = "diverged"
+reason = "Automatic Code 128 latches to set A for the entire control run (design/SPEC.md section 2.7)."
+tests = ["crates/laravel-rust-barcode-core/src/code128.rs::consecutive_control_bytes_decode_without_loss"]
 
 # ---- Deliberate differences (planned until the port implements and tests them) ---------------------
 [[ability]]
