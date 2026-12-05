@@ -173,22 +173,26 @@ tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_htm
 [[ability]]
 id = "1d.postnet"
 upstream = "DNS1D type POSTNET"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::postal_and_pharma_svg_match_reference_geometry"]
 
 [[ability]]
 id = "1d.planet"
 upstream = "DNS1D type PLANET"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::postal_and_pharma_svg_match_reference_geometry"]
 
 [[ability]]
 id = "1d.rms4cc"
 upstream = "DNS1D type RMS4CC (Royal Mail 4-state)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::postal_and_pharma_svg_match_reference_geometry"]
 
 [[ability]]
 id = "1d.kix"
 upstream = "DNS1D type KIX"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::postal_and_pharma_svg_match_reference_geometry"]
 
 [[ability]]
 id = "1d.imb"
@@ -210,12 +214,14 @@ tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::code11_matc
 [[ability]]
 id = "1d.pharma"
 upstream = "DNS1D type PHARMA (Pharmacode)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::postal_and_pharma_svg_match_reference_geometry"]
 
 [[ability]]
 id = "1d.pharma2t"
 upstream = "DNS1D type PHARMA2T (two-track Pharmacode)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::postal_and_pharma_svg_match_reference_geometry"]
 
 # ---- 2D symbologies --------------------------------------------------------------------------------
 [[ability]]

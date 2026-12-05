@@ -139,13 +139,14 @@ impl LinearSymbol {
             rounded(height + 2.0 * padding),
         );
         let _ = writeln!(output, "\t<g id=\"bars\" fill=\"{color}\" stroke=\"none\">");
-        let bar_height = rounded((height - if label.is_some() { 12.0 } else { 0.0 }).max(0.0));
+        let label_cutout = if label.is_some() { 12.0 } else { 0.0 };
         for (x, bar_width, index) in self.scaled_bars(options) {
             let x = rounded(x + margin);
-            let bar_height = self.retail_height(index, height).unwrap_or(bar_height);
+            let (top, bar_height) = self.vertical_bar(index, height, label_cutout);
+            let y = padding + top;
             let _ = writeln!(
                 output,
-                "\t\t<rect x=\"{x}\" y=\"{padding}\" width=\"{bar_width}\" height=\"{bar_height}\" />",
+                "\t\t<rect x=\"{x}\" y=\"{y}\" width=\"{bar_width}\" height=\"{bar_height}\" />",
             );
         }
         if let Some(groups) = self.label_groups(margin, options) {
@@ -197,8 +198,7 @@ impl LinearSymbol {
         } = options;
         let width = self.content_width(options);
         let margin = self.label_margin(label.is_some(), options.module_width);
-        let content_height =
-            rounded((height - label.map_or(0.0, |(_, font)| f64::from(font) + 12.0)).max(0.0));
+        let label_cutout = label.map_or(0.0, |(_, font)| f64::from(font) + 12.0);
         let mut output = String::new();
         let _ = writeln!(
             output,
@@ -208,10 +208,11 @@ impl LinearSymbol {
         );
         for (x, bar_width, index) in self.scaled_bars(options) {
             let x = rounded(x + margin);
-            let content_height = self.retail_height(index, height).unwrap_or(content_height);
+            let (top, content_height) = self.vertical_bar(index, height, label_cutout);
+            let y = padding + top;
             let _ = writeln!(
                 output,
-                "<div style=\"background-color:{color};width:{bar_width}px;height:{content_height}px;position:absolute;left:{x}px;top:{padding}px;\">&nbsp;</div>",
+                "<div style=\"background-color:{color};width:{bar_width}px;height:{content_height}px;position:absolute;left:{x}px;top:{y}px;\">&nbsp;</div>",
             );
         }
         if let Some((_, font)) = label
@@ -240,10 +241,16 @@ impl LinearSymbol {
         Ok(output)
     }
 
-    fn retail_height(&self, index: usize, height: f64) -> Option<f64> {
-        self.bar_heights
-            .get(index)
-            .map(|&units| rounded(height * f64::from(units) / 11.0))
+    fn vertical_bar(&self, index: usize, height: f64, label_cutout: f64) -> (f64, f64) {
+        if let Some(&units) = self.bar_heights.get(index) {
+            return (0.0, rounded(height * f64::from(units) / 11.0));
+        }
+        let (top, units) = self.tracks.get(index).copied().unwrap_or((0, self.extent));
+        let scale = height / f64::from(self.extent);
+        (
+            rounded(f64::from(top) * scale),
+            rounded((f64::from(units) * scale - label_cutout).max(0.0)),
+        )
     }
 
     fn label_margin(&self, shown: bool, module_width: f64) -> f64 {

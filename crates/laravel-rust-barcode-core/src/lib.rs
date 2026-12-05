@@ -7,6 +7,8 @@ mod data_matrix;
 mod grid;
 mod industrial;
 mod markup;
+mod pharma;
+mod postal;
 mod qr;
 mod retail;
 
@@ -57,6 +59,8 @@ pub struct LinearSymbol {
     width: u32,
     widths: Vec<u8>,
     bar_heights: Vec<u8>,
+    tracks: Vec<(u8, u8)>,
+    extent: u8,
     retail: Option<(Linear, Vec<u8>)>,
 }
 
@@ -67,6 +71,8 @@ impl LinearSymbol {
             width,
             widths,
             bar_heights: Vec::new(),
+            tracks: Vec::new(),
+            extent: 1,
             retail: None,
         }
     }
@@ -151,6 +157,24 @@ pub enum Linear {
     /// PHP `CODE11`, Code 11 with one or two check characters.
     #[doc(alias = "CODE11")]
     Code11,
+    /// PHP `POSTNET`, USPS POSTNET.
+    #[doc(alias = "POSTNET")]
+    Postnet,
+    /// PHP `PLANET`, USPS PLANET.
+    #[doc(alias = "PLANET")]
+    Planet,
+    /// PHP `RMS4CC`, Royal Mail 4-State.
+    #[doc(alias = "RMS4CC")]
+    Rm4scc,
+    /// PHP `KIX`, PostNL KIX.
+    #[doc(alias = "KIX")]
+    Kix,
+    /// PHP `PHARMA`, single-track Pharmacode.
+    #[doc(alias = "PHARMA")]
+    Pharma,
+    /// PHP `PHARMA2T`, two-track Pharmacode.
+    #[doc(alias = "PHARMA2T")]
+    PharmaTwoTrack,
 }
 
 impl Linear {
@@ -181,6 +205,12 @@ impl Linear {
             Self::Code93 => code93::encode(data),
             Self::Codabar => codabar::encode(data),
             Self::Code11 => code11::encode(data),
+            Self::Postnet => postal::postnet(data, false),
+            Self::Planet => postal::postnet(data, true),
+            Self::Rm4scc => postal::royal_mail(data, false),
+            Self::Kix => postal::royal_mail(data, true),
+            Self::Pharma => pharma::encode(data, false),
+            Self::PharmaTwoTrack => pharma::encode(data, true),
             Self::Ean2 | Self::Ean5 | Self::Ean8 | Self::Ean13 | Self::UpcA | Self::UpcE => {
                 retail::encode(self, data)
             }
@@ -213,6 +243,12 @@ impl Linear {
             Self::UpcA => "UPCA",
             Self::UpcE => "UPCE",
             Self::Code11 => "CODE11",
+            Self::Postnet => "POSTNET",
+            Self::Planet => "PLANET",
+            Self::Rm4scc => "RMS4CC",
+            Self::Kix => "KIX",
+            Self::Pharma => "PHARMA",
+            Self::PharmaTwoTrack => "PHARMA2T",
         }
     }
 }
@@ -241,6 +277,12 @@ impl std::str::FromStr for Linear {
             Self::UpcA,
             Self::UpcE,
             Self::Code11,
+            Self::Postnet,
+            Self::Planet,
+            Self::Rm4scc,
+            Self::Kix,
+            Self::Pharma,
+            Self::PharmaTwoTrack,
         ]
         .into_iter()
         .find(|kind| name.eq_ignore_ascii_case(kind.as_str()))

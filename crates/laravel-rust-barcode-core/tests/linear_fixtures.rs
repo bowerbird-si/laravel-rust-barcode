@@ -224,3 +224,19 @@ fn code11_matches_both_checksum_lengths_and_trailing_gap() {
         Err(laravel_rust_barcode_core::EncodeError::InvalidPayload)
     );
 }
+
+#[test]
+fn postal_and_pharma_svg_match_reference_geometry() {
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_postal.json"),
+        &["POSTNET", "PLANET", "RMS4CC", "KIX"],
+        5,
+    );
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_industrial_retail.json"),
+        &["PHARMA", "PHARMA2T"],
+        5,
+    );
+    assert!(Linear::PharmaTwoTrack.encode("0").is_err());
+    assert!(Linear::Rm4scc.encode("?").is_err());
+}
