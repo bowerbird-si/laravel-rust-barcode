@@ -7,6 +7,7 @@ mod grid;
 mod industrial;
 mod markup;
 mod qr;
+mod retail;
 
 pub use data_matrix::encode_data_matrix;
 pub use grid::{Grid, GridStyle};
@@ -25,15 +26,25 @@ pub enum EncodeError {
     InvalidPayload,
     /// The input exceeds the encoder's payload length limit.
     PayloadTooLong,
+    /// The caller supplied a retail check digit that did not match.
+    WrongCheckDigit {
+        /// Check digit computed from the payload.
+        expected: u8,
+        /// Check digit at the end of the input.
+        supplied: u8,
+    },
 }
 
 impl fmt::Display for EncodeError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(match self {
-            Self::UnsupportedType => "unsupported barcode type",
-            Self::InvalidPayload => "invalid barcode payload",
-            Self::PayloadTooLong => "barcode payload exceeds its length limit",
-        })
+        match self {
+            Self::UnsupportedType => f.write_str("unsupported barcode type"),
+            Self::InvalidPayload => f.write_str("invalid barcode payload"),
+            Self::PayloadTooLong => f.write_str("barcode payload exceeds its length limit"),
+            Self::WrongCheckDigit { expected, supplied } => {
+                write!(f, "expected check digit {expected}, supplied {supplied}")
+            }
+        }
     }
 }
 
@@ -44,12 +55,19 @@ impl std::error::Error for EncodeError {}
 pub struct LinearSymbol {
     width: u32,
     widths: Vec<u8>,
+    bar_heights: Vec<u8>,
+    retail: Option<(Linear, Vec<u8>)>,
 }
 
 impl LinearSymbol {
     fn from_widths(widths: Vec<u8>) -> Self {
         let width = widths.iter().map(|&run| u32::from(run)).sum();
-        Self { width, widths }
+        Self {
+            width,
+            widths,
+            bar_heights: Vec::new(),
+            retail: None,
+        }
     }
 
     /// The total width in narrow-bar modules, including the final space when one is present.
@@ -111,6 +129,24 @@ pub enum Linear {
     /// PHP `CODABAR`, Codabar with caller-controlled start and stop letters.
     #[doc(alias = "CODABAR")]
     Codabar,
+    /// PHP `EAN2`, a retail barcode symbology.
+    #[doc(alias = "EAN2")]
+    Ean2,
+    /// PHP `EAN5`, a retail barcode symbology.
+    #[doc(alias = "EAN5")]
+    Ean5,
+    /// PHP `EAN8`, a retail barcode symbology.
+    #[doc(alias = "EAN8")]
+    Ean8,
+    /// PHP `EAN13`, a retail barcode symbology.
+    #[doc(alias = "EAN13")]
+    Ean13,
+    /// PHP `UPCA`, a retail barcode symbology.
+    #[doc(alias = "UPCA")]
+    UpcA,
+    /// PHP `UPCE`, a retail barcode symbology.
+    #[doc(alias = "UPCE")]
+    UpcE,
 }
 
 impl Linear {
@@ -140,6 +176,9 @@ impl Linear {
             Self::MsiCheck => industrial::msi(data, true),
             Self::Code93 => code93::encode(data),
             Self::Codabar => codabar::encode(data),
+            Self::Ean2 | Self::Ean5 | Self::Ean8 | Self::Ean13 | Self::UpcA | Self::UpcE => {
+                retail::encode(self, data)
+            }
         }
     }
 
@@ -162,6 +201,12 @@ impl Linear {
             Self::MsiCheck => "MSI+",
             Self::Code93 => "C93",
             Self::Codabar => "CODABAR",
+            Self::Ean2 => "EAN2",
+            Self::Ean5 => "EAN5",
+            Self::Ean8 => "EAN8",
+            Self::Ean13 => "EAN13",
+            Self::UpcA => "UPCA",
+            Self::UpcE => "UPCE",
         }
     }
 }
@@ -183,6 +228,12 @@ impl std::str::FromStr for Linear {
             Self::MsiCheck,
             Self::Code93,
             Self::Codabar,
+            Self::Ean2,
+            Self::Ean5,
+            Self::Ean8,
+            Self::Ean13,
+            Self::UpcA,
+            Self::UpcE,
         ]
         .into_iter()
         .find(|kind| name.eq_ignore_ascii_case(kind.as_str()))

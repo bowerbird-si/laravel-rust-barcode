@@ -16,6 +16,8 @@ The framework-free core encodes linear barcodes and renders them as SVG or HTML.
 | `MSI`, `MSI+` | `Linear::Msi`, `Linear::MsiCheck` | MSI Plessey, optionally with a check digit |
 | `C93` | `Linear::Code93` | Code 93 Full ASCII |
 | `CODABAR` | `Linear::Codabar` | Codabar |
+| `EAN2`, `EAN5` | `Linear::Ean2`, `Linear::Ean5` | Retail add-ons |
+| `EAN8`, `EAN13`, `UPCA`, `UPCE` | `Linear::Ean8`, `Linear::Ean13`, `Linear::UpcA`, `Linear::UpcE` | Retail symbols |
 
 ## QR Code
 

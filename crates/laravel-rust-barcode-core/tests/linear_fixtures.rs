@@ -58,7 +58,24 @@ fn check_fixtures(source: &str, kinds: &[&str], minimum: usize) {
         {
             continue; // ADR 0001.
         }
-        let symbol = symbology.parse::<Linear>().unwrap().encode(&data).unwrap();
+        let result = symbology.parse::<Linear>().unwrap().encode(&data);
+        if matches!(
+            id,
+            "ean2-svg-overlong-parity"
+                | "ean8-svg-longer-keeps-first-8"
+                | "ean13-svg-longer-keeps-first-13"
+                | "upca-svg-longer-keeps-first-12"
+                | "upce-svg-long-rightmost-6"
+        ) {
+            assert_eq!(
+                result,
+                Err(laravel_rust_barcode_core::EncodeError::InvalidPayload),
+                "{id}"
+            );
+            matched += 1;
+            continue;
+        }
+        let symbol = result.unwrap();
         let data = std::str::from_utf8(&data).unwrap();
         let svg = fixture["method"] == "getBarcodeSVG";
         let options = LinearRenderOptions::new()
@@ -150,4 +167,46 @@ fn rejects_empty_two_of_five_payloads() {
         }
     }
     assert_eq!(matched, 4);
+}
+
+#[test]
+fn retail_markup_matches_fixtures_and_overlong_payloads_fail() {
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_industrial_retail.json"),
+        &["EAN2", "EAN5"],
+        5,
+    );
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_core.json"),
+        &["EAN8", "EAN13", "UPCA", "UPCE"],
+        10,
+    );
+}
+
+#[test]
+fn retail_reports_computed_and_supplied_check_digits() {
+    use laravel_rust_barcode_core::EncodeError;
+    let fixtures: Vec<Value> = serde_json::from_str(include_str!(
+        "../../../conformance/fixtures/cases/files_and_errors.json"
+    ))
+    .unwrap();
+    let mut matched = 0;
+    for fixture in fixtures {
+        let supplied = match fixture["id"].as_str().unwrap() {
+            "err-wrong-check-digit-nonzero" => 1,
+            "err-wrong-check-digit-zero" => 0,
+            _ => continue,
+        };
+        let input = &fixture["input"];
+        let kind = input["type"].as_str().unwrap().parse::<Linear>().unwrap();
+        assert_eq!(
+            kind.encode(input["code"].as_str().unwrap()),
+            Err(EncodeError::WrongCheckDigit {
+                expected: 7,
+                supplied
+            }),
+        );
+        matched += 1;
+    }
+    assert_eq!(matched, 2);
 }

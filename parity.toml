@@ -123,34 +123,40 @@ status = "planned"
 [[ability]]
 id = "1d.ean2"
 upstream = "DNS1D type EAN2 (2-digit add-on)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::retail_markup_matches_fixtures_and_overlong_payloads_fail"]
 
 [[ability]]
 id = "1d.ean5"
 upstream = "DNS1D type EAN5 (5-digit add-on)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::retail_markup_matches_fixtures_and_overlong_payloads_fail"]
 
 [[ability]]
 id = "1d.ean8"
 upstream = "DNS1D type EAN8"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::retail_markup_matches_fixtures_and_overlong_payloads_fail"]
 
 [[ability]]
 id = "1d.ean13"
 upstream = "DNS1D type EAN13"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::retail_markup_matches_fixtures_and_overlong_payloads_fail"]
 core = true
 
 [[ability]]
 id = "1d.upca"
 upstream = "DNS1D type UPCA"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::retail_markup_matches_fixtures_and_overlong_payloads_fail"]
 core = true
 
 [[ability]]
 id = "1d.upce"
 upstream = "DNS1D type UPCE"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::retail_markup_matches_fixtures_and_overlong_payloads_fail"]
 
 [[ability]]
 id = "1d.msi"
@@ -377,7 +383,8 @@ core = true
 [[ability]]
 id = "common.error.wrong_check_digit"
 upstream = "WrongCheckDigitException on an EAN-8, EAN-13 or UPC-A check-digit mismatch"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::retail_reports_computed_and_supplied_check_digits"]
 
 # ---- Decided differences (design/decisions/0001): accepted by the OSS Orchestrator for both ports ----
 # PHP's output for each case is in the fixtures; the port is tested to differ from it in the stated way.
