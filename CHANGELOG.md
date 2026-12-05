@@ -6,11 +6,16 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
 ### Added
 
-- The package scaffold.
+- Framework-free linear barcode encoders plus QR Code, Data Matrix, and PDF417.
+- SVG, HTML, and PNG rendering, with JPEG for linear barcodes and optional logos for matrix PNGs.
+- Atomic image storage and Laravel services, configuration, and MiniJinja helpers.
+- Conformance tests against the PHP reference corpus and independent 2D decode tests.
 
-### Fixed
+### Differences from PHP
 
-- The conformance fixtures distinguish PHP's empty 2-of-5 output from the ports' required rejection
-  and document the expected port behaviour for other deliberate differences.
+- Preserve caller data where PHP changes it, reject invalid inputs explicitly, and report typed
+  check-digit mismatches. The migration guide documents the differences.
