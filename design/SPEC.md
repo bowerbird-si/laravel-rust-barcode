@@ -50,10 +50,10 @@ Every 1D symbol is a row of bars and spaces on a vertical grid of 1, 2, 3 or 11 
 | `POSTNET` | POSTNET, USPS Publication 25 | Digits, with hyphens and spaces removed first. A mod-10 check digit is appended. | 5 bars per digit, each 1 module wide with a 1-module space, plus full-height frame bars at both ends: 10 modules per digit and 3 for the frame. Tall bars are 2 units high from the top, short bars 1 unit high at the bottom. Other characters make PHP fail with a division error. |
 | `PLANET` | PLANET, USPS | Input as `POSTNET`. | As `POSTNET`, with the tall and short pattern of each digit reversed. |
 | `RMS4CC` | Royal Mail 4-State Code | Uppercase letters and digits; lowercase is uppercased. A check character follows: the row and column sums of the character values, each mod 6. | 4 bars per character, each 1 module wide with a 1-module space: 8 modules per character, plus 3 for the start and stop bars. The four bar types are: full height (3 units), ascending (top 2 units), descending (bottom 2 units) and tracker (the middle unit). Other characters make PHP emit warnings and draw undefined bars instead of failing. |
-| `KIX` | KIX, PostNL | Input as `RMS4CC`, without check character, start or stop. | As `RMS4CC` without start and stop: 8 modules per character. Empty input gives a symbol of width 0. |
+| `KIX` | KIX, PostNL | Input as `RMS4CC`, without check character, start or stop. | As `RMS4CC` without start and stop: 8 modules per character, including a space after the last bar (section 2.8). Empty input gives a symbol of width 0. |
 | `IMB` | Intelligent Mail barcode, USPS-B-3200 | A 20-digit tracking number, optionally a hyphen and a routing code of 0, 5, 9 or 11 digits. PHP converts the two parts to a 102-bit number, computes the 11-bit frame check sequence, and maps the result to 10 codewords and 65 bars as the standard describes. | 65 bars, each 1 module wide and separated by a 1-module space, of the same four types as `RMS4CC`. A routing code of another length fails. PHP does not check the tracking number's length or digits: non-digits make it throw a `ValueError`, and an empty or short number still produces bars. |
 | `CODABAR` | Codabar, ANSI/AIM BC3-1995 | Digits, `-`, `$`, `:`, `/`, `.`, `+` and the letters `A-D`; lowercase is uppercased. PHP adds `A` at both ends unconditionally. The port uses caller-supplied boundary letters and rejects interior letters (ADR 0001). | Each character has 4 bars and 3 spaces from the standard's patterns. PHP includes a one-module gap after every character, including the stop. |
-| `CODE11` | Code 11, Interdec | Digits and `-`. One check character always follows: character values (dash is 10) weighted 1 to 10 from the right, mod 11. When the input has at least 11 characters, the second check character uses the original data and first check character, weighted 1 to 9 from the right, modulo 11. A check value of 10 is written as a dash. Start and stop patterns are added. | 6 elements per character (3 bars), each narrow (1) or wide (2) as the standard's table says. |
+| `CODE11` | Code 11, Interdec | Digits and `-`. One check character always follows: character values (dash is 10) weighted 1 to 10 from the right, mod 11. When the input has at least 11 characters, the second check character uses the original data and first check character, weighted 1 to 9 from the right, modulo 11. A check value of 10 is written as a dash. Start and stop patterns are added. | 3 bars per character with narrow (1) or wide (2) elements and a one-module gap. The stop and its trailing gap are specified in section 2.8. |
 | `PHARMA` | Pharmacode, Laetus | The value is the sum of bar weights, counted from the right starting at position 0. A narrow bar contributes 2 raised to its position and a wide bar contributes twice that value. Narrow bars are 1 module, wide bars 3 modules. The 2-module gap appears only between bars. | PHP does not check a range: any positive number encodes, and zero, a negative number or non-numeric input gives a symbol of width 0. |
 | `PHARMA2T` | Pharmacode Two-Track, Laetus | A bijective base-3 value uses digits 1, 2 and 3, with the highest place value at the left. A lower-half bar represents 1, an upper-half bar 2, and a full-height bar 3. | 1-module bars with 1-module gaps on a 2-unit grid. Zero, empty or non-numeric input makes PHP loop forever: a port must reject it. |
 
@@ -246,6 +246,17 @@ In particular, while B is active, PHP can emit one `SHIFT` before a run of contr
 `c128-auto-svg-two-controls` the three-control run `03 04 04` becomes `03 64 64`. Both ports latch
 to A for the run and encode the final `42`, which is available in A, without switching back.
 The bytes recovered must be `41 42 03 04 04 42` (section 9, ADR 0001).
+
+### 2.8 Code 11 stop and trailing spaces
+
+The Code 11 stop has five alternating runs in modules, starting with a bar:
+`1, 1, 2, 2, 1` (7 modules). PHP then leaves a 1-module blank after the last bar.
+Include this gap in the symbol width even when padding is zero, for 8 modules total
+from the start of the stop to the right edge. All three SVG fixtures show this layout.
+
+KIX has no stop bar. Its one-module spaces follow each bar, including the final
+data bar, for 8 modules per character. The last space is part of the symbol width,
+separate from any renderer padding.
 
 ---
 
