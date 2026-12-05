@@ -41,6 +41,7 @@ fn pdf417_enforces_macro_field_constraints_and_rejects_literal_backslash_zero() 
         "PDF417,2,2,2,0,001002".to_owned(),
         format!("PDF417,2,2,2,0,001,{filename}"),
         "PDF417,2,2,2,0,001,,,,,,1234567890123456789".to_owned(),
+        "PDF417,2,2,2,0,001,,,,,,,1234567890123456789".to_owned(),
     ] {
         assert!(
             matches!(kind.parse::<Pdf417Options>(), Err(EncodeError::InvalidOption)),

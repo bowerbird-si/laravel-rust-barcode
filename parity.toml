@@ -400,8 +400,15 @@ tests = ["crates/laravel-rust-barcode/tests/framework.rs::provider_resolves_line
 
 [[ability]]
 id = "common.store_path"
-upstream = "setStorPath, config('barcode.store_path') and the temp-directory fallback"
+upstream = "setStorPath and Laravel config('barcode.store_path')"
 status = "covered"
+tests = ["crates/laravel-rust-barcode/tests/framework.rs::provider_resolves_linear_and_matrix_services_and_configured_files"]
+
+[[ability]]
+id = "common.store_path.temporary"
+upstream = "Implicit temporary-directory fallback outside Laravel"
+status = "diverged"
+reason = "Framework-free callers opt in with Store::temporary(); the Laravel provider defaults to the application's public directory."
 tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::temporary_store_writes_to_the_system_temp_directory"]
 
 [[ability]]
