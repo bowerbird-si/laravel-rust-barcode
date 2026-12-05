@@ -18,6 +18,7 @@ The framework-free core encodes linear barcodes and renders them as SVG or HTML.
 | `CODABAR` | `Linear::Codabar` | Codabar |
 | `EAN2`, `EAN5` | `Linear::Ean2`, `Linear::Ean5` | Retail add-ons |
 | `EAN8`, `EAN13`, `UPCA`, `UPCE` | `Linear::Ean8`, `Linear::Ean13`, `Linear::UpcA`, `Linear::UpcE` | Retail symbols |
+| `CODE11` | `Linear::Code11` | Code 11 with one or two check characters |
 
 ## QR Code
 

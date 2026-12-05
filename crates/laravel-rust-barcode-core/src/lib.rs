@@ -1,5 +1,6 @@
 //! Framework-free barcode encoders and renderers.
 mod codabar;
+mod code11;
 mod code39;
 mod code93;
 mod data_matrix;
@@ -147,6 +148,9 @@ pub enum Linear {
     /// PHP `UPCE`, a retail barcode symbology.
     #[doc(alias = "UPCE")]
     UpcE,
+    /// PHP `CODE11`, Code 11 with one or two check characters.
+    #[doc(alias = "CODE11")]
+    Code11,
 }
 
 impl Linear {
@@ -176,6 +180,7 @@ impl Linear {
             Self::MsiCheck => industrial::msi(data, true),
             Self::Code93 => code93::encode(data),
             Self::Codabar => codabar::encode(data),
+            Self::Code11 => code11::encode(data),
             Self::Ean2 | Self::Ean5 | Self::Ean8 | Self::Ean13 | Self::UpcA | Self::UpcE => {
                 retail::encode(self, data)
             }
@@ -207,6 +212,7 @@ impl Linear {
             Self::Ean13 => "EAN13",
             Self::UpcA => "UPCA",
             Self::UpcE => "UPCE",
+            Self::Code11 => "CODE11",
         }
     }
 }
@@ -234,6 +240,7 @@ impl std::str::FromStr for Linear {
             Self::Ean13,
             Self::UpcA,
             Self::UpcE,
+            Self::Code11,
         ]
         .into_iter()
         .find(|kind| name.eq_ignore_ascii_case(kind.as_str()))

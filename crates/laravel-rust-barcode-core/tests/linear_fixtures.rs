@@ -210,3 +210,17 @@ fn retail_reports_computed_and_supplied_check_digits() {
     }
     assert_eq!(matched, 2);
 }
+
+#[test]
+fn code11_matches_both_checksum_lengths_and_trailing_gap() {
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_industrial_retail.json"),
+        &["CODE11"],
+        3,
+    );
+    let kind = "code11".parse::<Linear>().unwrap();
+    assert_eq!(
+        kind.encode(b"ABC"),
+        Err(laravel_rust_barcode_core::EncodeError::InvalidPayload)
+    );
+}

@@ -4,7 +4,7 @@ use laravel_rust_barcode_core::Linear;
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|input: &[u8]| {
-    const KINDS: [Linear; 18] = [
+    const KINDS: [Linear; 19] = [
         Linear::Code39,
         Linear::Code39Check,
         Linear::Code39Full,
@@ -23,6 +23,7 @@ fuzz_target!(|input: &[u8]| {
         Linear::Ean13,
         Linear::UpcA,
         Linear::UpcE,
+        Linear::Code11,
     ];
     if let Some((&selector, data)) = input.split_first() {
         let kind = KINDS[usize::from(selector) % KINDS.len()];

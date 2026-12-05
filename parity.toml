@@ -204,7 +204,8 @@ tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_matches
 [[ability]]
 id = "1d.code11"
 upstream = "DNS1D type CODE11"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::code11_matches_both_checksum_lengths_and_trailing_gap"]
 
 [[ability]]
 id = "1d.pharma"
