@@ -72,3 +72,12 @@ containing the legacy raw `0xFF` comma escape, call `core::Pdf417Options::from_t
 
 On Unix, the atomic store creates files readable only by the application user. Serve them as
 that user, or manage file permissions separately if a static server runs under another account.
+
+Use a dedicated barcode store for request-driven writes. Slugs can collide and each write replaces
+the existing image, including its permissions. Avoid accepting caller-chosen names in shared stores.
+Use `uri()` for an encoded URL. The core's explicit `Store::temporary()` is intended for local use,
+not shared production storage. The Laravel provider instead defaults to the application's public
+directory when no path is configured.
+
+Rendering is synchronous. In services handling concurrent requests, set smaller application-level
+dimension limits and bound the number of blocking render tasks.

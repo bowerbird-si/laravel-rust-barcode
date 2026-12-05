@@ -89,7 +89,7 @@ pub struct Logo {
 }
 
 impl Logo {
-    /// Decode a logo from at most 2 MiB of bytes and at most 1024 pixels on each side.
+    /// Decode a nonempty logo within 2 MiB, 1024 pixels per side, and an 8 MiB decoder budget.
     pub fn decode(bytes: &[u8]) -> Result<Self, RenderError> {
         if bytes.len() > MAX_LOGO_BYTES {
             return Err(RenderError::Bounds);
@@ -105,6 +105,9 @@ impl Logo {
         limits.max_alloc = Some(8 * 1024 * 1024);
         reader.limits(limits);
         let pixels = reader.decode().map_err(|_| RenderError::Logo)?.into_rgba8();
+        if pixels.width() == 0 || pixels.height() == 0 {
+            return Err(RenderError::Logo);
+        }
         Ok(Self { pixels, ratio: 0.20 })
     }
 
@@ -338,8 +341,11 @@ fn draw_text(image: &mut RgbaImage, text: &str, x: i32, y: i32, color: Rgba<u8>)
 
 fn overlay(image: &mut RgbaImage, logo: &Logo) -> Result<(), RenderError> {
     let width = ((f64::from(image.width()) * logo.ratio).round() as u32).max(1);
-    let height =
-        ((u64::from(width) * u64::from(logo.pixels.height())) / u64::from(logo.pixels.width())).max(1);
+    let height = (u64::from(width) * u64::from(logo.pixels.height()))
+        .checked_div(u64::from(logo.pixels.width()))
+        .filter(|_| logo.pixels.height() != 0)
+        .ok_or(RenderError::Logo)?
+        .max(1);
     if height > u64::from(image.height()) {
         return Err(RenderError::Bounds);
     }
@@ -360,4 +366,21 @@ fn overlay(image: &mut RgbaImage, logo: &Logo) -> Result<(), RenderError> {
     let resized = imageops::resize(&logo.pixels, width, height, imageops::FilterType::Triangle);
     imageops::overlay(image, &resized, i64::from(x), i64::from(y));
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn overlay_rejects_empty_logo_dimensions() {
+        let mut canvas = RgbaImage::new(10, 10);
+        for (w, h) in [(0, 4), (4, 0)] {
+            let empty = Logo {
+                pixels: RgbaImage::new(w, h),
+                ratio: 0.2,
+            };
+            assert_eq!(overlay(&mut canvas, &empty), Err(RenderError::Logo));
+        }
+    }
 }

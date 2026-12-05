@@ -167,3 +167,18 @@ fn temporary_store_writes_to_the_system_temp_directory() {
     assert_eq!(file.path(), reservation.path());
     assert_eq!(std::fs::read(file.path()).unwrap(), image.bytes());
 }
+
+#[cfg(unix)]
+#[test]
+fn stored_images_remain_private_on_unix() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = tempfile::tempdir().unwrap();
+    let image = Linear::Code39
+        .encode("A")
+        .unwrap()
+        .png(RasterOptions::default(), None)
+        .unwrap();
+    let file = Store::new(dir.path()).write(&image, "A", None, None).unwrap();
+    let mode = std::fs::metadata(file.path()).unwrap().permissions().mode();
+    assert_eq!(mode & 0o077, 0);
+}

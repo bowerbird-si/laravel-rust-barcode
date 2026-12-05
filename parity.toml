@@ -557,3 +557,17 @@ id = "laravel.html_safe"
 upstream = "Documented Blade use: {!! DNS1D::getBarcodeHTML(...) !!}"
 status = "covered"
 tests = ["crates/laravel-rust-barcode/src/views.rs::inline_svg_is_safe_and_escapes_payload_text"]
+
+[[ability]]
+id = "1d.pharma.invalid"
+upstream = "PHARMA produces a zero-width symbol for zero or non-numeric input"
+status = "diverged"
+reason = "Invalid input returns a typed error instead of a blank symbol."
+tests = ["crates/laravel-rust-barcode-core/tests/render_bounds.rs::single_track_pharmacode_rejects_values_that_would_produce_blank_symbols"]
+
+[[ability]]
+id = "2d.pdf417.macro.file_id"
+upstream = "PHP accepts text-compacted Macro PDF417 file identifiers"
+status = "diverged"
+reason = "Require one numeric file-ID codeword so standard decoders recover the caller's ID."
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::pdf417_independent_decode_preserves_payload_and_macro_fields"]

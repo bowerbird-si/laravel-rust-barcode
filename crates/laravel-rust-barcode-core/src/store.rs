@@ -79,6 +79,7 @@ impl Store {
         let path = self.dir.join(&name);
         let mut temporary = tempfile::NamedTempFile::new_in(&self.dir)?;
         temporary.write_all(image.bytes())?;
+        temporary.as_file().sync_all()?;
         temporary.persist(&path).map_err(|error| error.error)?;
         Ok(StoredBarcode { path, name })
     }
@@ -129,7 +130,7 @@ fn name_for(
     extension: &str,
 ) -> Result<String, StoreError> {
     let custom = custom.unwrap_or_default();
-    if custom.len() > 4096 || custom.chars().any(char::is_control) {
+    if custom.len() > 4096 || custom.chars().any(|c| c.is_control() || matches!(c, '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}' | '\u{feff}')) {
         return Err(StoreError::Filename);
     }
     let base = custom.rsplit(['/', '\\']).next().unwrap_or_default();

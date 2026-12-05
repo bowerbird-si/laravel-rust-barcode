@@ -427,3 +427,39 @@ fn numeric_words(value: u64, width: u32) -> Vec<u16> {
     digits.reverse();
     digits
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::iter;
+
+    #[test]
+    fn checksum_uses_decimal_compaction_across_signed_32_bit_boundary() -> Result<(), EncodeError> {
+        for checksum in [2_147_483_647_u64, 2_147_483_648, 999_999_999_999_999_999] {
+            let checksum_text = checksum.to_string();
+            let fields: [&[u8]; 10] = [
+                b"1",
+                b"0",
+                b"001",
+                b"",
+                b"",
+                b"",
+                b"",
+                b"",
+                b"",
+                checksum_text.as_bytes(),
+            ];
+            let segment = Segment::parse(&fields)?;
+            let mut checksum_words = segment.optional.iter();
+            assert!(checksum_words.by_ref().take(2).copied().eq([923, 6]));
+            let decimal_with_prefix = checksum_words.fold(0_u128, |n, &word| n * 900 + u128::from(word));
+            assert!(
+                decimal_with_prefix
+                    .to_string()
+                    .chars()
+                    .eq(iter::once('1').chain(checksum_text.chars()))
+            );
+        }
+        Ok(())
+    }
+}

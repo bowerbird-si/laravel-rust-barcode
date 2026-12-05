@@ -210,7 +210,12 @@ pub(crate) fn encode_matrix(data: &[u8], kind: &str) -> Result<Grid, BarcodeErro
 
 fn unsupported_type(kind: &str) -> BarcodeError {
     let end = kind.floor_char_boundary(256.min(kind.len()));
-    BarcodeError::UnsupportedType(kind[..end].to_owned())
+    BarcodeError::UnsupportedType(
+        kind[..end]
+            .chars()
+            .map(|c| if c.is_control() { '\u{fffd}' } else { c })
+            .collect(),
+    )
 }
 
 fn contextualize(kind: &'static str, error: EncodeError) -> BarcodeError {

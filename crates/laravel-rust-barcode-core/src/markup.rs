@@ -369,7 +369,9 @@ fn escaped(text: &str) -> String {
             '"' => output.push_str("&quot;"),
             '\'' => output.push_str("&#39;"),
             '\t' | '\r' | '\n' => output.push(character),
-            other if other.is_control() => output.push('\u{fffd}'),
+            other if other.is_control() || matches!(other, '\u{fffe}' | '\u{ffff}') => {
+                output.push('\u{fffd}')
+            }
             other => output.push(other),
         }
     }
