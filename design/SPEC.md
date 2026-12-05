@@ -34,7 +34,7 @@ Every 1D symbol is a row of bars and spaces on a vertical grid of 1, 2, 3 or 11 
 | `S25+` | Industrial 2 of 5 with check digit | Digits as in `S25`. Compute the mod-10 check digit on the original input, with weights 3 and 1 alternating from the left (weight 3 on the first digit). Append the digit, then add a leading zero if the result has odd length. | As `S25`. |
 | `I25` | Interleaved 2 of 5, ISO/IEC 16390 | Digits only; anything else fails with the numeric hint. A leading zero makes the length even, then each digit pair is encoded as interleaved bars and spaces. PHP renders only the start and stop patterns for empty input (section 1.3). | 14 modules per pair: 5 bars from the first digit and 5 interleaved spaces from the second. Each group of 5 has three narrow (1) and two wide (2) elements. 4 modules of start pattern and 5 of stop, including the final blank. See section 2.6 for the exact runs. |
 | `I25+` | Interleaved 2 of 5 with check digit | Digits as in `I25`. Append the same mod-10 check digit as `S25+` before adding any leading zero. | As `I25`. |
-| `C128` | Code 128, automatic code sets, ISO/IEC 15417 | Bytes `0x00` to `0x7F`, plus bytes `0xF1` to `0xF4` for FNC1 to FNC4. PHP divides the input into runs: 4 or more consecutive digits form a Code C run of the largest even length at the start of the run, control bytes `0x00` to `0x1F` form Code A runs, and everything else forms Code B runs. The start code matches the first run, except that a lone FNC byte at the very start is encoded in the code set of the run that follows. Between an A run and a B run a single-character run uses the Shift symbol instead of a code-switch symbol. The check value is the start code value plus a weighted sum modulo 103, with weights increasing from 1 after the start. Include shift, switch and FNC symbols in the sum. The stop pattern follows the check character. | 11 modules per symbol, 6 elements, plus the 13-module stop. Empty input is accepted and yields start, check and stop only. |
+| `C128` | Code 128, automatic code sets, ISO/IEC 15417 | Bytes `0x00` to `0x7F`, plus bytes `0xF1` to `0xF4` for FNC1 to FNC4. PHP divides the input into runs: 4 or more consecutive digits form a Code C run of the largest even length at the start of the run, control bytes `0x00` to `0x1F` form Code A runs, and everything else forms Code B runs. The start code matches the first run, except that a lone FNC byte at the very start is encoded in the code set of the run that follows. Between an A run and a B run the Shift symbol is used for a single-character run, but PHP sometimes emits it for a longer run (section 2.7). The check value is the start code value plus a weighted sum modulo 103, with weights increasing from 1 after the start. Include shift, switch and FNC symbols in the sum. The stop pattern follows the check character. | 11 modules per symbol, 6 elements, plus the 13-module stop. Empty input is accepted and yields start, check and stop only. |
 | `C128A` | Code 128, code set A | Bytes `0x00` to `0x5F` and FNC bytes `0xF1` to `0xF4`. Bytes `0x60` to `0x7F` and anything else fail with the Code A hint. | As `C128`. |
 | `C128B` | Code 128, code set B | Bytes `0x20` to `0x7F` and FNC bytes `0xF1` to `0xF4`. Control bytes and anything else fail with the Code B hint. | As `C128`. |
 | `C128C` | Code 128, code set C | An even number of digits, encoded in pairs. A single leading `0xF1` byte is allowed before them. An odd count fails with the even-length hint; any other character fails with the digits-only hint. | As `C128`. |
@@ -230,6 +230,23 @@ also pin rejection of Zint's separate Industrial name `C25IND` and the shorthand
 [zint-industrial]: https://github.com/zint/zint/blob/0ae2739546f26b93eb292930e83fe3d2a45f6326/backend/2of5.c
 [zint-interleaved]: https://github.com/zint/zint/blob/0ae2739546f26b93eb292930e83fe3d2a45f6326/backend/2of5inter.c
 
+### 2.7 Code 128 automatic subset switching
+
+In automatic `C128`, track the active subset after each codeword. `SHIFT` selects the other
+alphabet (A or B) for exactly the next data codeword, then the active subset resumes. Use one
+`SHIFT` for an isolated byte that needs the other alphabet. If the run contains two or more bytes
+that need the other alphabet, use one Code A or Code B latch for the run. Subset A is needed for
+`0x00`–`0x1F` and Subset B for `0x60`–`0x7F`. In a corrected run, encode bytes shared by A and B
+in the latched subset. Stay there until another byte or a Subset C digit run requires a change.
+Keep the existing selection for cases that already decode correctly, and the same checksum and
+stop rules for all cases.
+
+In particular, while B is active, PHP can emit one `SHIFT` before a run of control bytes
+(`0x00`–`0x1F`) and then write the rest of the run as if A remained active. For fixture
+`c128-auto-svg-two-controls` the three-control run `03 04 04` becomes `03 64 64`. Both ports latch
+to A for the run and encode the final `42`, which is available in A, without switching back.
+The bytes recovered must be `41 42 03 04 04 42` (section 9, ADR 0001).
+
 ---
 
 ## 3. Errors, defects in PHP, and how a port differs
@@ -336,9 +353,14 @@ The generator calls only the public API of `milon/barcode` `v13.6.0` and records
 
 Sections 1–3 define the behaviour. The table covers deliberate differences and retained PHP
 conventions marked in this fixture set. Retail length checks, rejection of negative padding and
-Macro validation surface invalid inputs explicitly. QR preserves the caller’s bytes. Storage uses
-safe PHP names and public locations and draws exact matrix module bounds. These cases have no
-language-specific verdicts.
+Macro validation surface invalid inputs explicitly. Code 128 and QR preserve the caller’s bytes.
+Storage uses safe PHP names and public locations and draws exact matrix module bounds. These
+cases have no language-specific verdicts.
+
+**Code 128 automatic mode (ADR 0001).** When one Shift would cover only the first byte of a
+run that needs another subset, use the latch rule in section 2.7. For cases marked with this verdict,
+verify the rendered symbol with an independent decoder and compare the payload bytes with the input.
+The PHP bars remain in the fixture as evidence and are not the port’s expected bars.
 
 ### 9.1 Shared fixture verdicts
 
@@ -350,6 +372,7 @@ observable output.
 
 | Case | Port verdict | Reason |
 | --- | --- | --- |
+| `c128-auto-svg-two-controls` | Independently decode to `41 42 03 04 04 42` | PHP uses one SHIFT for three controls and decodes to `41 42 03 64 64 42`. The ports latch to A. |
 | `s25-svg-guards-only` | Reject invalid payload | Empty input carries no digits. PHP emits only the 15-module guard pattern. |
 | `s25-plus-svg-empty` | Reject invalid payload | A check digit cannot supply the missing payload. PHP encodes `00`. |
 | `i25-svg-guards-only` | Reject invalid payload | Empty input carries no digits. PHP emits only the 9-module guard pattern. |

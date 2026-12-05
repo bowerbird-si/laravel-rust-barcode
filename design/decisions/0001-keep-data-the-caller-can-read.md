@@ -11,6 +11,9 @@ letters `A` through `D` inside the data, where a scanner can interpret them as d
 PHP uppercases the input to Code 39 Full ASCII (`C39E` and `C39E+`) and Code 93 (`C93`), so `a` and
 `A` produce the same bars. PHP also rejects the vertical tab (`0x0B`) in all three modes.
 
+In automatic Code 128, PHP sometimes uses one Shift to introduce a run of control bytes.
+Code 128 applies a Shift to only the next codeword, so subsequent bytes can decode incorrectly.
+
 ## Decision
 
 - Codabar uses a letter `A` through `D` at the first or last position as that end's delimiter. It adds
@@ -22,6 +25,9 @@ PHP uppercases the input to Code 39 Full ASCII (`C39E` and `C39E+`) and Code 93 
   letter. Both check characters use the expanded symbol sequence.
 - For a vertical tab, both symbologies encode the dollar shift followed by `K`. Code 93 uses its
   dedicated dollar shift. Plain Code 39 (`C39` and `C39+`) retains its uppercase-only handling.
+
+- Automatic Code 128 uses Shift only for one data codeword. A run that needs the other alphabet
+  for multiple codewords uses a Code A or Code B latch and keeps the caller’s payload intact.
 
 ## Verification
 
@@ -39,3 +45,4 @@ where the contracts agree.
 | Codabar `A12B34C` | Encoded | Error |
 | Code 39 Full ASCII or Code 93 with `a` | Encodes `A` | Encodes `a` |
 | Code 39 Full ASCII or Code 93 with `0x0B` | Error | Encodes the vertical tab |
+| Automatic Code 128 with hex `414203040442` | Decodes to `414203646442` | Decodes to `414203040442` |

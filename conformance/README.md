@@ -57,7 +57,9 @@ A case file is a JSON array. Each case has:
 `expected` always records PHP's result. The case notes identify deliberate differences and which
 port they apply to. The `1d_deliberate_differences.json` group records the empty 2-of-5 observations.
 For each of those four cases, a conformance runner asserts an invalid-payload error before comparing
-rendered output. Other differences stay with their existing case groups.
+rendered output. Other differences stay with their existing case groups. For the marked automatic
+Code 128 case in `1d_core.json`, decode the port’s rendered symbol independently and compare the
+result with the case’s input bytes, not PHP’s output bars.
 
 Every 2D case that succeeds also carries `grid`, the symbol's exact module layout, read from the SVG
 PHP renders for it at one pixel per module and without padding:

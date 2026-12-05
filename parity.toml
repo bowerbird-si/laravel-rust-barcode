@@ -32,7 +32,7 @@ source = "self"
 
 [parity]
 level = "partial"
-verified = 2026-12-04
+verified = 2026-12-05
 
 # One row per upstream ability. Every row starts `planned`: nothing is implemented yet. The shared
 # behaviour is in design/SPEC.md; the evidence is in conformance/fixtures/cases/<group>.json#<case id>.

@@ -457,7 +457,8 @@
       "color": "black",
       "showCode": false,
       "inline": true
-    }
+    },
+    "notes": "ADR 0001 (SPEC section 9). PHP uses one SHIFT for three controls and decodes to hex 414203646442. Both ports latch to Code A. Independently decode the port symbol to the original hex 414203040442, without comparing PHP bars."
   },
   {
     "id": "c128-auto-svg-starts-with-control",
