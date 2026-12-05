@@ -68,7 +68,7 @@ template functions.
 
 For raw Code 128 function bytes, call `Dns1d::encode` with a byte slice and render the returned
 symbol directly. The rendering shortcuts and templates take UTF-8 strings. For PDF417 options
-containing the legacy raw `0xFF` comma escape, call `core::Pdf417Options::from_type_bytes` with a byte slice.
+containing the legacy raw `0xFF` comma escape, call `core::Pdf417Options::from_type_bytes` with a byte slice. The escape is allowed in optional text fields, not in numeric file IDs.
 
 On Unix, the atomic store creates files readable only by the application user. Serve them as
 that user, or manage file permissions separately if a static server runs under another account.

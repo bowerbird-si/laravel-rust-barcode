@@ -67,7 +67,8 @@ fn raster_fixtures_preserve_dimensions_colors_and_bar_geometry() {
                     .collect();
                 assert!(!dark_in_band.is_empty());
                 assert!(dark_in_band.iter().all(|&x| (53..137).contains(&x)));
-            } else {
+            }
+            if mime == "image/jpeg" {
                 for row in expected["scanlines"].as_object().unwrap().values() {
                     let y = row["y"].as_u64().unwrap() as u32;
                     let runs: Vec<[u32; 2]> = serde_json::from_value(row["runs"].clone()).unwrap();
@@ -102,6 +103,21 @@ fn assert_logo_fixture(input: &Value, expected: &Value) {
     let actual = decoded(&grid.png(options, Some(&logo)).unwrap());
     assert_eq!(actual.width() as u64, expected["width"].as_u64().unwrap());
     assert_eq!(actual.height() as u64, expected["height"].as_u64().unwrap());
+    let quiet = 4 * input["w"].as_u64().unwrap() as usize;
+    let width = actual.width() as usize + 2 * quiet;
+    let height = actual.height() as usize + 2 * quiet;
+    let mut pixels = vec![255; width * height];
+    for (x, y, pixel) in actual.enumerate_pixels() {
+        pixels[(y as usize + quiet) * width + x as usize + quiet] = pixel[0];
+    }
+    let data = quircs::Quirc::default()
+        .identify(width, height, &pixels)
+        .next()
+        .unwrap()
+        .unwrap()
+        .decode()
+        .unwrap();
+    assert_eq!(data.payload, payload(input));
     let bounds = &expected["logo_box"];
     let left = bounds["left"].as_u64().unwrap() as u32;
     let top = bounds["top"].as_u64().unwrap() as u32;

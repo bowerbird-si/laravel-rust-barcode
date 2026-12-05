@@ -20,3 +20,6 @@ Industrial and Interleaved 2 of 5 require at least one digit, with or without a 
 
 Matrix PNG files use the same bounds and pixels as the in-memory renderer, without PHP's edge
 overdraw. Invalid QR error-correction levels return an error instead of falling back.
+
+Single-track Pharmacode returns an error for zero, negative, non-numeric or out-of-range values
+instead of producing a blank symbol.

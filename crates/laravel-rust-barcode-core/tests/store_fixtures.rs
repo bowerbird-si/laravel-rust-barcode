@@ -149,3 +149,21 @@ fn storing_the_same_name_replaces_the_complete_image() {
     assert_eq!(fs::read(current.path()).unwrap(), second.bytes());
     assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 1);
 }
+
+#[test]
+fn temporary_store_writes_to_the_system_temp_directory() {
+    let image = Linear::Code39
+        .encode("A")
+        .unwrap()
+        .png(RasterOptions::default(), None)
+        .unwrap();
+    let reservation = tempfile::Builder::new()
+        .prefix("barcode-test-")
+        .suffix(".png")
+        .tempfile()
+        .unwrap();
+    let name = reservation.path().file_name().unwrap().to_str().unwrap();
+    let file = Store::temporary().write(&image, "A", None, Some(name)).unwrap();
+    assert_eq!(file.path(), reservation.path());
+    assert_eq!(std::fs::read(file.path()).unwrap(), image.bytes());
+}

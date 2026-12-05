@@ -402,7 +402,7 @@ tests = ["crates/laravel-rust-barcode/tests/framework.rs::provider_resolves_line
 id = "common.store_path"
 upstream = "setStorPath, config('barcode.store_path') and the temp-directory fallback"
 status = "covered"
-tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::storing_the_same_name_replaces_the_complete_image"]
+tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::temporary_store_writes_to_the_system_temp_directory"]
 
 [[ability]]
 id = "common.filename_sanitize"

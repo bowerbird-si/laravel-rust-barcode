@@ -29,7 +29,7 @@ impl Default for Pdf417Options {
 struct Segment {
     index: u32,
     total: u32,
-    file: Vec<u16>,
+    file: u16,
     optional: Vec<u16>,
 }
 
@@ -75,7 +75,7 @@ impl Pdf417Options {
     /// Encode bytes as PDF417 or Macro PDF417 according to these options.
     pub fn encode(&self, data: impl AsRef<[u8]>) -> Result<Grid, EncodeError> {
         let data = data.as_ref();
-        if data.is_empty() || data.len() > 2710 {
+        if data.is_empty() || data.len() > 2710 || data == br"\0" {
             return Err(EncodeError::InvalidPayload);
         }
         let mut words = data_words(data);
@@ -336,25 +336,14 @@ fn text_words(data: &[u8]) -> Option<Vec<u16>> {
 impl Segment {
     fn parse(fields: &[&[u8]]) -> Result<Self, EncodeError> {
         let field = |i| fields.get(i).copied().unwrap_or_default();
-        let total: u32 = parse(field(0))?;
-        let index: u32 = parse(field(1))?;
+        let total: u32 = decimal(field(0), 5)?;
+        let index: u32 = decimal(field(1), 5)?;
         if total == 0 || total > 99_999 || index >= total {
             return Err(EncodeError::InvalidOption);
         }
         let id = field(2);
-        let (groups, remainder) = id.as_chunks::<3>();
-        if id.is_empty() || !remainder.is_empty() || !id.iter().all(u8::is_ascii_digit) {
-            return Err(EncodeError::InvalidOption);
-        }
-        let file: Vec<u16> = groups
-            .iter()
-            .map(|group| {
-                100 * u16::from(group[0] - b'0')
-                    + 10 * u16::from(group[1] - b'0')
-                    + u16::from(group[2] - b'0')
-            })
-            .collect();
-        if file.iter().any(|&codeword| codeword >= 900) {
+        let file: u16 = decimal(id, 3)?;
+        if file >= 900 {
             return Err(EncodeError::InvalidOption);
         }
 
@@ -366,6 +355,9 @@ impl Segment {
             }
             optional.extend([923, index as u16]);
             if matches!(index, 0 | 3 | 4) {
+                if value.len() > 255 {
+                    return Err(EncodeError::InvalidOption);
+                }
                 let text: Vec<u8> = value
                     .iter()
                     .map(|&byte| if byte == 0xff { b',' } else { byte })
@@ -376,18 +368,20 @@ impl Segment {
                 let words = text_words(&text).ok_or(EncodeError::InvalidOption)?;
                 optional.extend(words);
             } else {
-                if !value.iter().all(u8::is_ascii_digit) || value.len() > 20 {
+                let max_digits = match index {
+                    1 => 5,
+                    2 => 10,
+                    _ => 18,
+                };
+                let number: u64 = decimal(value, max_digits)?;
+                if index == 1 && number != u64::from(total) {
                     return Err(EncodeError::InvalidOption);
                 }
-                let number: u64 = parse(value)?;
                 let width = match index {
                     1 | 6 => 5,
                     2 => 10,
                     _ => 1,
                 };
-                if width > 1 && number >= 10_u64.pow(width) {
-                    return Err(EncodeError::InvalidOption);
-                }
                 optional.extend(numeric_words(number, width));
             }
         }
@@ -402,13 +396,20 @@ impl Segment {
     fn codewords(&self) -> Vec<u16> {
         let mut words = vec![928];
         words.extend(numeric_words(u64::from(self.index), 5));
-        words.extend_from_slice(&self.file);
+        words.push(self.file);
         words.extend_from_slice(&self.optional);
         if self.index + 1 == self.total {
             words.push(922);
         }
         words
     }
+}
+
+fn decimal<T: std::str::FromStr>(bytes: &[u8], max: usize) -> Result<T, EncodeError> {
+    if bytes.is_empty() || bytes.len() > max || !bytes.iter().all(u8::is_ascii_digit) {
+        return Err(EncodeError::InvalidOption);
+    }
+    parse(bytes)
 }
 
 fn numeric_words(value: u64, width: u32) -> Vec<u16> {

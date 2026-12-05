@@ -5,11 +5,7 @@ pub(crate) fn encode(data: &[u8], two_track: bool) -> Result<LinearSymbol, Encod
         .ok()
         .and_then(|text| text.parse::<u64>().ok());
     let Some(mut value) = parsed.filter(|&value| value != 0) else {
-        return if two_track {
-            Err(EncodeError::InvalidPayload)
-        } else {
-            Ok(LinearSymbol::from_widths(Vec::new()))
-        };
+        return Err(EncodeError::InvalidPayload);
     };
 
     if two_track {
