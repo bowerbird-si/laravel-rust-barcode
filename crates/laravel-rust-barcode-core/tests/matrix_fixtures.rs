@@ -202,3 +202,116 @@ fn grid_rejects_negative_padding() {
     assert_eq!(grid.svg(style), Err(RenderError::NegativePadding));
     assert_eq!(grid.html(style), Err(RenderError::NegativePadding));
 }
+
+#[test]
+fn pdf417_independent_decode_preserves_payload_and_macro_fields() {
+    use laravel_rust_barcode_core::{EncodeError, Pdf417Options};
+    use rxing::{RXingResultMetadataType, RXingResultMetadataValue};
+
+    let fixtures: Vec<Value> =
+        serde_json::from_str(include_str!("../../../conformance/fixtures/cases/2d.json")).unwrap();
+    let mut matched = 0;
+    for fixture in fixtures {
+        let input = &fixture["input"];
+        let kind = if let Some(kind) = input["type"].as_str() {
+            kind.as_bytes().to_vec()
+        } else {
+            decode_hex(input["type_hex"].as_str().unwrap())
+        };
+        if !kind.starts_with(b"PDF417") {
+            continue;
+        }
+        let id = fixture["id"].as_str().unwrap();
+        let options = Pdf417Options::from_type_bytes(&kind);
+        if id == "pdf417-macro-svg-comma-escape-0xff" {
+            assert!(matches!(options, Err(EncodeError::InvalidOption)));
+            continue;
+        }
+        let data = if let Some(text) = input["code"].as_str() {
+            text.as_bytes().to_vec()
+        } else {
+            decode_hex(input["code_hex"].as_str().unwrap())
+        };
+        let grid = options.unwrap().encode(&data).unwrap();
+        let result = decode_pdf417(&grid);
+        assert_eq!(result.getText().as_bytes(), data, "{id}");
+        let metadata = result.getRXingResultMetadata();
+        if let Some(level) = kind.split(|&byte| byte == b',').nth(2) {
+            assert_eq!(
+                metadata.get(&RXingResultMetadataType::ERROR_CORRECTION_LEVEL),
+                Some(&RXingResultMetadataValue::ErrorCorrectionLevel(
+                    std::str::from_utf8(level).unwrap().to_owned()
+                )),
+                "{id}",
+            );
+        }
+        if id.starts_with("pdf417-macro-") {
+            let Some(RXingResultMetadataValue::Pdf417ExtraMetadata(fields)) =
+                metadata.get(&RXingResultMetadataType::PDF417_EXTRA_METADATA)
+            else {
+                panic!("{id} has no macro metadata");
+            };
+            assert_eq!(fields.getFileId(), "001");
+            if id == "pdf417-macro-svg-segment-0" {
+                assert_eq!(fields.getSegmentIndex(), 0);
+                assert!(!fields.isLastSegment());
+                assert_eq!(fields.getSegmentCount(), 2);
+                assert_eq!(fields.getFileName(), "doc.txt");
+                assert_eq!(fields.getTimestamp(), 1700000000);
+                assert_eq!(fields.getSender(), "Alice");
+                assert_eq!(fields.getAddressee(), "Bob");
+                assert_eq!(fields.getFileSize(), 512);
+                assert_eq!(fields.getChecksum(), 99);
+            } else {
+                assert_eq!(fields.getSegmentIndex(), 1);
+                assert!(fields.isLastSegment());
+            }
+        }
+        matched += 1;
+    }
+    assert_eq!(matched, 8);
+
+    let grid = Pdf417Options::from_type_bytes(b"PDF417,2,2,2,0,001,file\xff1.txt")
+        .unwrap()
+        .encode(b"WITH COMMA")
+        .unwrap();
+    let result = decode_pdf417(&grid);
+    let Some(RXingResultMetadataValue::Pdf417ExtraMetadata(fields)) = result
+        .getRXingResultMetadata()
+        .get(&RXingResultMetadataType::PDF417_EXTRA_METADATA)
+    else {
+        panic!("no macro metadata")
+    };
+    assert_eq!(fields.getFileName(), "file,1.txt");
+}
+
+fn decode_hex(hex: &str) -> Vec<u8> {
+    (0..hex.len())
+        .step_by(2)
+        .map(|index| u8::from_str_radix(&hex[index..index + 2], 16).unwrap())
+        .collect()
+}
+
+fn decode_pdf417(grid: &Grid) -> rxing::RXingResult {
+    use rxing::{BinaryBitmap, RGBLuminanceSource, Reader, common::HybridBinarizer, pdf417::PDF417Reader};
+    let (cols, rows) = grid.dimensions();
+    let scale = 2;
+    let width = usize::from(cols) * scale + 16;
+    let height = usize::from(rows) * scale + 16;
+    let mut pixels = vec![0xffffff; width * height];
+    for y in 0..rows {
+        for x in 0..cols {
+            if grid.module(x, y) == Some(true) {
+                let x = usize::from(x) * scale + 8;
+                let y = usize::from(y) * scale + 8;
+                for line in pixels.chunks_exact_mut(width).skip(y).take(scale) {
+                    line[x..x + scale].fill(0);
+                }
+            }
+        }
+    }
+    let source = RGBLuminanceSource::new_with_width_height_pixels(width, height, &pixels).unwrap();
+    PDF417Reader::new()
+        .decode(&mut BinaryBitmap::new(HybridBinarizer::new(source)))
+        .unwrap()
+}

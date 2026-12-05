@@ -8,6 +8,8 @@ mod data_matrix;
 mod grid;
 mod industrial;
 mod markup;
+mod pdf417_code;
+mod pdf417_patterns;
 mod pharma;
 mod postal;
 mod qr;
@@ -16,6 +18,7 @@ mod retail;
 pub use data_matrix::encode_data_matrix;
 pub use grid::{Grid, GridStyle};
 pub use markup::{LinearRenderOptions, RenderError};
+pub use pdf417_code::Pdf417Options;
 pub use qr::QrLevel;
 
 use std::fmt;
@@ -26,6 +29,8 @@ use std::fmt;
 pub enum EncodeError {
     /// A type name does not identify a supported linear symbology.
     UnsupportedType,
+    /// A supported symbology received an invalid parameter.
+    InvalidOption,
     /// A payload byte is outside the chosen symbology's alphabet.
     InvalidPayload,
     /// The input exceeds the encoder's payload length limit.
@@ -43,6 +48,7 @@ impl fmt::Display for EncodeError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::UnsupportedType => f.write_str("unsupported barcode type"),
+            Self::InvalidOption => f.write_str("invalid barcode option"),
             Self::InvalidPayload => f.write_str("invalid barcode payload"),
             Self::PayloadTooLong => f.write_str("barcode payload exceeds its length limit"),
             Self::WrongCheckDigit { expected, supplied } => {

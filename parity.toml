@@ -246,13 +246,15 @@ core = true
 [[ability]]
 id = "2d.pdf417"
 upstream = "DNS2D type PDF417 and PDF417,aspect,ecc"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::pdf417_independent_decode_preserves_payload_and_macro_fields"]
 core = true
 
 [[ability]]
 id = "2d.pdf417.macro"
 upstream = "DNS2D type PDF417,aspect,ecc,total,index,file-id,o0..o6 (Macro PDF417)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::pdf417_independent_decode_preserves_payload_and_macro_fields"]
 
 # ---- 1D output formats -----------------------------------------------------------------------------
 [[ability]]

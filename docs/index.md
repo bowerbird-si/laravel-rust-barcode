@@ -31,3 +31,7 @@ The core also generates QR Code Model 2 at levels L, M, Q and H. See [getting st
 ## Data Matrix
 
 The core generates square Data Matrix ECC 200 symbols. See [getting started](getting-started.md#data-matrix).
+
+## PDF417
+
+Use `Pdf417Options` for PDF417 and Macro PDF417 symbols with segment metadata.
