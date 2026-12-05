@@ -254,3 +254,20 @@ fn shared_code128_and_gs1_markup_matches_the_fixtures() {
         3,
     );
 }
+
+#[test]
+fn intelligent_mail_matches_tracking_and_all_routing_lengths() {
+    check_fixtures(
+        include_str!("../../../conformance/fixtures/cases/1d_postal.json"),
+        &["IMB"],
+        4,
+    );
+    for code in [
+        "",
+        "01234567094987654321-123",
+        "09234567094987654321",
+        "a1234567094987654321",
+    ] {
+        assert!(Linear::Imb.encode(code).is_err());
+    }
+}

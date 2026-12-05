@@ -202,7 +202,8 @@ tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::postal_and_
 [[ability]]
 id = "1d.imb"
 upstream = "DNS1D type IMB (Intelligent Mail barcode)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::intelligent_mail_matches_tracking_and_all_routing_lengths"]
 
 [[ability]]
 id = "1d.codabar"

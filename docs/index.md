@@ -23,6 +23,7 @@ The framework-free core encodes linear barcodes and renders them as SVG or HTML.
 | `RMS4CC`, `KIX` | `Linear::Rm4scc`, `Linear::Kix` | Royal Mail and PostNL postal barcodes |
 | `PHARMA`, `PHARMA2T` | `Linear::Pharma`, `Linear::PharmaTwoTrack` | Pharmacode |
 | `C128`, `C128A`, `C128B`, `C128C`, `GS1-128` | `Linear::Code128`, `Linear::Code128A`, `Linear::Code128B`, `Linear::Code128C`, `Linear::Gs1128` | Code 128 and GS1-128 |
+| `IMB` | `Linear::Imb` | USPS Intelligent Mail Barcode |
 
 ## QR Code
 

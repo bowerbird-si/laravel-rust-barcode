@@ -6,6 +6,7 @@ mod code39;
 mod code93;
 mod data_matrix;
 mod grid;
+mod imb;
 mod industrial;
 mod markup;
 mod pdf417_code;
@@ -201,6 +202,9 @@ pub enum Linear {
     /// PHP `GS1-128`, a Code 128 mode.
     #[doc(alias = "GS1-128")]
     Gs1128,
+    /// PHP `IMB`, USPS Intelligent Mail Barcode.
+    #[doc(alias = "IMB")]
+    Imb,
 }
 
 impl Linear {
@@ -231,6 +235,7 @@ impl Linear {
             Self::Code93 => code93::encode(data),
             Self::Codabar => codabar::encode(data),
             Self::Code11 => code11::encode(data),
+            Self::Imb => imb::encode(data),
             Self::Postnet => postal::postnet(data, false),
             Self::Planet => postal::postnet(data, true),
             Self::Rm4scc => postal::royal_mail(data, false),
@@ -273,6 +278,7 @@ impl Linear {
             Self::UpcE => "UPCE",
             Self::Code11 => "CODE11",
             Self::Postnet => "POSTNET",
+            Self::Imb => "IMB",
             Self::Planet => "PLANET",
             Self::Rm4scc => "RMS4CC",
             Self::Kix => "KIX",
@@ -322,6 +328,7 @@ impl std::str::FromStr for Linear {
             Self::Code128B,
             Self::Code128C,
             Self::Gs1128,
+            Self::Imb,
         ]
         .into_iter()
         .find(|kind| name.eq_ignore_ascii_case(kind.as_str()))
