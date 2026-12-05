@@ -16,3 +16,7 @@ Code 93 preserves lowercase and the vertical tab as well. Codabar preserves a ca
 start or stop letter and supplies `A` at a missing end. Interior delimiter letters are rejected.
 
 Industrial and Interleaved 2 of 5 require at least one digit, with or without a check digit.
+
+
+Matrix PNG files use the same bounds and pixels as the in-memory renderer, without PHP's edge
+overdraw. Invalid QR error-correction levels return an error instead of falling back.

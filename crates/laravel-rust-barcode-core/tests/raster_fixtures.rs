@@ -2,7 +2,7 @@
 #![allow(clippy::unwrap_used)]
 
 use image::{Rgba, RgbaImage};
-use laravel_rust_barcode_core::{Grid, Linear, Logo, RasterImage, RasterOptions, RenderError};
+use laravel_rust_barcode_core::{Grid, Linear, Logo, QrLevel, RasterImage, RasterOptions, RenderError};
 use serde_json::Value;
 
 #[test]
@@ -23,6 +23,8 @@ fn raster_fixtures_preserve_dimensions_colors_and_bar_geometry() {
                 continue;
             };
             if input["logo"] == true {
+                assert_logo_fixture(input, expected);
+                matched += 1;
                 continue;
             }
 
@@ -65,11 +67,53 @@ fn raster_fixtures_preserve_dimensions_colors_and_bar_geometry() {
                     .collect();
                 assert!(!dark_in_band.is_empty());
                 assert!(dark_in_band.iter().all(|&x| (53..137).contains(&x)));
+            } else {
+                for row in expected["scanlines"].as_object().unwrap().values() {
+                    let y = row["y"].as_u64().unwrap() as u32;
+                    let runs: Vec<[u32; 2]> = serde_json::from_value(row["runs"].clone()).unwrap();
+                    let reference = runs
+                        .into_iter()
+                        .flat_map(|[dark, width]| std::iter::repeat_n(dark == 1, width as usize));
+                    assert!(
+                        (0..width).map(|x| decoded.get_pixel(x, y)[0] < 128).eq(reference),
+                        "{id} row {y}"
+                    );
+                }
             }
             matched += 1;
         }
     }
     assert!(matched >= 12);
+}
+
+fn assert_logo_fixture(input: &Value, expected: &Value) {
+    let grid = QrLevel::H.encode(payload(input)).unwrap();
+    let options = raster_options(input);
+    let plain = decoded(&grid.png(options, None).unwrap());
+    // Supply a square white logo independently of PHP's generated source image.
+    let mut image = std::io::Cursor::new(Vec::new());
+    RgbaImage::from_pixel(8, 8, Rgba([255; 4]))
+        .write_to(&mut image, image::ImageFormat::Png)
+        .unwrap();
+    let logo = Logo::decode(image.get_ref())
+        .unwrap()
+        .ratio(input["logo_width_percent"].as_f64().unwrap())
+        .unwrap();
+    let actual = decoded(&grid.png(options, Some(&logo)).unwrap());
+    assert_eq!(actual.width() as u64, expected["width"].as_u64().unwrap());
+    assert_eq!(actual.height() as u64, expected["height"].as_u64().unwrap());
+    let bounds = &expected["logo_box"];
+    let left = bounds["left"].as_u64().unwrap() as u32;
+    let top = bounds["top"].as_u64().unwrap() as u32;
+    let width = bounds["width"].as_u64().unwrap() as u32;
+    for (x, y, pixel) in actual.enumerate_pixels() {
+        let in_logo = (left..left + width).contains(&x) && (top..top + width).contains(&y);
+        if in_logo {
+            assert_eq!(*pixel, Rgba([255; 4]));
+        } else {
+            assert_eq!(pixel, plain.get_pixel(x, y));
+        }
+    }
 }
 
 fn assert_png_geometry(decoded: &RgbaImage, expected: &Value, id: &str) {

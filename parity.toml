@@ -389,7 +389,7 @@ tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_fixt
 id = "2d.logo"
 upstream = "DNS2D::setLogo(path, widthPercent) / getLogoPath (centred logo on PNG output)"
 status = "covered"
-tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_handles_logo_bounds_and_linear_labels"]
+tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_handles_logo_bounds_and_linear_labels", "crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_fixtures_preserve_dimensions_colors_and_bar_geometry"]
 
 # ---- Shared behaviour ------------------------------------------------------------------------------
 [[ability]]

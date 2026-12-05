@@ -171,6 +171,9 @@ impl LinearSymbol {
         let (w, h) = options.dimensions.unwrap_or((2.0, 30.0));
         let padding = options.padding;
         validate_dimensions(w, h, padding)?;
+        if w < 1.0 || h < 1.0 {
+            return Err(RenderError::Bounds);
+        }
         if label.is_some_and(|text| text.len() > 4096) {
             return Err(RenderError::Bounds);
         }
@@ -207,6 +210,9 @@ impl LinearSymbol {
             } else {
                 bar_height
             };
+            if bar_height < 1.0 {
+                return Err(RenderError::Bounds);
+            }
             let left = x + margin;
             let y = top + padding;
             let right = left + bar_width - 1.0;

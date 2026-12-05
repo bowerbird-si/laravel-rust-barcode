@@ -149,6 +149,9 @@ impl LinearSymbol {
         for (x, bar_width, index) in self.scaled_bars(options) {
             let x = rounded(x + margin);
             let (top, bar_height) = self.vertical_bar(index, height, label_cutout);
+            if bar_height <= 0.0 {
+                return Err(RenderError::Bounds);
+            }
             let y = padding + top;
             let _ = writeln!(
                 output,
@@ -215,6 +218,9 @@ impl LinearSymbol {
         for (x, bar_width, index) in self.scaled_bars(options) {
             let x = rounded(x + margin);
             let (top, content_height) = self.vertical_bar(index, height, label_cutout);
+            if content_height <= 0.0 {
+                return Err(RenderError::Bounds);
+            }
             let y = padding + top;
             let _ = writeln!(
                 output,

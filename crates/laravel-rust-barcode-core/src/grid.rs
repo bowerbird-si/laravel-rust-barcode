@@ -84,6 +84,15 @@ impl Grid {
 
     /// Render SVG, corresponding to PHP's 2D `getBarcodeSVG`.
     pub fn svg(&self, style: GridStyle<'_>) -> Result<String, RenderError> {
+        self.svg_markup(style, false)
+    }
+
+    /// Render an SVG fragment without an XML declaration or doctype.
+    pub fn svg_inline(&self, style: GridStyle<'_>) -> Result<String, RenderError> {
+        self.svg_markup(style, true)
+    }
+
+    fn svg_markup(&self, style: GridStyle<'_>, inline: bool) -> Result<String, RenderError> {
         let Layout {
             width,
             height,
@@ -92,7 +101,7 @@ impl Grid {
             pad,
             color,
         } = self.layout(style, 3)?;
-        let mut output = String::from(SVG_HEADER);
+        let mut output = String::from(if inline { "" } else { SVG_HEADER });
         let _ = writeln!(
             output,
             "<svg width=\"{width}\" height=\"{height}\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" shape-rendering=\"crispEdges\">",

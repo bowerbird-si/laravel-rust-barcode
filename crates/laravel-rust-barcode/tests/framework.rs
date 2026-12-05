@@ -24,6 +24,12 @@ async fn provider_resolves_linear_and_matrix_services_and_configured_files() {
         })
         .create();
     let linear = app.resolve::<Dns1d>().await;
+    let raw = linear.encode(b"ABC\xF1123", "C128").unwrap();
+    assert!(
+        raw.svg(None, true, LinearRenderOptions::default())
+            .unwrap()
+            .starts_with("<svg ")
+    );
     let matrix = app.resolve::<Dns2d>().await;
     let svg = linear
         .svg("ITEM-7", "c39", true, true, LinearRenderOptions::default())
