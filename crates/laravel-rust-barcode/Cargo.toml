@@ -14,7 +14,19 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 
+[features]
+default = ["minijinja"]
+minijinja = ["laravel-rust/minijinja"]
+
 [dependencies]
+laravel-rust = { version = "0.2", default-features = false }
+laravel-rust-barcode-core = { version = "0.1.0", path = "../laravel-rust-barcode-core" }
+thiserror = "2"
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
 
 [lints]
 workspace = true

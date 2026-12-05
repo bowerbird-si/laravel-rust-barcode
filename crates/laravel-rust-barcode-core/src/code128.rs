@@ -75,8 +75,11 @@ fn fixed(set: Set, data: &[u8]) -> Result<Vec<u8>, EncodeError> {
             data
         };
         let (pairs, leftover) = data.as_chunks::<2>();
-        if !leftover.is_empty() || !data.iter().all(u8::is_ascii_digit) {
+        if !data.iter().all(u8::is_ascii_digit) {
             return Err(EncodeError::InvalidPayload);
+        }
+        if !leftover.is_empty() {
+            return Err(EncodeError::OddCode128Digits);
         }
         codes.extend(pairs.iter().map(digit_pair));
     } else {
@@ -164,6 +167,9 @@ fn gs1(mut data: &[u8]) -> Result<Vec<u8>, EncodeError> {
     if data.is_empty() {
         return Err(EncodeError::InvalidPayload);
     }
+    if !data.starts_with(b"(") {
+        return Err(EncodeError::Gs1Parentheses);
+    }
     while !data.is_empty() {
         let open = data.strip_prefix(b"(").ok_or(EncodeError::InvalidPayload)?;
         let end = open
@@ -174,9 +180,22 @@ fn gs1(mut data: &[u8]) -> Result<Vec<u8>, EncodeError> {
         let rest = &rest[1..];
         let value_end = rest.iter().position(|&byte| byte == b'(').unwrap_or(rest.len());
         let (value, next) = rest.split_at(value_end);
-        let (min, max) = gs1_length(identifier).ok_or(EncodeError::InvalidPayload)?;
-        if !(min..=max).contains(&value.len()) || value.contains(&b')') {
+        if !(2..=4).contains(&identifier.len())
+            || !identifier.iter().all(u8::is_ascii_digit)
+            || value.contains(&b')')
+        {
             return Err(EncodeError::InvalidPayload);
+        }
+        let Some((min, max, name)) = gs1_length(identifier) else {
+            let mut digits = [0; 4];
+            digits[..identifier.len()].copy_from_slice(identifier);
+            return Err(EncodeError::UnknownGs1 {
+                digits,
+                length: identifier.len() as u8,
+            });
+        };
+        if !(min..=max).contains(&value.len()) {
+            return Err(EncodeError::Gs1Length { name, min, max });
         }
         let field: Vec<u8> = identifier.iter().chain(value).copied().collect();
         for pair in field.chunks(2) {
@@ -227,44 +246,188 @@ fn make_symbol(mut codes: Vec<u8>) -> LinearSymbol {
 }
 
 // Length rules observed through the public encoder, as recorded in design/gs1-ai-registry.md.
-fn gs1_length(identifier: &[u8]) -> Option<(usize, usize)> {
+fn gs1_length(identifier: &[u8]) -> Option<(usize, usize, &'static str)> {
     Some(match identifier {
-        b"00" | b"8006" | b"8017" | b"8018" | b"8026" => (18, 18),
-        b"01" | b"02" | b"8001" => (14, 14),
-        b"10" | b"21" | b"22" | b"243" | b"254" | b"420" | b"4318" | b"7020" | b"7021" | b"7022" | b"710"
-        | b"711" | b"712" | b"713" | b"714" | b"7240" | b"8002" | b"8012" => (1, 20),
-        b"11" | b"12" | b"13" | b"15" | b"16" | b"17" | b"4326" | b"7006" | b"8005" => (6, 6),
-        b"20" | b"4307" | b"4317" => (2, 2),
-        b"235" => (1, 28),
-        b"240" | b"241" | b"250" | b"251" | b"400" | b"401" | b"403" | b"4308" | b"4319" | b"7002"
-        | b"7023" | b"8004" | b"8010" | b"8013" | b"90" => (1, 30),
-        b"242" => (1, 6),
-        b"253" => (14, 30),
-        b"255" => (14, 25),
-        b"30" | b"37" => (1, 8),
-        b"402" => (17, 17),
-        b"410" | b"411" | b"412" | b"413" | b"414" | b"415" | b"416" | b"417" | b"7001" => (13, 13),
-        b"421" => (4, 12),
-        b"422" | b"424" | b"425" | b"426" => (3, 3),
-        b"423" => (3, 15),
-        b"427" | b"7008" => (1, 3),
-        b"4300" | b"4301" | b"4310" | b"4311" | b"4320" => (1, 35),
-        b"4302" | b"4303" | b"4304" | b"4305" | b"4306" | b"4312" | b"4313" | b"4314" | b"4315" | b"4316"
-        | b"8110" | b"8112" | b"8200" => (1, 70),
-        b"4321" | b"4322" | b"4323" => (1, 1),
-        b"4324" | b"4325" | b"7003" => (10, 10),
-        b"7004" => (1, 4),
-        b"7005" | b"8011" => (1, 12),
-        b"7007" => (6, 12),
-        b"7009" | b"8019" => (1, 10),
-        b"7010" => (1, 2),
-        b"7040" | b"8111" => (4, 4),
-        b"8003" => (15, 30),
-        b"8007" => (1, 34),
-        b"8008" => (8, 12),
-        b"8009" => (1, 50),
-        b"8020" => (1, 25),
-        b"91" | b"92" | b"93" | b"94" | b"95" | b"96" | b"97" | b"98" | b"99" => (1, 90),
+        b"00" => (18, 18, "Serial Shipping Container Code (SSCC-18)"),
+        b"01" => (14, 14, "Global Trade Item Number (GTIN)"),
+        b"02" => (14, 14, "GTIN of Contained Trade Items"),
+        b"10" => (1, 20, "Batch or Lot Number"),
+        b"11" => (6, 6, "Production Date"),
+        b"12" => (6, 6, "Due Date"),
+        b"13" => (6, 6, "Packaging Date"),
+        b"15" => (6, 6, "Best Before Date"),
+        b"16" => (6, 6, "Sell By Date"),
+        b"17" => (6, 6, "Expiration Date"),
+        b"20" => (2, 2, "Internal Product Variant"),
+        b"21" => (1, 20, "Serial Number"),
+        b"22" => (1, 20, "Consumer Product Variant"),
+        b"235" => (
+            1,
+            28,
+            "Third Party Controlled, Serialised Extension of GTIN (TPX)",
+        ),
+        b"240" => (1, 30, "Additional Item Identification"),
+        b"241" => (1, 30, "Customer Part Number"),
+        b"242" => (1, 6, "Made-to-Order Variation Number"),
+        b"243" => (1, 20, "Packaging Comnponent Number"),
+        b"250" => (1, 30, "Second Serial Number"),
+        b"251" => (1, 30, "Reference to Source Entity"),
+        b"253" => (14, 30, "Global Document Type Identifier (GDTI)"),
+        b"254" => (1, 20, "GLN Extension Component"),
+        b"255" => (14, 25, "Global Coupon Number (GCN)"),
+        b"30" => (1, 8, "Variable Count of Items (variable measure trade item)"),
+        b"37" => (1, 8, "Count of trade items"),
+        b"400" => (1, 30, "Customer's Purchase Order Number"),
+        b"401" => (1, 30, "Global Identification Number for Consignment (GINC)"),
+        b"402" => (17, 17, "Global Shipment Identification Number (GSIN)"),
+        b"403" => (1, 30, "Routing Code"),
+        b"410" => (13, 13, "Ship To/Deliver To Global Location Number"),
+        b"411" => (13, 13, "Bill To/Invoice To Global Location Number"),
+        b"412" => (13, 13, "Purchased From Global Location Number"),
+        b"413" => (13, 13, "Ship For/Deliver For/Forward To Global Location Number"),
+        b"414" => (
+            13,
+            13,
+            "Identification of a Physical Location - Global Location Number",
+        ),
+        b"415" => (13, 13, "Global Location Number of The Invoicing Party"),
+        b"416" => (
+            13,
+            13,
+            "Global Location Number of The Production or Service Location",
+        ),
+        b"417" => (13, 13, "Party GLN"),
+        b"420" => (
+            1,
+            20,
+            "Ship To/Deliver To Postal Code Within a Single Postal Authority",
+        ),
+        b"421" => (4, 12, "Ship To/Deliver To Postal Code With ISO Country Code"),
+        b"422" => (3, 3, "Country of Origin of a Trade Item"),
+        b"423" => (3, 15, "Country of Initial Processing"),
+        b"424" => (3, 3, "Country of Processing"),
+        b"425" => (3, 3, "Country of Disassembly"),
+        b"426" => (3, 3, "Country Covering Full Process Chain"),
+        b"427" => (1, 3, "Country Subdivision of Origin"),
+        b"4300" => (1, 35, "Ship-to / Deliver-to company name"),
+        b"4301" => (1, 35, "Ship-to / Deliver-to contact"),
+        b"4302" => (1, 70, "Ship-to / Deliver-to address line 1"),
+        b"4303" => (1, 70, "Ship-to / Deliver-to address line 2"),
+        b"4304" => (1, 70, "Ship-to / Deliver-to suburb"),
+        b"4305" => (1, 70, "Ship-to / Deliver-to locality"),
+        b"4306" => (1, 70, "Ship-to / Deliver-to region"),
+        b"4307" => (2, 2, "Ship-to / Deliver-to country code"),
+        b"4308" => (1, 30, "Ship-to / Deliver-to telephone number"),
+        b"4310" => (1, 35, "Return-to company name"),
+        b"4311" => (1, 35, "Return-to contact"),
+        b"4312" => (1, 70, "Return-to address line 1"),
+        b"4313" => (1, 70, "Return-to address line 2"),
+        b"4314" => (1, 70, "Return-to suburb"),
+        b"4315" => (1, 70, "Return-to locality"),
+        b"4316" => (1, 70, "Return-to region"),
+        b"4317" => (2, 2, "Return-to country code"),
+        b"4318" => (1, 20, "Return-to postal code"),
+        b"4319" => (1, 30, "Return-to telephone number"),
+        b"4320" => (1, 35, "Service code description"),
+        b"4321" => (1, 1, "Dangerous goods flag"),
+        b"4322" => (1, 1, "Authority to leave"),
+        b"4323" => (1, 1, "Signature required flag"),
+        b"4324" => (10, 10, "Not before delivery date time"),
+        b"4325" => (10, 10, "Not after delivery date time"),
+        b"4326" => (6, 6, "Release date"),
+        b"7001" => (13, 13, "NATO Stock Number (NSN)"),
+        b"7002" => (1, 30, "UN/ECE Meat Carcasses and Cuts Classification"),
+        b"7003" => (10, 10, "Expiration Date and Time"),
+        b"7004" => (1, 4, "Active Potency"),
+        b"7005" => (1, 12, "Catch Area"),
+        b"7006" => (6, 6, "First Freeze Date"),
+        b"7007" => (6, 12, "Harvest Date"),
+        b"7008" => (1, 3, "Species For Fishery Purposes"),
+        b"7009" => (1, 10, "Fishing Gear Type"),
+        b"7010" => (1, 2, "Production Method"),
+        b"7020" => (1, 20, "Refurbishment Lot ID"),
+        b"7021" => (1, 20, "Functional Status"),
+        b"7022" => (1, 20, "Revision Status"),
+        b"7023" => (1, 30, "Global Individual Asset Identifier (GIAI) of an Assembly"),
+        b"7040" => (4, 4, "GS1 UIC with Extension 1 and Importer index"),
+        b"710" => (
+            1,
+            20,
+            "National Healthcare Reimbursement Number (NHRN) - Germany PZN",
+        ),
+        b"711" => (
+            1,
+            20,
+            "National Healthcare Reimbursement Number (NHRN) - France CIP",
+        ),
+        b"712" => (
+            1,
+            20,
+            "National Healthcare Reimbursement Number (NHRN) - Spain CN",
+        ),
+        b"713" => (
+            1,
+            20,
+            "National Healthcare Reimbursement Number (NHRN) - Brasil DRN",
+        ),
+        b"714" => (
+            1,
+            20,
+            "National Healthcare Reimbursement Number (NHRN) - Portugal AIM",
+        ),
+        b"7240" => (1, 20, "Protocol ID"),
+        b"8001" => (
+            14,
+            14,
+            "Roll Products - Width/Length/Core Diameter/Direction/Splices",
+        ),
+        b"8002" => (1, 20, "Cellular Mobile Telphone Identifier"),
+        b"8003" => (15, 30, "Global Returnable Asset Identifier (GRAI)"),
+        b"8004" => (1, 30, "Global Individual Asset Identifier (GIAI)"),
+        b"8005" => (6, 6, "Price per Unit of Measure"),
+        b"8006" => (18, 18, "Identification of an Individual Trade Item Piece"),
+        b"8007" => (1, 34, "International Bank Account Number (IBAN)"),
+        b"8008" => (8, 12, "Date and Time of Production"),
+        b"8009" => (1, 50, "Optically Readable Sensor Indicator"),
+        b"8010" => (1, 30, "Component/Part Identifier (CPID)"),
+        b"8011" => (1, 12, "Component/Part Identifier Serial Number (CPID Serial)"),
+        b"8012" => (1, 20, "Software Version"),
+        b"8013" => (1, 30, "Global Model Number (GMN)"),
+        b"8017" => (
+            18,
+            18,
+            "Global Service Relation Number to Identify the Relationship Between an Organisation Offering Services and the Provider of Services",
+        ),
+        b"8018" => (
+            18,
+            18,
+            "Global Service Relation Number to Identify the Relationship Between an Organisation Offering Services and the Recipient of Services",
+        ),
+        b"8019" => (1, 10, "Service Relation Instance Number (SRIN)"),
+        b"8020" => (1, 25, "Payment Slip Reference Number"),
+        b"8026" => (
+            18,
+            18,
+            "Identification of pieces of a trade item (ITIP) contained in a logistic unit",
+        ),
+        b"8110" => (1, 70, "Coupon Code Identification for Use in North America"),
+        b"8111" => (4, 4, "Loyalty Points of a Coupon"),
+        b"8112" => (
+            1,
+            70,
+            "Paperless Coupon Code Identification for Use in North America (AI 8112)",
+        ),
+        b"8200" => (1, 70, "Extended Packaging URL"),
+        b"90" => (1, 30, "Information Mutually Agreed Between Trading Partners"),
+        b"91" => (1, 90, "Internal Company Codes"),
+        b"92" => (1, 90, "Internal Company Codes"),
+        b"93" => (1, 90, "Internal Company Codes"),
+        b"94" => (1, 90, "Internal Company Codes"),
+        b"95" => (1, 90, "Internal Company Codes"),
+        b"96" => (1, 90, "Internal Company Codes"),
+        b"97" => (1, 90, "Internal Company Codes"),
+        b"98" => (1, 90, "Internal Company Codes"),
+        b"99" => (1, 90, "Internal Company Codes"),
         _ => return None,
     })
 }

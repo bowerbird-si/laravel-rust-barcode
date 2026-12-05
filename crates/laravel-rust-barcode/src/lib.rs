@@ -1,12 +1,17 @@
-//! Rust port of milon/barcode: 1D and 2D barcode generator (SVG, HTML, PNG, JPEG) for Laravel for Rust. Community package, not affiliated with Laravel.
-//!
-//! Upstream: <https://github.com/milon/barcode>
-//!
-//! ```
-//! assert_eq!(laravel_rust_barcode::version(), env!("CARGO_PKG_VERSION"));
-//! ```
+//! Generate linear and matrix barcodes in Laravel for Rust. The package follows
+//! milon/barcode and provides immutable equivalents of its DNS1D and DNS2D services.
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
+
+mod provider;
+mod services;
+#[cfg(feature = "minijinja")]
+mod views;
+
+/// Framework-free encoders, image data and rendering options.
+pub use laravel_rust_barcode_core as core;
+pub use provider::{BarcodeConfig, BarcodeServiceProvider};
+pub use services::{BarcodeError, Dns1d, Dns2d};
 
 /// The version of this crate.
 ///
@@ -15,12 +20,4 @@
 /// ```
 pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
-}
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn version_is_set() {
-        assert_eq!(super::version(), env!("CARGO_PKG_VERSION"));
-    }
 }

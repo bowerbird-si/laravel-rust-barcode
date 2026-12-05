@@ -1,9 +1,10 @@
 # laravel-rust-barcode
 
-The framework-free core encodes linear barcodes and renders them as SVG or HTML. Community package, not affiliated with Laravel.
+Encode linear and matrix barcodes and render them as SVG, HTML or images. Community package, not affiliated with Laravel.
 
 - [Getting started](getting-started.md)
 - [Migrating from PHP](migrating-from-php.md)
+- [Laravel integration](laravel.md)
 
 ## Linear symbologies
 

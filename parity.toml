@@ -31,7 +31,7 @@ count = 205
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-05
 
 # One row per upstream ability. Every row starts `planned`: nothing is implemented yet. The shared
@@ -261,18 +261,21 @@ tests = ["crates/laravel-rust-barcode-core/tests/matrix_fixtures.rs::pdf417_inde
 [[ability]]
 id = "1d.output.svg"
 upstream = "DNS1D::getBarcodeSVG(code, type, w = 2, h = 30, color = 'black', showCode = true, inline = false)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures"]
 core = true
 
 [[ability]]
 id = "1d.output.svg.inline"
 upstream = "DNS1D::getBarcodeSVG(..., inline = true) omits the XML declaration and doctype"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures"]
 
 [[ability]]
 id = "1d.output.html"
 upstream = "DNS1D::getBarcodeHTML(code, type, w = 2, h = 30, color = 'black', showCode = 0)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures"]
 core = true
 
 [[ability]]
@@ -315,17 +318,20 @@ tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::stored_files
 [[ability]]
 id = "1d.hri.default"
 upstream = "1D human-readable code under the bars (showCode, non-EAN/UPC)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures"]
 
 [[ability]]
 id = "1d.hri.ean_upc"
 upstream = "Retail EAN-8, EAN-13, UPC-A and UPC-E layout: taller guard bars and split digits"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::retail_markup_matches_fixtures_and_overlong_payloads_fail"]
 
 [[ability]]
 id = "1d.padding"
 upstream = "DNS1D::setPadding / getPadding (quiet zone)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::svg_and_html_match_shared_code39_fixtures"]
 
 [[ability]]
 id = "1d.bgcolor"
@@ -389,7 +395,8 @@ tests = ["crates/laravel-rust-barcode-core/tests/raster_fixtures.rs::raster_hand
 [[ability]]
 id = "common.type_case_insensitive"
 upstream = "Barcode type names match without regard to ASCII case (strtoupper)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode/tests/framework.rs::provider_resolves_linear_and_matrix_services_and_configured_files"]
 
 [[ability]]
 id = "common.store_path"
@@ -406,7 +413,8 @@ tests = ["crates/laravel-rust-barcode-core/tests/store_fixtures.rs::filenames_tr
 [[ability]]
 id = "common.error.invalid_barcode"
 upstream = "InvalidBarcodeException (unsupported type, encoding failure with a hint)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode/src/services.rs::supported_error_fixtures_match_php_messages"]
 core = true
 
 [[ability]]
@@ -505,38 +513,47 @@ tests = ["crates/laravel-rust-barcode-core/src/code128.rs::consecutive_control_b
 [[ability]]
 id = "common.security.markup_escape"
 upstream = "The code text and colour go into SVG and HTML unescaped"
-status = "planned"
+status = "diverged"
+reason = "Labels are escaped and colours must fit the documented grammar."
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::markup_escapes_text_and_rejects_color_injection"]
 
 [[ability]]
 id = "common.security.bounds"
 upstream = "Unbounded dimensions, padding and logo size"
-status = "planned"
+status = "diverged"
+reason = "Payloads, render dimensions and logo decoding have explicit limits."
+tests = ["crates/laravel-rust-barcode-core/tests/linear_fixtures.rs::rejects_bounded_input_before_encoding_or_rendering"]
 
 # ---- Laravel integration ---------------------------------------------------------------------------
 [[ability]]
 id = "laravel.config.store_path"
 upstream = "config('barcode.store_path') (publishable config file)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode/tests/framework.rs::provider_resolves_linear_and_matrix_services_and_configured_files"]
 
 [[ability]]
 id = "laravel.provider"
 upstream = "BarcodeServiceProvider::register / boot / provides"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode/tests/framework.rs::provider_resolves_linear_and_matrix_services_and_configured_files"]
 core = true
 
 [[ability]]
 id = "laravel.facade.dns1d"
 upstream = "DNS1D facade (container singleton 'DNS1D')"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode/tests/framework.rs::provider_resolves_linear_and_matrix_services_and_configured_files"]
 core = true
 
 [[ability]]
 id = "laravel.facade.dns2d"
 upstream = "DNS2D facade (container singleton 'DNS2D')"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode/tests/framework.rs::provider_resolves_linear_and_matrix_services_and_configured_files"]
 core = true
 
 [[ability]]
 id = "laravel.html_safe"
 upstream = "Documented Blade use: {!! DNS1D::getBarcodeHTML(...) !!}"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-barcode/src/views.rs::inline_svg_is_safe_and_escapes_payload_text"]

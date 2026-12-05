@@ -40,6 +40,26 @@ pub enum EncodeError {
     InvalidPayload,
     /// The input exceeds the encoder's payload length limit.
     PayloadTooLong,
+    /// Code 128 set C received an odd number of digits.
+    OddCode128Digits,
+    /// GS1 application identifiers must be enclosed in parentheses.
+    Gs1Parentheses,
+    /// GS1 does not recognize this numeric application identifier.
+    UnknownGs1 {
+        /// Identifier digits. Use only the prefix specified by `length`.
+        digits: [u8; 4],
+        /// Number of identifier digits.
+        length: u8,
+    },
+    /// A GS1 value did not meet its field's length requirement.
+    Gs1Length {
+        /// Public GS1 data title.
+        name: &'static str,
+        /// Minimum field length in bytes.
+        min: usize,
+        /// Maximum field length in bytes.
+        max: usize,
+    },
     /// The caller supplied a retail check digit that did not match.
     WrongCheckDigit {
         /// Check digit computed from the payload.
@@ -56,6 +76,19 @@ impl fmt::Display for EncodeError {
             Self::InvalidOption => f.write_str("invalid barcode option"),
             Self::InvalidPayload => f.write_str("invalid barcode payload"),
             Self::PayloadTooLong => f.write_str("barcode payload exceeds its length limit"),
+            Self::OddCode128Digits => f.write_str("C128C requires an even number of digits."),
+            Self::Gs1Parentheses => f.write_str("GS1 Application Identifiers (AI) should be in parentheses."),
+            Self::UnknownGs1 { digits, length } => {
+                let digits = digits.get(..usize::from(*length)).unwrap_or_default();
+                let text = std::str::from_utf8(digits).unwrap_or_default();
+                write!(f, "Unknown application identifier {text}")
+            }
+            Self::Gs1Length { name, min, max } if min == max => {
+                write!(f, "{name} must be exactly {min} characters.")
+            }
+            Self::Gs1Length { name, min, max } => {
+                write!(f, "{name} must be between {min} and {max} characters.")
+            }
             Self::WrongCheckDigit { expected, supplied } => {
                 write!(f, "expected check digit {expected}, supplied {supplied}")
             }
