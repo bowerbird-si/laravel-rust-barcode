@@ -191,12 +191,12 @@ fn correction_words(level: u8) -> usize {
 
 fn generate_ecc(words: &mut [u16], count: usize) {
     // The generator has consecutive roots 3^1 through 3^count in GF(929).
-    let mut generator = vec![1u32];
+    let mut generator = vec![0u32; count + 1];
+    generator[0] = 1;
     let mut root = 1;
-    for _ in 0..count {
+    for degree in 1..=count {
         root = root * 3 % 929;
-        generator.push(0);
-        for i in (1..generator.len()).rev() {
+        for i in (1..=degree).rev() {
             generator[i] = (generator[i] + 929 - generator[i - 1] * root % 929) % 929;
         }
     }
@@ -315,10 +315,9 @@ fn text_words(data: &[u8]) -> Option<Vec<u16>> {
             }
             mode = TextMode::Mixed;
             values.push(index as u8);
-        } else if let Some(index) = PUNCT.iter().position(|&candidate| candidate == byte) {
-            values.extend([29, index as u8]);
         } else {
-            return None;
+            let index = PUNCT.iter().position(|&candidate| candidate == byte)?;
+            values.extend([29, index as u8]);
         }
     }
     if values.len() % 2 != 0 {
