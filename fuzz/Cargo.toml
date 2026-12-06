@@ -9,7 +9,10 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
+laravel-rust-barcode = { path = "../crates/laravel-rust-barcode", default-features = false, features = ["oxblade"] }
 laravel-rust-barcode-core = { path = "../crates/laravel-rust-barcode-core" }
+oxblade = ">=0.3.4, <0.4"
+tempfile = "3"
 
 [[bin]]
 name = "linear"
@@ -28,6 +31,20 @@ bench = false
 [[bin]]
 name = "logo"
 path = "fuzz_targets/logo.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "adapter_inputs"
+path = "fuzz_targets/adapter_inputs.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "store_filename"
+path = "fuzz_targets/store_filename.rs"
 test = false
 doc = false
 bench = false
