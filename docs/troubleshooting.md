@@ -131,6 +131,25 @@ Rendering adds no quiet zone unless you ask for one. A scanner needs blank space
 - **Matrix logo.** A logo covers modules in the middle of the PNG. Use level `H` for a QR Code and scan the result. SVG and HTML have no logo.
 - **File names.** A stored barcode is named from its code (and, for 2D, the type string) as a lowercase slug. Two codes can give the same slug, and the second write replaces the first. Pass a name you generate, such as the order number, and keep the barcode's data out of the name.
 
-## Features {#features}
+## Features and Oxblade templates {#features}
 
-`laravel-rust-barcode-core` has no features. The adapter's only feature is `minijinja`, on by default, which registers `barcode_svg`, `barcode_html` and `barcode_2d_svg`. With `default-features = false` those functions are missing, and a template that calls one fails with an unknown function error. The adapter requires `laravel-rust` 0.2 with its default features off; your application chooses its own.
+`laravel-rust-barcode-core` has no feature flags. The `laravel-rust-barcode` adapter exposes two template features:
+
+- `minijinja` (enabled by default): registers `barcode_svg`, `barcode_html` and `barcode_2d_svg` on MiniJinja. With `default-features = false`, those functions are not registered.
+- `oxblade` (optional): registers `barcode_svg`, `barcode_html`, `barcode_2d_svg` and `<x-barcode />` automatically when `BarcodeServiceProvider` runs alongside `BladeServiceProvider`, or via `laravel_rust_barcode::blade::register(...)` in a standalone Oxblade environment.
+
+Common `<x-barcode />` and Blade helper errors:
+
+- **`barcode format must be svg or html`:** `<x-barcode />` renders inline markup only (`svg` or `html`). Use `Dns1d::png` / `Dns2d::png` for raster images.
+- **`matrix barcode dimensions must be whole numbers from 1 to 100`:** For `QRCODE`, `DATAMATRIX` and `PDF417`, `width` and `height` must be integers in `1..=100` (fractional values such as `width="1.5"` fail).
+- **Extra attributes ignored or invalid props fail:** `<x-barcode />` requires `code`, rejects invalid `kind`/`color` values with an Oxblade render error, and does not forward arbitrary HTML attributes (`class`, `style`, event handlers) onto the generated markup. Wrap the component in a container element to style its layout.
+- **No automatic quiet zone:** `<x-barcode />` adds no padding. Add surrounding space in CSS or use `GridStyle::padding` from Rust when scanners require a quiet zone.
+
+The adapter requires `laravel-rust` 0.2 with its default features off; your application chooses its own.
+
+## Next steps
+
+- [Getting started](getting-started.md) — standalone encoding, rendering, and `Store`.
+- [Laravel integration](laravel.md) — `BarcodeServiceProvider`, `Dns1d`/`Dns2d`, MiniJinja, and Oxblade `<x-barcode />`.
+- [Cookbook](cookbook.md) — tested recipes for retail labels, shipping labels, 2D symbols, and templates.
+- [Migrating from PHP](migrating-from-php.md) — map `milon/barcode` calls to Rust.

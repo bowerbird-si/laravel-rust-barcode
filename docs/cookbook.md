@@ -216,3 +216,10 @@ fn main() {
 Check the length yourself before you encode. The retail encoders pad short input on the left with zeros instead of rejecting it, and the check digit is only compared when the input has the full 12 or 13 digits. `Linear::Ean13.encode("1")` is a valid symbol, for `0000000000017`. An application that must catch missing leading digits should require exactly 12 or 13 digits first, as `is_valid_ean13` does.
 
 `LinearSymbol::width` is the width in narrow modules, and it multiplies by the module width to give pixels. The rendered SVG and PNG add the padding, and for EAN and UPC a label margin of at least 10 px on each side, as the shelf label recipe shows.
+
+## Next steps
+
+- [Laravel integration](laravel.md#blade-templates) — enable the `oxblade` feature for Blade helpers and `<x-barcode />`.
+- [Getting started](getting-started.md) — core crate installation and quick examples.
+- [Migrating from PHP](migrating-from-php.md) — map `milon/barcode` calls to Rust.
+- [Troubleshooting](troubleshooting.md) — error reference, alphabets, quiet zones, and limits.

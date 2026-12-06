@@ -77,3 +77,10 @@ same bytes as the in-memory image and replaces an existing file atomically. Use 
 
 Default slugs transliterate Latin-1 and Latin Extended-A letters. For a custom name, the store keeps
 the final path component and chooses the extension from the rendered format.
+
+## Next steps
+
+- [Laravel integration](laravel.md) — `BarcodeServiceProvider`, `Dns1d`/`Dns2d`, MiniJinja, and Oxblade `<x-barcode />`.
+- [Cookbook](cookbook.md) — tested recipes for retail labels, shipping labels, 2D logos, HTTP responses, and templates.
+- [Migrating from PHP](migrating-from-php.md) — map `milon/barcode` calls to Rust.
+- [Troubleshooting](troubleshooting.md) — every error variant, symbology alphabet, quiet zone rule, and rendering limit.

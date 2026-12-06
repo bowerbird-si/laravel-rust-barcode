@@ -1,8 +1,12 @@
 # Laravel integration
 
-Add the adapter with `cargo add laravel-rust-barcode@0.1`.
+Register `BarcodeServiceProvider` to resolve `Dns1d` and `Dns2d` from the container and use MiniJinja or Oxblade template helpers.
 
-Register the barcode provider to use linear and matrix encoders from the Laravel container or from templates.
+```sh
+cargo add laravel-rust-barcode
+# Or with Oxblade Blade helpers and <x-barcode />:
+cargo add laravel-rust-barcode --features oxblade
+```
 
 ```rust
 use laravel::Application;
@@ -68,9 +72,9 @@ in MiniJinja or the component below in Blade.
 
 ## Blade templates
 
-Enable the adapter's `oxblade` feature. When using an unreleased checkout, enable it on your path or
-Git dependency. For Laravel, install `oxblade-laravel` (`>=0.3.4, <0.4`) in your application and add
-its provider alongside `BarcodeServiceProvider`:
+Enable the adapter's `oxblade` feature (`cargo add laravel-rust-barcode --features oxblade`). For
+Laravel, install `oxblade-laravel` (`>=0.3.4, <0.4`) in your application and add its provider
+alongside `BarcodeServiceProvider`:
 
 ```rust
 use laravel::Application;
@@ -130,3 +134,10 @@ directory when no path is configured.
 
 Rendering is synchronous. In services handling concurrent requests, set smaller application-level
 dimension limits and bound the number of blocking render tasks.
+
+## Next steps
+
+- [Getting started](getting-started.md) — standalone core crate usage, QR Code, Data Matrix, PNG/JPEG, and `Store`.
+- [Cookbook](cookbook.md) — tested recipes for retail labels, shipping labels, 2D symbols, routes, and templates.
+- [Migrating from PHP](migrating-from-php.md) — map `milon/barcode` calls to Rust services and templates.
+- [Troubleshooting](troubleshooting.md) — error variants, symbology alphabets, rendering limits, and feature flags.

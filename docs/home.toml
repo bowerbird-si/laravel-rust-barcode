@@ -1,6 +1,6 @@
 tagline = "Rust port of milon/barcode: 1D and 2D barcodes as SVG, HTML, PNG or JPEG for Laravel for Rust"
-lead = "Encodes linear and matrix barcodes and renders them as SVG, HTML, PNG or JPEG. It is tested against 205 fixtures that the PHP package itself generates. The framework-free core crate has the encoders and renderers, and the adapter adds `Dns1d` and `Dns2d` services and MiniJinja template functions."
-install = "cargo add laravel-rust-barcode-core@0.1"
+lead = "Encodes linear and matrix barcodes and renders them as SVG, HTML, PNG or JPEG. It is tested against 205 fixtures that the PHP package itself generates. The framework-free core crate has the encoders and renderers, and the adapter adds `Dns1d` and `Dns2d` services, MiniJinja functions, and optional Oxblade helpers with `<x-barcode />`."
+install = "cargo add laravel-rust-barcode-core"
 
 [[feature]]
 title = "Checked against PHP"
@@ -19,8 +19,8 @@ title = "Laravel for Rust services"
 text = "`BarcodeServiceProvider` binds `Dns1d` for linear barcodes and `Dns2d` for QR Code, Data Matrix and PDF417 as singletons."
 
 [[feature]]
-title = "Template functions"
-text = "The default `minijinja` feature adds `barcode_svg`, `barcode_html` and `barcode_2d_svg` to templates."
+title = "MiniJinja and Oxblade templates"
+text = "The default `minijinja` feature adds `barcode_svg`, `barcode_html` and `barcode_2d_svg`. Enable `oxblade` for the same Blade helpers plus `<x-barcode />`."
 
 [[feature]]
 title = "Files in the public directory"
@@ -46,4 +46,29 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("{svg}\n{html}");
     Ok(())
 }
+'''
+
+[[example]]
+title = "Render a QR Code with a quiet zone"
+text = "Encode with `QrLevel` and add a four-module quiet zone with `GridStyle::padding`."
+lang = "rust"
+code = '''
+use laravel_rust_barcode_core::{GridStyle, QrLevel};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let code = QrLevel::M.encode("https://example.com")?;
+    let svg = code.svg(GridStyle::new().module(4, 4).padding(16))?;
+    println!("{svg}");
+    Ok(())
+}
+'''
+
+[[example]]
+title = "Render inline barcodes in Oxblade"
+text = "With the `oxblade` feature enabled on `laravel-rust-barcode`, call the helpers or render `<x-barcode />` directly in Blade templates."
+lang = "blade"
+code = '''
+{{ barcode_svg('ITEM-7', 'C128') }}
+{{ barcode_2d_svg('https://example.com', 'QRCODE,M') }}
+<x-barcode code="ITEM-7" kind="qrcode,M" width="4" color="navy" />
 '''

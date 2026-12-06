@@ -14,7 +14,7 @@ A Rust port of [milon/barcode](https://github.com/milon/barcode) that follows 20
 
 | If you want to… | Read |
 | --- | --- |
-| Register the provider, resolve `Dns1d` and `Dns2d`, set store paths and use the template functions | [Laravel integration](laravel.md) |
+| Register the provider, resolve `Dns1d` and `Dns2d`, set store paths, and use MiniJinja or Oxblade `<x-barcode />` | [Laravel integration](laravel.md) |
 
 ## Recipes and help
 
