@@ -108,6 +108,13 @@ See [Laravel integration](https://github.com/bowerbird-si/laravel-rust-barcode/b
 45 tests · 205 PHP fixtures · 3 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
+<!-- kit:related -->
+## Related packages
+
+- [`laravel-go-barcode`](https://github.com/bowerbird-si/laravel-go-barcode) ([docs](https://oss.bowerbird.si/go-barcode/)): the Go version of this package.
+- [`laravel-rust-qrcode`](https://github.com/bowerbird-si/laravel-rust-qrcode) ([docs](https://oss.bowerbird.si/qrcode/)): styled QR codes with logos, gradients and Wi-Fi or vCard payloads.
+<!-- /kit:related -->
+
 ## Contributing
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new

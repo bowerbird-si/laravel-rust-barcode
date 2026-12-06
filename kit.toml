@@ -2,8 +2,8 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.2.6"
-commit = "1f7f588764c914e6abf4422ffcd0aca848cf0b9d"
+version = "0.3.2"
+commit = "7f36222967538223988e71de6553097976d93889"
 
 [package]
 name = "laravel-rust-barcode"
@@ -21,6 +21,10 @@ used_in_bowerbird = false       # true only when Bowerbird runs it
 [readme]
 listed = true                  # true once the package's listing on oss.bowerbird.si is approved; the site lists only packages with true
 scorecard_badge = false         # true once an OpenSSF Scorecard report is published
+
+[[readme.related]]
+package = "laravel-rust-qrcode"
+why = "styled QR codes with logos, gradients and Wi-Fi or vCard payloads"
 
 [ci]
 services = []                   # postgres, redis, mysql: started by `kit ci` in CI
