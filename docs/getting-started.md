@@ -38,9 +38,12 @@ Use `QrLevel` to encode QR Code Model 2 symbols and `GridStyle` to render them.
 ```rust
 use laravel_rust_barcode_core::{GridStyle, QrLevel};
 
-let code = QrLevel::M.encode("https://example.com")?;
-let svg = code.svg(GridStyle::new().module(4, 4).padding(16))?;
-# Ok::<(), Box<dyn std::error::Error>>(())
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let code = QrLevel::M.encode("https://example.com")?;
+    let svg = code.svg(GridStyle::new().module(4, 4).padding(16))?;
+    println!("{svg}");
+    Ok(())
+}
 ```
 
 The example leaves a four-module quiet zone around the QR Code. The encoder selects the mask

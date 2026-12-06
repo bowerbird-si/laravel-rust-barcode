@@ -1,0 +1,49 @@
+tagline = "Rust port of milon/barcode: 1D and 2D barcodes as SVG, HTML, PNG or JPEG for Laravel for Rust"
+lead = "Encodes linear and matrix barcodes and renders them as SVG, HTML, PNG or JPEG. It is tested against 205 fixtures that the PHP package itself generates. The framework-free core crate has the encoders and renderers, and the adapter adds `Dns1d` and `Dns2d` services and MiniJinja template functions."
+install = "cargo add laravel-rust-barcode-core@0.1"
+
+[[feature]]
+title = "Checked against PHP"
+text = "Fixtures come from milon/barcode v13.6.0 running on PHP. Tests render the PHP reference grids for 2D markup exactly and check that independently generated Rust grids decode to the caller's data."
+
+[[feature]]
+title = "Linear and 2D symbologies"
+text = "Code 39, Code 93, Code 128, Codabar, 2 of 5, EAN and UPC, Pharmacode, QR Code, Data Matrix and PDF417, among others. Each has a PHP type name that `Linear` or `Dns2d` accepts."
+
+[[feature]]
+title = "SVG, HTML, PNG and JPEG"
+text = "Render linear symbols as SVG, HTML, PNG or JPEG, and 2D symbols as SVG, HTML or PNG, with sizes, padding and colours you choose."
+
+[[feature]]
+title = "Laravel for Rust services"
+text = "`BarcodeServiceProvider` binds `Dns1d` for linear barcodes and `Dns2d` for QR Code, Data Matrix and PDF417 as singletons."
+
+[[feature]]
+title = "Template functions"
+text = "The default `minijinja` feature adds `barcode_svg`, `barcode_html` and `barcode_2d_svg` to templates."
+
+[[feature]]
+title = "Files in the public directory"
+text = "Stored images go to the application's public directory by default. Set `BARCODE_STORE_PATH` to change where."
+
+[[example]]
+title = "Render Code 39 as SVG and HTML"
+text = "Parse the PHP type name, encode the payload, then render with a height and colour."
+lang = "rust"
+code = '''
+//! Render Code 39 as SVG and HTML.
+
+use laravel_rust_barcode_core::{Linear, LinearRenderOptions};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let kind: Linear = "C39+".parse()?;
+    let symbol = kind.encode("HELLO")?;
+    let options = LinearRenderOptions::new().height(60.0).color("#333");
+
+    let svg = symbol.svg(Some("HELLO"), true, options)?;
+    let html = symbol.html(Some(("HELLO", 12)), options)?;
+
+    println!("{svg}\n{html}");
+    Ok(())
+}
+'''

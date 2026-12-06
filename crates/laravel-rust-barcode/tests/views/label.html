@@ -1,0 +1,3 @@
+<div class="label">{{ barcode_svg(order.reference, "C128") }}</div>
+<p>{{ order.reference }}</p>
+<div class="qr">{{ barcode_2d_svg(order.url, "QRCODE,M") }}</div>

@@ -105,7 +105,7 @@ See [Laravel integration](https://github.com/bowerbird-si/laravel-rust-barcode/b
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-38 tests · 205 PHP fixtures · 3 fuzz targets (counted by `kit readme`)
+45 tests · 205 PHP fixtures · 3 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing
