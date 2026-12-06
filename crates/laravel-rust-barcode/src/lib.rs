@@ -3,6 +3,8 @@
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
+#[cfg(feature = "oxblade")]
+pub mod blade;
 mod provider;
 mod services;
 #[cfg(feature = "minijinja")]

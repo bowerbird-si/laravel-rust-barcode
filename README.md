@@ -92,6 +92,7 @@ The parity fixtures are outputs recorded by running the PHP package.
 Add the adapter to a Laravel for Rust application and register `BarcodeServiceProvider`.
 The provider exposes `Dns1d` for linear barcodes and `Dns2d` for QR Code, Data Matrix and PDF417.
 The default `minijinja` feature adds `barcode_svg`, `barcode_html` and `barcode_2d_svg` to templates.
+The optional `oxblade` feature adds the same helpers and `<x-barcode />` to Blade templates.
 Store paths default to the application's public directory and can be set with `BARCODE_STORE_PATH`.
 See [Laravel integration](https://github.com/bowerbird-si/laravel-rust-barcode/blob/main/docs/laravel.md).
 
@@ -105,7 +106,7 @@ See [Laravel integration](https://github.com/bowerbird-si/laravel-rust-barcode/b
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-45 tests · 205 PHP fixtures · 3 fuzz targets (counted by `kit readme`)
+50 tests · 205 PHP fixtures · 3 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

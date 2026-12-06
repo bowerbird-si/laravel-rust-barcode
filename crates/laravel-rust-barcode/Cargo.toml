@@ -17,10 +17,14 @@ authors.workspace = true
 [features]
 default = ["minijinja"]
 minijinja = ["laravel-rust/minijinja"]
+oxblade = ["dep:oxblade", "dep:oxblade-laravel", "dep:serde"]
 
 [dependencies]
 laravel-rust = { version = "0.2", default-features = false }
 laravel-rust-barcode-core = { version = "0.1.0", path = "../laravel-rust-barcode-core" }
+oxblade = { version = ">=0.3.4, <0.4", optional = true }
+oxblade-laravel = { version = ">=0.3.4, <0.4", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
 thiserror = "2"
 
 [dev-dependencies]

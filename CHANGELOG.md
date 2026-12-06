@@ -6,6 +6,11 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Added
+
+- Optional `oxblade` feature with Blade template helpers, a `<x-barcode />` component, and automatic
+  registration alongside the Laravel Blade provider.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

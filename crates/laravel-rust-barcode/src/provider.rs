@@ -15,7 +15,7 @@ pub struct BarcodeConfig {
     pub public_path: String,
 }
 
-/// Registers the two immutable barcode services and the MiniJinja helpers, when enabled.
+/// Registers the two immutable barcode services and the enabled MiniJinja or Blade extensions.
 ///
 /// ```
 /// use laravel::Application;
@@ -32,6 +32,10 @@ impl ServiceProvider for BarcodeServiceProvider {
         config.set(BarcodeConfig {
             store_path: env.get::<String>("BARCODE_STORE_PATH").map(PathBuf::from),
             public_path: env.get::<String>("BARCODE_PUBLIC_PATH").unwrap_or_default(),
+        });
+        #[cfg(feature = "oxblade")]
+        oxblade_laravel::try_register_blade_extensions(config, |builder, _| {
+            Ok(crate::blade::register(builder))
         });
     }
 

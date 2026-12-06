@@ -2,7 +2,7 @@
 
 Add the adapter with `cargo add laravel-rust-barcode@0.1`.
 
-Register the barcode provider to use linear and matrix encoders from the Laravel container or MiniJinja templates.
+Register the barcode provider to use linear and matrix encoders from the Laravel container or from templates.
 
 ```rust
 use laravel::Application;
@@ -48,7 +48,8 @@ atomically.
 
 ## Templates
 
-The default `minijinja` feature registers these template functions.
+The default `minijinja` feature and the optional `oxblade` feature provide the same three
+template functions.
 
 | Function | Output |
 | --- | --- |
@@ -61,10 +62,56 @@ The default `minijinja` feature registers these template functions.
 {{ barcode_2d_svg(order.url, "QRCODE,M") }}
 ```
 
-The renderer escapes the label text before returning safe markup. Invalid inputs return a template
-error. Use the services for custom dimensions and colours. Disable default features to omit the
-template functions.
+Pass the payload as a string to preserve it exactly, including leading zeros. The renderer escapes
+label text before returning safe markup. Invalid inputs return a template error. Disable default features to omit MiniJinja. Use the services for custom dimensions and colours
+in MiniJinja or the component below in Blade.
 
+## Blade templates
+
+Enable the adapter's `oxblade` feature. When using an unreleased checkout, enable it on your path or
+Git dependency. For Laravel, install `oxblade-laravel` (`>=0.3.4, <0.4`) in your application and add
+its provider alongside `BarcodeServiceProvider`:
+
+```rust
+use laravel::Application;
+use laravel_rust_barcode::BarcodeServiceProvider;
+use oxblade_laravel::{BladeEngine, BladeServiceProvider};
+
+let app = Application::configure()
+    .with_providers(|providers| {
+        providers.add(BladeServiceProvider::new(|_| BladeEngine::new()));
+        providers.add(BarcodeServiceProvider);
+    })
+    .create();
+```
+
+The barcode provider registers the helpers and `<x-barcode />` automatically. If you already have
+`BladeServiceProvider`, keep that registration. In a standalone Oxblade environment, pass your
+builder to `laravel_rust_barcode::blade::register` before calling `build()`.
+
+```blade
+{{ barcode_svg('ITEM-7', 'C128') }}
+{{ barcode_html('ITEM-7', 'C128') }}
+{{ barcode_2d_svg('ITEM-7', 'QRCODE,M') }}
+<x-barcode code="ITEM-7" />
+<x-barcode code="ITEM-7" kind="qrcode,M" width="4" color="navy" />
+```
+
+| Prop | Meaning | Default |
+| --- | --- | --- |
+| `code` | Payload string. Use `:code="expression"` to bind a value. | Required |
+| `kind` | Barcode type, case-insensitive. Use the same type strings as `Dns1d` or `Dns2d`. | `C128` |
+| `format` | `svg` for inline SVG or `html` for inline HTML | `svg` |
+| `width` | Width of one module in pixels | Linear: 2. Matrix: 3 for SVG, 10 for HTML. |
+| `height` | Linear symbol height or matrix module height in pixels | Linear: 30. Matrix: 3 for SVG, 10 for HTML. |
+| `color` | Foreground colour, using ASCII letters, `#rgb`, or `#rrggbb` | `black` |
+
+Use literal dimensions such as `width="4"` or bind numeric expressions with `:width` and `:height`.
+Matrix dimensions must be whole numbers from 1 to 100. Linear SVG includes a label, while linear
+HTML and both matrix formats omit it. The component adds no padding. Use
+[the core renderer](cookbook.md#two-dimensional) to add a quiet zone or set other options. Invalid props, unsupported types, and invalid payloads
+produce an Oxblade render error. The component escapes label text and does not forward extra
+attributes to the generated markup. A value marked safe by Blade is still treated as data.
 
 ## Binary payloads and static serving
 

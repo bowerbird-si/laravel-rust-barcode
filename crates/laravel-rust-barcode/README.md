@@ -3,7 +3,8 @@
 Linear barcodes, QR Code, Data Matrix, and PDF417 for Laravel for Rust. Community package, not affiliated with Laravel.
 
 Register `BarcodeServiceProvider` to resolve the `Dns1d` and `Dns2d` services and enable the
-default MiniJinja helpers. Use `laravel-rust-barcode-core` for the encoders and renderers without
+default MiniJinja helpers. Enable the optional `oxblade` feature for the same helpers and
+`<x-barcode />` in Blade. Use `laravel-rust-barcode-core` for the encoders and renderers without
 the framework.
 
 An independent MIT implementation of the behaviour of `milon/barcode` v13.6.0. The reference
