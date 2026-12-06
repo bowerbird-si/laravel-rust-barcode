@@ -6,10 +6,13 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-06
+
 ### Added
 
-- Optional `oxblade` feature with Blade template helpers, a `<x-barcode />` component, and automatic
-  registration alongside the Laravel Blade provider.
+- Opt-in `oxblade` feature with `barcode_svg`, `barcode_html`, and `barcode_2d_svg` Blade helpers
+  and a `<x-barcode />` component. The Laravel adapter registers them when the Blade provider is
+  present. The default MiniJinja integration is unchanged.
 
 ## [0.1.0] - 2026-12-05
 
