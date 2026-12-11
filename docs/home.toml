@@ -1,6 +1,6 @@
 tagline = "Rust port of milon/barcode: 1D and 2D barcodes as SVG, HTML, PNG or JPEG for Laravel for Rust"
 lead = "Encodes linear and matrix barcodes and renders them as SVG, HTML, PNG or JPEG. It is tested against 205 fixtures that the PHP package itself generates. The framework-free core crate has the encoders and renderers, and the adapter adds `Dns1d` and `Dns2d` services, MiniJinja functions, and optional Oxblade helpers with `<x-barcode />`."
-install = "cargo add laravel-rust-barcode-core"
+install = "cargo add laravel-rust-barcode-core@0.2"
 
 [[feature]]
 title = "Checked against PHP"
@@ -20,7 +20,7 @@ text = "`BarcodeServiceProvider` binds `Dns1d` for linear barcodes and `Dns2d` f
 
 [[feature]]
 title = "MiniJinja and Oxblade templates"
-text = "The default `minijinja` feature adds `barcode_svg`, `barcode_html` and `barcode_2d_svg`. Enable `oxblade` for the same Blade helpers plus `<x-barcode />`."
+text = "The adapter requires `laravel-rust` 0.3. Blade support requires `oxblade` and `oxblade-laravel` 0.6. The default `minijinja` feature adds `barcode_svg`, `barcode_html` and `barcode_2d_svg`. Enable `oxblade` for the same Blade helpers plus `<x-barcode />`."
 
 [[feature]]
 title = "Files in the public directory"

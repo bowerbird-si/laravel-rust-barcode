@@ -11,7 +11,7 @@ cargo-fuzz = true
 libfuzzer-sys = "0.4"
 laravel-rust-barcode = { path = "../crates/laravel-rust-barcode", default-features = false, features = ["oxblade"] }
 laravel-rust-barcode-core = { path = "../crates/laravel-rust-barcode-core" }
-oxblade = ">=0.3.4, <0.4"
+oxblade = "0.6"
 tempfile = "3"
 
 [[bin]]

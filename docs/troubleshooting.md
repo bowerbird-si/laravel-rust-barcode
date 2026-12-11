@@ -145,7 +145,7 @@ Common `<x-barcode />` and Blade helper errors:
 - **Extra attributes ignored or invalid props fail:** `<x-barcode />` requires `code`, rejects invalid `kind`/`color` values with an Oxblade render error, and does not forward arbitrary HTML attributes (`class`, `style`, event handlers) onto the generated markup. Wrap the component in a container element to style its layout.
 - **No automatic quiet zone:** `<x-barcode />` adds no padding. Add surrounding space in CSS or use `GridStyle::padding` from Rust when scanners require a quiet zone.
 
-The adapter requires `laravel-rust` 0.2 with its default features off; your application chooses its own.
+The adapter requires `laravel-rust` 0.3 with its default features off; your application chooses its own.
 
 ## Next steps
 

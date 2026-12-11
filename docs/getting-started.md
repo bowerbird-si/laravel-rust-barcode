@@ -4,7 +4,7 @@ Install the framework-free crate and render a Code 39 symbol as SVG or HTML.
 
 ```toml
 [dependencies]
-laravel-rust-barcode-core = "0.1"
+laravel-rust-barcode-core = "0.2"
 ```
 
 ```rust

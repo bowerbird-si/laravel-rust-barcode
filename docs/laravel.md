@@ -73,7 +73,7 @@ in MiniJinja or the component below in Blade.
 ## Blade templates
 
 Enable the adapter's `oxblade` feature (`cargo add laravel-rust-barcode --features oxblade`). For
-Laravel, install `oxblade-laravel` (`>=0.3.4, <0.4`) in your application and add its provider
+Laravel, install `oxblade-laravel` (`0.6`) in your application and add its provider
 alongside `BarcodeServiceProvider`:
 
 ```rust
