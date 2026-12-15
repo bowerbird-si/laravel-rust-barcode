@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-barcode-core"
-description = "Rust port of milon/barcode: framework-free barcode encoding and rendering. Community package, not affiliated with Laravel."
+description = "Independent Rust implementation of the behaviour of milon/barcode: framework-free barcode encoding and rendering. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-barcode-core"
 readme = "README.md"
 keywords = ["laravel", "barcode", "milon"]

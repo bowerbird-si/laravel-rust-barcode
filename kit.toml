@@ -2,15 +2,15 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.3.19"
-commit = "23086d6ac61598f9590b1d93d0cfd0ee86e18a1d"
+version = "0.3.24"
+commit = "9f341458eac10a9f8cda5a7d7efe4f4950c8a3a0"
 
 [package]
 name = "laravel-rust-barcode"
 slug = "barcode"
 language = "rust"
 kind = "port"
-description = "Rust port of milon/barcode: 1D and 2D barcode generator (SVG, HTML, PNG, JPEG) for Laravel for Rust. Community package, not affiliated with Laravel."
+description = "Independent Rust implementation of the behaviour of milon/barcode: 1D and 2D barcode generator (SVG, HTML, PNG, JPEG) for Laravel for Rust. Community package, not affiliated with Laravel."
 status = "alpha"          # pre-release until the first release, then alpha | beta | stable
 laravel = true
 maintenance = "active"          # active | maintenance | unmaintained
