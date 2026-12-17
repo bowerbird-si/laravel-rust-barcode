@@ -20,7 +20,7 @@ text = "`BarcodeServiceProvider` binds `Dns1d` for linear barcodes and `Dns2d` f
 
 [[feature]]
 title = "MiniJinja and Oxblade templates"
-text = "The adapter requires `laravel-rust` 0.3. Blade support requires `oxblade` and `oxblade-laravel` 0.6. The default `minijinja` feature adds `barcode_svg`, `barcode_html` and `barcode_2d_svg`. Enable `oxblade` for the same Blade helpers plus `<x-barcode />`."
+text = "The adapter requires `laravel-rust` 0.4. Blade support requires `oxblade` and `oxblade-laravel` 0.6. The default `minijinja` feature adds `barcode_svg`, `barcode_html` and `barcode_2d_svg`. Enable `oxblade` for the same Blade helpers plus `<x-barcode />`."
 
 [[feature]]
 title = "Files in the public directory"
