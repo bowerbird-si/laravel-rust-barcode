@@ -1,7 +1,7 @@
 # laravel-rust-barcode
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-barcode/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-barcode/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-barcode?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-barcode) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-barcode?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-barcode) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20205%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-barcode/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-barcode/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-barcode?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-barcode) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-barcode?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-barcode) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20205%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Independent Rust implementation of the behaviour of [`milon/barcode`](https://github.com/milon/barcode): 1D and 2D barcode generator (SVG, HTML, PNG, JPEG) for Laravel for Rust. Community package, not affiliated with Laravel.
@@ -15,7 +15,7 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust-barcode-core = "0.3"
+laravel-rust-barcode-core = "0.4"
 ```
 
 ```rust
@@ -98,12 +98,12 @@ See [Laravel integration](https://github.com/bowerbird-si/laravel-rust-barcode/b
 
 ## Compatibility
 
-The Laravel adapter requires `laravel-rust` 0.4. The optional Blade integration uses `oxblade` and `oxblade-laravel` 0.6.
+The Laravel adapter requires `laravel-rust` 0.5. The optional Blade integration uses `oxblade` and `oxblade-laravel` 0.8.
 
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-barcode` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-barcode` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-barcode-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
