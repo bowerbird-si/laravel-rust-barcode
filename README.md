@@ -15,7 +15,7 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust-barcode-core = "0.4"
+laravel-rust-barcode-core = "0.5"
 ```
 
 ```rust
@@ -98,12 +98,12 @@ See [Laravel integration](https://github.com/bowerbird-si/laravel-rust-barcode/b
 
 ## Compatibility
 
-The Laravel adapter requires `laravel-rust` 0.5. The optional Blade integration uses `oxblade` and `oxblade-laravel` 0.8.
+The Laravel adapter requires `laravel-rust` 0.7. The optional Blade integration uses `oxblade` and `oxblade-laravel` 0.9.
 
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-barcode` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-barcode` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 | `laravel-rust-barcode-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
